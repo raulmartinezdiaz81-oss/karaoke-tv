@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Karaoke</title>
-<!-- Karaoke web v12 · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings (canciones cantadas, puntos y estrellas de cada una, mejor canción y total; historial guardado en el aparato, sin inventar lo anterior) · sin subtítulos duplicados en «La vida moderna» (la letra ya va en el vídeo) · botón Actualizar = aplicación completa + canciones desde GitHub (repo karaoke-tv) · vídeo primero entero · juez: solo voz entonada, mensajes solo cuando afina o desentona · dueto: un solo móvil de juez y puntos repartidos entre los dos -->
+<!-- Karaoke web v13 · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;min-height:100%}
@@ -16,7 +16,9 @@ h1{font-size:42px;margin:4px 0}h2{font-size:28px;margin:18px 0 8px;color:#ffd400
 .sub{color:#fbcfe8;font-size:19px;margin:2px 0 12px}
 button{font:inherit;font-weight:700;color:#fff;border:2px solid rgba(255,255,255,.25);
  border-radius:16px;padding:14px 22px;margin:6px;font-size:20px;cursor:pointer;min-height:56px;background:#475569}
-button:focus,.card:focus,input:focus{outline:5px solid #ffd400;outline-offset:2px}
+button:focus,.card:focus,input:focus{outline:6px solid #ffd400;outline-offset:3px;box-shadow:0 0 0 8px rgba(255,212,0,.35)}
+.rankactions{display:flex;flex-wrap:wrap;align-items:center;margin:10px 0 14px}
+.rankactions button{flex:1 1 260px}
 button:active{filter:brightness(1.25)}
 .b-pink{background:#db2777}.b-green{background:#059669}.b-blue{background:#2563eb}
 .b-amber{background:#d97706}.b-purple{background:#7c3aed}.b-dark{background:#334155}
@@ -125,7 +127,7 @@ input::placeholder{color:#c4b5fd}
 <div id="toast"></div>
 <script>
 "use strict";
-var APP_VERSION="v12";
+var APP_VERSION="v13";
 var APP_URL="https://raw.githubusercontent.com/raulmartinezdiaz81-oss/karaoke-tv/main/index.html";
 var LIST_URL="https://raw.githubusercontent.com/raulmartinezdiaz81-oss/karaoke-tv/main/canciones.json";
 var ORIGIN="https://es.raul.karaoketv";
@@ -143,13 +145,30 @@ function newMicCode(){
  return c;
 }
 var S=defaultState();
+var rankingResetNotice=false;
 function loadState(){
  var raw=null;
  try{raw=bridge?bridge.loadState():localStorage.getItem("karaoke-state");}catch(e){}
  if(raw){try{var p=JSON.parse(raw);if(p&&p.songs&&p.players)S=p;}catch(e){}}
  if(!S.songs||!S.songs.length)S.songs=defaultState().songs;
  if(!S.players)S.players=[];if(typeof S.turn!=="number")S.turn=0;
- if(!S.micCode||S.micCode.length<4){S.micCode=newMicCode();save();}
+ if(!S.micCode||S.micCode.length<4)S.micCode=newMicCode();
+ /* v13, una sola vez: Raúl pidió borrar los rankings de ahora para
+    empezar lo nuevo limpio. Puntos e historial del ranking general a
+    cero, sin borrar canciones ni jugadores. La marca guardada evita
+    que se repita en cada reinicio de la aplicación. */
+ if(!S.rankingResetV13){
+  var hadRanking=S.players.some(function(p){
+   return (p.total||0)>0||(p.best||0)>0||(p.turns||0)>0;});
+  var resetAt=Date.now();
+  S.players.forEach(function(p){(p.history||[]).forEach(function(e){
+   if(e.when&&e.when>=resetAt)resetAt=e.when+1;});});
+  S.players.forEach(function(p){
+   p.total=0;p.best=0;p.turns=0;p.resetAt=resetAt;});
+  S.turn=0;S.rankingResetV13=true;
+  rankingResetNotice=hadRanking;
+ }
+ save();
  validateMatch();
 }
 function save(){
@@ -188,7 +207,13 @@ app.addEventListener("click",function(e){
 });
 function render(html){actions={};app.innerHTML=html;window.scrollTo(0,0);
  var f=app.querySelector("[data-focus]")||app.querySelector("button,.card,input");
- if(f&&window.matchMedia&&matchMedia("(pointer:coarse)").matches===false)f.focus();}
+ /* En la TV tiene que haber siempre algo marcado en amarillo para el
+    mando, aunque el WebView diga que el puntero es grueso. */
+ var tv=(typeof deviceMode!=="undefined"&&deviceMode==="tv");
+ if(f&&(tv||!window.matchMedia||matchMedia("(pointer:coarse)").matches===false)){
+  f.focus();
+  if(f.scrollIntoView)f.scrollIntoView({block:"nearest"});
+ }}
 function songCard(s,i,act){
  return '<button class="card c'+(i%6)+'" data-act="'+act+'" data-arg="'+esc(s.id)+'">'
   +'<img src="https://i.ytimg.com/vi/'+esc(s.id)+'/hqdefault.jpg" alt="">'
@@ -296,7 +321,10 @@ function playerDetail(idx,fromMatch){
  on("home",home);
 }
 function resetGeneral(){
- S.players.forEach(function(p){p.total=0;p.best=0;p.turns=0;p.resetAt=Date.now();});
+ var resetAt=Date.now();
+ S.players.forEach(function(p){(p.history||[]).forEach(function(e){
+  if(e.when&&e.when>=resetAt)resetAt=e.when+1;});});
+ S.players.forEach(function(p){p.total=0;p.best=0;p.turns=0;p.resetAt=resetAt;});
  S.turn=0;save();
 }
 function nextPlayer(){return S.players.length?S.players[S.turn%S.players.length]:null;}
@@ -424,13 +452,13 @@ function home(){
   +'<p class="note">Mantén pulsada una canción para borrarla</p></div>'
   +'<div class="col-side"><h2>🏆 Ranking general</h2>'+rankingLines()
   +(nxt?'<p class="sub"><b>🎤 Siguiente turno: '+esc(nxt.avatar)+" "+esc(nxt.name)+"</b></p>":"")
+  +(S.players.length?btn("↺ Reiniciar ranking general (todos a 0)","b-amber","resetRanking",true):"")
+  +btn("🏆 Ranking general completo","b-amber","ranking",true)
   +btn("🔄 Reiniciar la aplicación y traer lo nuevo","b-green","sync",true)
   +btn("➕ Añadir canción (pegar enlace)","b-pink","addSong",true)
   +btn("👤 Añadir jugador","b-blue","addPlayer",true)
   +(deviceMode==="tv"?btn("📱 Usar el móvil como micrófono"+(remoteMicOn()?"  ✅ conectado":""),"b-purple","micSetup",true):"")
-  +btn("🏆 Ranking general completo","b-amber","ranking",true)
   +btn("🔀 Cambiar de aparato (TV / móvil)","","deviceChoice",true)
-  +(S.players.length?btn("↺ Reiniciar ranking general","","resetRanking",true):"")
   +'<p class="ver">Versión '+APP_VERSION+' · con «Reiniciar la aplicación y traer lo nuevo» se reinicia por dentro, sin salir, y trae funciones y canciones nuevas</p>'
   +"</div></div>");
  on("newMatch",openSetup);
@@ -445,7 +473,8 @@ function home(){
  on("addPlayer",function(){setup.returnToSetup=false;addPlayer();});
  on("ranking",ranking);
  on("playerDetail",function(arg){playerDetail(+arg,false);});
- on("resetRanking",function(){resetGeneral();home();});
+ on("resetRanking",function(){resetGeneral();home();
+  toast("↺ Ranking general reiniciado: todos a 0");});
  /* mantener pulsado = borrar canción */
  app.querySelectorAll(".card").forEach(function(card){
   var timer=null;
@@ -763,14 +792,21 @@ function ranking(){
    +' turnos · toca para ver sus canciones</div></span></button>';
  }).join(""):'<p class="sub">Todavía no hay jugadores.</p>';
  render('<h1>🏆 Ranking general</h1>'
-  +'<p class="sub">Suma los puntos de todas las partidas y turnos libres. Toca un jugador para ver qué canciones ha cantado y los puntos de cada una.</p>'+cards
-  +'<div class="row">'+btn("🎤 Seguir cantando","b-pink","home")
+  +'<p class="sub">Suma los puntos de todas las partidas y turnos libres. Toca un jugador para ver qué canciones ha cantado y los puntos de cada una.</p>'
+  /* Acciones arriba y visibles: antes el botón de reiniciar quedaba al
+     final, tras las tarjetas, y en la TV no se marcaba con el mando. */
+  +'<div class="rankactions">'
+  +btn("🎤 Seguir cantando","b-pink","home").replace("<button ","<button data-focus ")
+  +btn("↺ Reiniciar ranking general (todos a 0)","b-amber","reset")
   +(S.match?btn(S.match.finished?"🏆 Ranking de la partida":"🏆 Así va la partida","b-purple","matchRanking"):"")
-  +btn("↺ Reiniciar ranking general","","reset")+"</div>");
+  +"</div>"
+  +'<p class="note">Con el mando: flechas hasta marcar en amarillo el botón que quieras y pulsa OK/Enter.</p>'
+  +cards);
  on("home",home);
  on("matchRanking",matchRanking);
  on("playerDetail",function(arg){playerDetail(+arg,false);});
- on("reset",function(){resetGeneral();ranking();});
+ on("reset",function(){resetGeneral();ranking();
+  toast("↺ Ranking general reiniciado: todos a 0");});
 }
 
 
@@ -1820,15 +1856,23 @@ function stopPhoneMic(){
 /* ---------- mando de la TV: flechas mueven el foco amarillo ---------- */
 document.addEventListener("keydown",function(e){
  var dirs={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
- if(e.key==="Enter"&&document.activeElement&&document.activeElement.classList.contains("card")){
-  document.activeElement.click();return;}
+ var cur=document.activeElement;
+ /* OK/Enter del mando: pulsa de verdad lo marcado en amarillo. En el
+    WebView de la TV el botón enfocado no siempre se activa solo. */
+ if((e.key==="Enter"||e.key==="NumpadEnter"||e.key==="Select")&&cur&&
+    cur!==document.body&&app.contains(cur)&&
+    (cur.tagName==="BUTTON"||cur.classList.contains("card"))){
+  e.preventDefault();cur.click();return;}
  var d=dirs[e.key];if(!d)return;
  var els=Array.prototype.slice.call(
   app.querySelectorAll("button,input,.card[tabindex]")).filter(function(el){
-   return el.offsetParent!==null;});
+   var r=el.getBoundingClientRect();
+   return r.width>0&&r.height>0&&el.offsetParent!==null;});
  if(!els.length)return;
- var cur=document.activeElement;
- if(els.indexOf(cur)<0){els[0].focus();e.preventDefault();return;}
+ if(els.indexOf(cur)<0){
+  var first=app.querySelector("[data-focus]")||els[0];
+  first.focus();first.scrollIntoView({block:"nearest"});
+  e.preventDefault();return;}
  var r=cur.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
  var best=null,bestScore=1e18;
  els.forEach(function(el){
@@ -1878,6 +1922,9 @@ if(pending)setTimeout(function(){
   +(pending.added>0?(" · 🎵 "+pending.added+" canción(es) nueva(s)"):"")
   +(pending.micWasRunning?" · vuelve a activar el micrófono":""));
 },600);
+if(rankingResetNotice)setTimeout(function(){
+ toast("🏆 Ranking borrado para empezar lo nuevo: todos a 0. Canciones y jugadores se quedan.");
+},pending?4300:900);
 </script>
 </body>
 </html>
