@@ -22,60 +22,61 @@
     },
     {
       "id": "BTViivdQ0_o",
-      "titulo": "Veintiuno y Love of Lesbian - La vida moderna (con letra)",
-      "sinSubtitulos": true
+      "sinSubtitulos": true,
+      "titulo": "Veintiuno y Love of Lesbian - La vida moderna (con letra)"
     },
     {
       "id": "gNDkajxGgzk",
-      "titulo": "Los Sencillos - Bonito es (con letra)",
-      "sinSubtitulos": true
+      "sinSubtitulos": true,
+      "titulo": "Los Sencillos - Bonito es (con letra)"
     },
     {
       "id": "tOnXsgR1dR0",
-      "titulo": "Pignoise y Melendi - Estoy enfermo (con letra)",
-      "sinSubtitulos": true
+      "sinSubtitulos": true,
+      "titulo": "Pignoise y Melendi - Estoy enfermo (con letra)"
     },
     {
       "id": "FDaE9SgBtB4",
-      "titulo": "Shakira - Waka Waka (Esto es África) (karaoke)",
+      "reemplaza": "AJhQ9xkx1bc",
       "sinSubtitulos": true,
-      "reemplaza": "AJhQ9xkx1bc"
+      "titulo": "Shakira - Waka Waka (Esto es África) (karaoke)"
     },
     {
       "id": "zOI19ixtcqE",
-      "titulo": "Paula Rojo - Si me voy (Cups) (con letra)",
+      "reemplaza": "3W8CKKF_jjA",
       "sinSubtitulos": true,
-      "reemplaza": "3W8CKKF_jjA"
+      "titulo": "Paula Rojo - Si me voy (Cups) (con letra)"
     },
     {
       "id": "0AUcMip7M_Q",
-      "titulo": "Muchachito Bombo Infierno - Siempre que quiera (con letra)",
-      "sinSubtitulos": true
+      "sinSubtitulos": true,
+      "titulo": "Muchachito Bombo Infierno - Siempre que quiera (con letra)"
     },
     {
       "id": "e7LjugT4fvM",
-      "titulo": "Carlos Baute y Marta Sánchez - Colgando en tus manos (karaoke dúo)",
-      "sinSubtitulos": true
+      "sinSubtitulos": true,
+      "titulo": "Carlos Baute y Marta Sánchez - Colgando en tus manos (karaoke dúo)"
     },
     {
       "id": "2jRN-XRsVwk",
-      "titulo": "Eminem y Rihanna - Love the Way You Lie (karaoke)",
-      "sinSubtitulos": true
+      "sinSubtitulos": true,
+      "titulo": "Eminem y Rihanna - Love the Way You Lie (karaoke)"
     },
     {
       "id": "MUAjTGceHAM",
-      "titulo": "Nino Bravo - Un beso y una flor (karaoke)",
-      "sinSubtitulos": true
+      "sinSubtitulos": true,
+      "titulo": "Nino Bravo - Un beso y una flor (karaoke)"
     },
     {
-      "id": "4-W6srpo3y4",
-      "titulo": "Thiago Navarro Music - Bonito, Bonito (con letra)",
-      "sinSubtitulos": true
+      "id": "jw1B_A3fk-4",
+      "reemplaza": "4-W6srpo3y4",
+      "sinSubtitulos": true,
+      "titulo": "Thiago Navarro Music - Bonito, Bonito (con letra)"
     },
     {
       "id": "DdyjQD0xqLU",
-      "titulo": "Antonio Molina - Soy minero (con letra)",
-      "sinSubtitulos": true
+      "sinSubtitulos": true,
+      "titulo": "Antonio Molina - Soy minero (con letra)"
     }
   ]
 }

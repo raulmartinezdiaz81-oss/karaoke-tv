@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Karaoke</title>
-<!-- Karaoke web v21 · sin cantar, cero: la calibración solo cuenta con la música sonando de verdad, la música de fondo no da puntos ni la primera estrella, y la primera estrella solo llega cantando con voz entonada cerca del micro · v20 · ranking de partidas separado del general: los puntos de partidas con más gente van solo al ranking de partidas y los de cantar suelto solo al general, sin mezclarse; historial de partidas guardado entre visitas con fecha, jugadores, canciones, puntos y ganador, y detalle al tocar cada partida · v19 · estrellas según lo que hagas: índice del juez 0-100 (afinación 50 + constancia 40 + aguante 10), de 1 a 5 estrellas con bandas estrechas, en directo en el panel y explicado al final en cristiano; parar pronto pone tope; dueto y detalle del ranking guardan las mismas estrellas · v18 · reiniciar el ranking general pide doble validación en cristiano (dos pantallas de confirmación, «No» marcado por defecto, mando y dedo) para que no se borre por un toque sin querer · Waka Waka cambiado a karaoke de verdad que marca la palabra (KaraokeMedia, en español, sustituye al vídeo con letra sin duplicar) · v17: panel del juez sin salirse: botones Terminar/YouTube/Cancelar en tres columnas que encogen dentro de la tarjeta, completos en TV y móvil · «Si me voy» de Paula Rojo cambiado al lyric vídeo que sí se incrusta (la copia bloqueada por UMG se sustituye sola en el almacén, sin duplicar) · actualización que sí salta: prueba GitHub Pages, raw y la API de GitHub con marca única, descarta copias viejas de caché y no se cae si fallan las canciones · pantalla de cantar reacondicionada y chula en TV: vídeo protagonista entero, panel del juez en tarjeta ordenada sin texto gigante, botones completos abajo y quién canta/puntos claros · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
+<!-- Karaoke web v22 · «Bonito, Bonito» con vídeo que sí se reproduce dentro (el anterior lo tenía bloqueado; se sustituye solo en el almacén, sin duplicar) y las canciones se piden por las tres vías de GitHub y se juntan, para que una copia vieja de caché no deje fuera las nuevas ni los cambios · v21 · sin cantar, cero: la calibración solo cuenta con la música sonando de verdad, la música de fondo no da puntos ni la primera estrella, y la primera estrella solo llega cantando con voz entonada cerca del micro · v20 · ranking de partidas separado del general: los puntos de partidas con más gente van solo al ranking de partidas y los de cantar suelto solo al general, sin mezclarse; historial de partidas guardado entre visitas con fecha, jugadores, canciones, puntos y ganador, y detalle al tocar cada partida · v19 · estrellas según lo que hagas: índice del juez 0-100 (afinación 50 + constancia 40 + aguante 10), de 1 a 5 estrellas con bandas estrechas, en directo en el panel y explicado al final en cristiano; parar pronto pone tope; dueto y detalle del ranking guardan las mismas estrellas · v18 · reiniciar el ranking general pide doble validación en cristiano (dos pantallas de confirmación, «No» marcado por defecto, mando y dedo) para que no se borre por un toque sin querer · Waka Waka cambiado a karaoke de verdad que marca la palabra (KaraokeMedia, en español, sustituye al vídeo con letra sin duplicar) · v17: panel del juez sin salirse: botones Terminar/YouTube/Cancelar en tres columnas que encogen dentro de la tarjeta, completos en TV y móvil · «Si me voy» de Paula Rojo cambiado al lyric vídeo que sí se incrusta (la copia bloqueada por UMG se sustituye sola en el almacén, sin duplicar) · actualización que sí salta: prueba GitHub Pages, raw y la API de GitHub con marca única, descarta copias viejas de caché y no se cae si fallan las canciones · pantalla de cantar reacondicionada y chula en TV: vídeo protagonista entero, panel del juez en tarjeta ordenada sin texto gigante, botones completos abajo y quién canta/puntos claros · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;min-height:100%}
@@ -159,12 +159,13 @@ input::placeholder{color:#c4b5fd}
 <div id="toast"></div>
 <script>
 "use strict";
-var APP_VERSION="v21";
+var APP_VERSION="v22";
 var APP_URL="https://raw.githubusercontent.com/raulmartinezdiaz81-oss/karaoke-tv/main/index.html";
 var APP_PAGE_URL="https://raulmartinezdiaz81-oss.github.io/karaoke-tv/index.html";
 var APP_API_URL="https://api.github.com/repos/raulmartinezdiaz81-oss/karaoke-tv/contents/index.html?ref=main";
 var LIST_URL="https://raw.githubusercontent.com/raulmartinezdiaz81-oss/karaoke-tv/main/canciones.json";
 var LIST_PAGE_URL="https://raulmartinezdiaz81-oss.github.io/karaoke-tv/canciones.json";
+var LIST_API_URL="https://api.github.com/repos/raulmartinezdiaz81-oss/karaoke-tv/contents/canciones.json?ref=main";
 var ORIGIN="https://es.raul.karaoketv";
 var AV=["🎤","🦁","🐼","🦊","🐸","🦄","🐯","🐵","🦉","🐺","🦋","⭐"];
 var MEDALS=["🥇","🥈","🥉"];
@@ -673,14 +674,21 @@ function nextPlayer(){return S.players.length?S.players[S.turn%S.players.length]
 /* ---------- sincronizar canciones desde GitHub ---------- */
 function mergeSongs(data){
  var list=(data&&data.canciones)||[],added=0,changed=false;
+ if(!S.replacedIds)S.replacedIds=[];
  list.forEach(function(item){
   if(!item||!item.id)return;
+  /* Una copia vieja de la lista no puede resucitar un vídeo ya
+     sustituido (p. ej. el «Bonito, Bonito» bloqueado): los ids
+     reemplazados quedan apuntados y se saltan siempre. */
+  if(S.replacedIds.indexOf(item.id)>=0&&!item.reemplaza)return;
   var found=findSong(item.id);
   /* Sustitución: si una canción del almacén sale bloqueada en YouTube,
      canciones.json puede traer la nueva con «reemplaza» = id viejo; la
      copia guardada en el aparato se cambia en su sitio, sin duplicar
      la canción ni dejar la bloqueada rondando. */
   if(item.reemplaza&&item.reemplaza!==item.id){
+   if(S.replacedIds.indexOf(item.reemplaza)<0){
+    S.replacedIds.push(item.reemplaza);changed=true;}
    var old=findSong(item.reemplaza);
    if(old&&!found){old.id=item.id;found=old;changed=true;}
    else if(old&&found){S.songs.splice(S.songs.indexOf(old),1);changed=true;}}
@@ -707,11 +715,36 @@ function fetchTextFresh(url,headers){
   .catch(function(e){if(timer)clearTimeout(timer);throw e;});
 }
 function fetchSongs(){
- /* Las canciones se intentan por dos vías; si fallan, la actualización
-    de la aplicación NO se cae con ellas. */
- return fetchTextFresh(LIST_PAGE_URL)
-  .catch(function(){return fetchTextFresh(LIST_URL);})
-  .then(function(txt){return mergeSongs(JSON.parse(txt));});
+ /* Las canciones se piden por las tres vías de GitHub (Pages, raw y la
+    API) y se JUNTAN todas las listas que lleguen: la caché de GitHub
+    puede servir una copia vieja por una vía habiendo ya canciones
+    nuevas o un vídeo cambiado por otra, y antes, si la primera vía
+    respondía aunque fuera vieja, las demás ni se probaban y lo nuevo
+    no salía. Juntando, lo nuevo entra sí o sí y nada se duplica ni se
+    borra (mergeSongs solo añade y sustituye). Si fallan todas, la
+    actualización de la aplicación NO se cae con ellas. */
+ var sources=[
+  {url:LIST_PAGE_URL},
+  {url:LIST_URL},
+  {url:LIST_API_URL,headers:{"Accept":"application/vnd.github.raw+json"}}
+ ];
+ var added=0,ok=0;
+ function tryNext(i){
+  if(i>=sources.length){
+   if(ok)return Promise.resolve(added);
+   throw new Error("sin lista de canciones");
+  }
+  return fetchTextFresh(sources[i].url,sources[i].headers)
+   .then(function(txt){
+    var data=JSON.parse(txt);
+    if(!data||!data.canciones||!data.canciones.length)
+     throw new Error("lista vacía");
+    ok++;added+=mergeSongs(data);
+    return tryNext(i+1);
+   })
+   .catch(function(){return tryNext(i+1);});
+ }
+ return tryNext(0);
 }
 function syncSongs(manual){
  return fetchSongs().then(function(added){
