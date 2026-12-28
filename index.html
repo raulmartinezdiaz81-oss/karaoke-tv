@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Karaoke</title>
-<!-- Karaoke web v10 · botón Actualizar = aplicación completa + canciones desde GitHub (repo karaoke-tv) · vídeo primero entero · juez: solo voz entonada, mensajes solo cuando afina o desentona · dueto: un solo móvil de juez y puntos repartidos entre los dos -->
+<!-- Karaoke web v11 · sin subtítulos duplicados en «La vida moderna» (la letra ya va en el vídeo) · botón Actualizar = aplicación completa + canciones desde GitHub (repo karaoke-tv) · vídeo primero entero · juez: solo voz entonada, mensajes solo cuando afina o desentona · dueto: un solo móvil de juez y puntos repartidos entre los dos -->
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;min-height:100%}
@@ -117,7 +117,7 @@ input::placeholder{color:#c4b5fd}
 <div id="toast"></div>
 <script>
 "use strict";
-var APP_VERSION="v10";
+var APP_VERSION="v11";
 var APP_URL="https://raw.githubusercontent.com/raulmartinezdiaz81-oss/karaoke-tv/main/index.html";
 var LIST_URL="https://raw.githubusercontent.com/raulmartinezdiaz81-oss/karaoke-tv/main/canciones.json";
 var ORIGIN="https://es.raul.karaoketv";
@@ -200,8 +200,13 @@ function mergeSongs(data){
  list.forEach(function(item){
   if(!item||!item.id)return;
   var found=findSong(item.id);
-  if(!found){S.songs.push({id:item.id,title:item.titulo||("Canción "+item.id)});added++;changed=true;}
-  else if(found.title.indexOf("Canción ")===0&&item.titulo){found.title=item.titulo;changed=true;}
+  if(!found){var ns={id:item.id,title:item.titulo||("Canción "+item.id)};
+   if(item.sinSubtitulos)ns.sinSubtitulos=true;
+   S.songs.push(ns);added++;changed=true;}
+  else{if(found.title.indexOf("Canción ")===0&&item.titulo){found.title=item.titulo;changed=true;}
+   if(!!found.sinSubtitulos!==!!item.sinSubtitulos){
+    if(item.sinSubtitulos)found.sinSubtitulos=true;else delete found.sinSubtitulos;
+    changed=true;}}
  });
  if(changed)save();
  return added;
@@ -908,7 +913,7 @@ function resetJudgeGate(key){delete judgeGates[key];}
    Con enablejsapi=1 el reproductor avisa por postMessage de su estado:
    0 terminada, 1 sonando, 2 pausa, 3 cargando. El juez solo puntúa
    sonando; al terminar, el turno se cierra solo y se avisa al móvil. */
-var yt={state:null,startedAt:0,endedHandled:false};
+var yt={state:null,startedAt:0,endedHandled:false,noCaptions:false};
 var turnFinished=false;
 function scoringAllowed(){
  return screen==="sing"&&!turnFinished&&
@@ -919,6 +924,27 @@ function ytListen(){
  try{f.contentWindow.postMessage(JSON.stringify(
   {event:"listening",id:1,channel:"widget"}),"*");}catch(e){}
 }
+/* Subtítulos de YouTube fuera en canciones que ya traen la letra dentro
+   del vídeo (p. ej. «La vida moderna»): si no, la letra sale dos veces.
+   No hay parámetro de URL que fuerce subtítulos apagados
+   (cc_load_policy=1 los fuerza encendidos; =0 es la preferencia del
+   usuario), así que se apagan con la API del reproductor: descargar el
+   módulo de subtítulos y dejar la pista vacía. El módulo carga después
+   de empezar a sonar, por eso se repite al estar listo y al sonar. */
+function ytCommand(func,args){
+ var f=document.getElementById("ytFrame");if(!f||!f.contentWindow)return;
+ try{f.contentWindow.postMessage(JSON.stringify(
+  {event:"command",func:func,args:args||[]}),"*");}catch(e){}
+}
+function ytHideCaptions(){
+ if(!yt.noCaptions||screen!=="sing")return;
+ ytCommand("unloadModule",["captions"]);
+ ytCommand("unloadModule",["cc"]);
+ ytCommand("setOption",["captions","track",{}]);
+ ytCommand("setOption",["cc","track",{}]);
+}
+window.__karaokeYt={hideCaptions:ytHideCaptions,
+ noCaptions:function(){return yt.noCaptions;}};
 window.addEventListener("message",function(ev){
  if(!/youtube(-nocookie)?\.com$/.test(String(ev.origin||"").replace(/^https?:\/\//,"")))return;
  var d=ev.data;if(typeof d==="string"){try{d=JSON.parse(d);}catch(e){return;}}
@@ -927,12 +953,13 @@ window.addEventListener("message",function(ev){
  if(d.event==="onStateChange"&&typeof d.info==="number")st=d.info;
  else if(d.event==="infoDelivery"&&d.info&&typeof d.info.playerState==="number")
   st=d.info.playerState;
- else if(d.event==="onReady"){ytListen();return;}
+ else if(d.event==="onReady"||d.event==="onApiChange"){ytListen();ytHideCaptions();return;}
  if(st===null||screen!=="sing")return;
  setYtState(st);
 });
 function setYtState(st){
  var was=yt.state;yt.state=st;
+ if(st===1||st===3)ytHideCaptions();
  if(bridge&&bridge.setMicGate)try{bridge.setMicGate(st===1);}catch(e){}
  if(remote.active&&remote.client)
   remote.client.publish(ctrlTopic(),JSON.stringify(
@@ -957,13 +984,18 @@ function sing(){
  var duet=duetPlayers();
  if(duet)currentPlayer=duet[0];
  yt.state=null;yt.startedAt=Date.now();yt.endedHandled=false;
+ /* Solo en canciones marcadas sin subtítulos (la letra ya va en el
+    vídeo). El id va de reserva para la copia ya guardada en el aparato
+    antes de que la marca llegue por canciones.json. */
+ yt.noCaptions=!!(currentSong.sinSubtitulos||currentSong.id==="BTViivdQ0_o");
  mic.score=0;mic.level=0;mic.voicedMs=0;mic.totalMs=0;mic.start=Date.now();
  mic.judge.reset();mic.bridgeBase=0;mic.bridgeVoicedBase=0;
  /* YouTube exige identificar la app con Referer (si no, Error 153):
     la carcasa carga esta página con base https://es.raul.karaoketv y el
     iframe lleva origin con ese mismo valor, nunca youtube.com. */
  var src="https://www.youtube-nocookie.com/embed/"+currentSong.id
-  +"?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin="+ORIGIN;
+  +"?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin="+ORIGIN
+  +(yt.noCaptions?"&cc_load_policy=0":"");
  resetJudgeGate("sing");
  /* El vídeo karaoke sale lo primero y entero, sin subir la pantalla hasta
     él: primero el vídeo, debajo quién canta y los puntos, y el juez al
@@ -996,8 +1028,10 @@ function sing(){
   +'</span><span class="score" id="score">⭐ 0</span></div>'
   +"</div>");
   var yf=document.getElementById("ytFrame");
- if(yf){yf.addEventListener("load",ytListen);
-  [600,1500,3000].forEach(function(ms){setTimeout(ytListen,ms);});}
+ if(yf){yf.addEventListener("load",function(){ytListen();ytHideCaptions();});
+  [600,1500,3000].forEach(function(ms){setTimeout(ytListen,ms);});
+  if(yt.noCaptions)[800,1800,3500,6000].forEach(function(ms){
+   setTimeout(ytHideCaptions,ms);});}
  on("finish",finishTurn);
  on("openYt",function(){
   if(bridge&&bridge.openYouTube)bridge.openYouTube(currentSong.id);

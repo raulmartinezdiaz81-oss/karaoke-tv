@@ -1,10 +1,29 @@
 {
   "canciones": [
-    {"id": "8k0Vm-Z1l7I", "titulo": "Estopa - Como Camarón (karaoke)"},
-    {"id": "R32tR0AnPq0", "titulo": "Sergio Dalma - Bailar Pegados (karaoke)"},
-    {"id": "VmyxJilvHuc", "titulo": "Fito y Fitipaldis - Soldadito Marinero (karaoke)"},
-    {"id": "LfLY91j9WwU", "titulo": "Leiva - Como si fueras a morir mañana (karaoke)"},
-    {"id": "Qf6Hi8TuvCA", "titulo": "Efecto Pasillo - Pan y Mantequilla (Karaoke)"},
-    {"id": "BTViivdQ0_o", "titulo": "Veintiuno y Love of Lesbian - La vida moderna (con letra)"}
+    {
+      "id": "8k0Vm-Z1l7I",
+      "titulo": "Estopa - Como Camarón (karaoke)"
+    },
+    {
+      "id": "R32tR0AnPq0",
+      "titulo": "Sergio Dalma - Bailar Pegados (karaoke)"
+    },
+    {
+      "id": "VmyxJilvHuc",
+      "titulo": "Fito y Fitipaldis - Soldadito Marinero (karaoke)"
+    },
+    {
+      "id": "LfLY91j9WwU",
+      "titulo": "Leiva - Como si fueras a morir mañana (karaoke)"
+    },
+    {
+      "id": "Qf6Hi8TuvCA",
+      "titulo": "Efecto Pasillo - Pan y Mantequilla (Karaoke)"
+    },
+    {
+      "id": "BTViivdQ0_o",
+      "titulo": "Veintiuno y Love of Lesbian - La vida moderna (con letra)",
+      "sinSubtitulos": true
+    }
   ]
 }
