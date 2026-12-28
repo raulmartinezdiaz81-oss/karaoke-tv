@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Karaoke</title>
-<!-- Karaoke web v26 · «Añadir jugador», «Usar el móvil» (micro de la TV / conectar el móvil) y «Cambiar de aparato (TV / móvil)» también como botones principales separados de la pantalla principal, junto a los agrupados; cambiar de aparato lleva a elegir dónde estás sin perder canciones, jugadores, puntos ni emparejamiento, y se puede volver sin cambiar nada · v25 · pantalla principal más limpia: a la derecha un botón «🏆 Rankings e historial» abre el ranking general completo, el de partidas y el historial; otro botón junta «Reiniciar ranking general» (sigue pidiendo doble validación) y «Añadir canción»; y «Reiniciar la aplicación y traer lo nuevo» queda aparte como estaba · v24 · móvil con letra grande del sistema: escala de letra fijada dentro de la app, el diseño de móvil tumbado solo entra en horizontal (en vertical las tarjetas de elegir van una debajo de otra aunque el alto útil sea pequeño) y ningún texto se sale de su tarjeta; cantando en el propio móvil el juez local ya oye la voz (la función propia performance() pisaba window.performance y el micrófono web moría al arrancar; renombrada), arranca el audio en el toque, reanuda si el navegador lo deja suspendido, usa umbrales para voz y música en el mismo aparato y, si el micrófono está bloqueado, lo dice en cristiano con botón para permitirlo y reintentar; la TV queda como estaba · v23 · diseño móvil web reacondicionado solo para el móvil (vertical y horizontal, barras del navegador y zona segura): tarjetas y botones compactos y enteros, vídeo a todo el ancho al cantar, panel del juez que llena sin huecos y nada cortado ni saliéndose; la TV, el juez, las canciones, los rankings, las partidas y el historial quedan como estaban · v22 · «Bonito, Bonito» con vídeo que sí se reproduce dentro (el anterior lo tenía bloqueado; se sustituye solo en el almacén, sin duplicar) y las canciones se piden por las tres vías de GitHub y se juntan, para que una copia vieja de caché no deje fuera las nuevas ni los cambios · v21 · sin cantar, cero: la calibración solo cuenta con la música sonando de verdad, la música de fondo no da puntos ni la primera estrella, y la primera estrella solo llega cantando con voz entonada cerca del micro · v20 · ranking de partidas separado del general: los puntos de partidas con más gente van solo al ranking de partidas y los de cantar suelto solo al general, sin mezclarse; historial de partidas guardado entre visitas con fecha, jugadores, canciones, puntos y ganador, y detalle al tocar cada partida · v19 · estrellas según lo que hagas: índice del juez 0-100 (afinación 50 + constancia 40 + aguante 10), de 1 a 5 estrellas con bandas estrechas, en directo en el panel y explicado al final en cristiano; parar pronto pone tope; dueto y detalle del ranking guardan las mismas estrellas · v18 · reiniciar el ranking general pide doble validación en cristiano (dos pantallas de confirmación, «No» marcado por defecto, mando y dedo) para que no se borre por un toque sin querer · Waka Waka cambiado a karaoke de verdad que marca la palabra (KaraokeMedia, en español, sustituye al vídeo con letra sin duplicar) · v17: panel del juez sin salirse: botones Terminar/YouTube/Cancelar en tres columnas que encogen dentro de la tarjeta, completos en TV y móvil · «Si me voy» de Paula Rojo cambiado al lyric vídeo que sí se incrusta (la copia bloqueada por UMG se sustituye sola en el almacén, sin duplicar) · actualización que sí salta: prueba GitHub Pages, raw y la API de GitHub con marca única, descarta copias viejas de caché y no se cae si fallan las canciones · pantalla de cantar reacondicionada y chula en TV: vídeo protagonista entero, panel del juez en tarjeta ordenada sin texto gigante, botones completos abajo y quién canta/puntos claros · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
+<!-- Karaoke web v27 · los botones agrupados de la pantalla principal son desplegables: «Rankings e historial» y «Reiniciar ranking / añadir canción» despliegan sus opciones ahí mismo, debajo del botón, sin ir a otra pantalla, y se pueden plegar con mando o dedo · v26 · «Añadir jugador», «Usar el móvil» (micro de la TV / conectar el móvil) y «Cambiar de aparato (TV / móvil)» también como botones principales separados de la pantalla principal, junto a los agrupados; cambiar de aparato lleva a elegir dónde estás sin perder canciones, jugadores, puntos ni emparejamiento, y se puede volver sin cambiar nada · v25 · pantalla principal más limpia: a la derecha un botón «🏆 Rankings e historial» abre el ranking general completo, el de partidas y el historial; otro botón junta «Reiniciar ranking general» (sigue pidiendo doble validación) y «Añadir canción»; y «Reiniciar la aplicación y traer lo nuevo» queda aparte como estaba · v24 · móvil con letra grande del sistema: escala de letra fijada dentro de la app, el diseño de móvil tumbado solo entra en horizontal (en vertical las tarjetas de elegir van una debajo de otra aunque el alto útil sea pequeño) y ningún texto se sale de su tarjeta; cantando en el propio móvil el juez local ya oye la voz (la función propia performance() pisaba window.performance y el micrófono web moría al arrancar; renombrada), arranca el audio en el toque, reanuda si el navegador lo deja suspendido, usa umbrales para voz y música en el mismo aparato y, si el micrófono está bloqueado, lo dice en cristiano con botón para permitirlo y reintentar; la TV queda como estaba · v23 · diseño móvil web reacondicionado solo para el móvil (vertical y horizontal, barras del navegador y zona segura): tarjetas y botones compactos y enteros, vídeo a todo el ancho al cantar, panel del juez que llena sin huecos y nada cortado ni saliéndose; la TV, el juez, las canciones, los rankings, las partidas y el historial quedan como estaban · v22 · «Bonito, Bonito» con vídeo que sí se reproduce dentro (el anterior lo tenía bloqueado; se sustituye solo en el almacén, sin duplicar) y las canciones se piden por las tres vías de GitHub y se juntan, para que una copia vieja de caché no deje fuera las nuevas ni los cambios · v21 · sin cantar, cero: la calibración solo cuenta con la música sonando de verdad, la música de fondo no da puntos ni la primera estrella, y la primera estrella solo llega cantando con voz entonada cerca del micro · v20 · ranking de partidas separado del general: los puntos de partidas con más gente van solo al ranking de partidas y los de cantar suelto solo al general, sin mezclarse; historial de partidas guardado entre visitas con fecha, jugadores, canciones, puntos y ganador, y detalle al tocar cada partida · v19 · estrellas según lo que hagas: índice del juez 0-100 (afinación 50 + constancia 40 + aguante 10), de 1 a 5 estrellas con bandas estrechas, en directo en el panel y explicado al final en cristiano; parar pronto pone tope; dueto y detalle del ranking guardan las mismas estrellas · v18 · reiniciar el ranking general pide doble validación en cristiano (dos pantallas de confirmación, «No» marcado por defecto, mando y dedo) para que no se borre por un toque sin querer · Waka Waka cambiado a karaoke de verdad que marca la palabra (KaraokeMedia, en español, sustituye al vídeo con letra sin duplicar) · v17: panel del juez sin salirse: botones Terminar/YouTube/Cancelar en tres columnas que encogen dentro de la tarjeta, completos en TV y móvil · «Si me voy» de Paula Rojo cambiado al lyric vídeo que sí se incrusta (la copia bloqueada por UMG se sustituye sola en el almacén, sin duplicar) · actualización que sí salta: prueba GitHub Pages, raw y la API de GitHub con marca única, descarta copias viejas de caché y no se cae si fallan las canciones · pantalla de cantar reacondicionada y chula en TV: vídeo protagonista entero, panel del juez en tarjeta ordenada sin texto gigante, botones completos abajo y quién canta/puntos claros · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 /* Letra grande del sistema: la escala se fija dentro de la app (como en
@@ -24,6 +24,8 @@ button{font:inherit;font-weight:700;color:#fff;border:2px solid rgba(255,255,255
  border-radius:16px;padding:14px 22px;margin:6px;font-size:20px;cursor:pointer;min-height:56px;background:#475569}
 button:focus,.card:focus,input:focus{outline:6px solid #ffd400;outline-offset:3px;box-shadow:0 0 0 8px rgba(255,212,0,.35)}
 .rankactions{display:flex;flex-wrap:wrap;align-items:center;margin:10px 0 14px}
+.dropdown{margin:0 0 6px 22px;border-left:5px solid rgba(255,212,0,.65);padding-left:8px}
+.dropdown button{font-size:19px}
 .rankactions button{flex:1 1 260px}
 button:active{filter:brightness(1.25)}
 .b-pink{background:#db2777}.b-green{background:#059669}.b-blue{background:#2563eb}
@@ -276,7 +278,7 @@ input::placeholder{color:#c4b5fd}
 <div id="toast"></div>
 <script>
 "use strict";
-var APP_VERSION="v26";
+var APP_VERSION="v27";
 var APP_URL="https://raw.githubusercontent.com/raulmartinezdiaz81-oss/karaoke-tv/main/index.html";
 var APP_PAGE_URL="https://raulmartinezdiaz81-oss.github.io/karaoke-tv/index.html";
 var APP_API_URL="https://api.github.com/repos/raulmartinezdiaz81-oss/karaoke-tv/contents/index.html?ref=main";
@@ -770,7 +772,7 @@ function resetGeneral(){
    con el dedo. Cancelar vuelve a la pantalla de donde se vino. */
 function confirmResetRanking(from,step){
  screen="confirmReset";
- var back=function(){if(from==="ranking")ranking();else if(from==="tools")toolsMenu();else home();};
+ var back=function(){if(from==="ranking")ranking();else if(from==="tools"){toolsOpen=true;home();}else home();};
  var head=step===1?"⚠️ ¿Reiniciar el ranking general?":"⚠️ Última confirmación";
  var body=step===1
   ?"Esto pone a <b>todos los jugadores a 0 puntos</b> en el ranking general (cantar suelto). No toca el ranking de partidas ni el historial de partidas, y no se borran los jugadores ni las canciones, pero esos puntos <b>no se pueden recuperar</b>."
@@ -964,6 +966,7 @@ window.__karaokeUpdate={updateApp:updateApp,version:APP_VERSION,
 
 /* ---------- pantallas ---------- */
 var screen="home",currentSong=null,currentPlayer=null,inMatchTurn=false,lastWasMatch=false;
+var rankingsOpen=false,toolsOpen=false; /* desplegables del inicio */
 var currentDuet=null,lastSplit=null; /* dueto: [idx,idx], un solo móvil de juez */
 function duetPlayers(){
  if(!currentDuet||currentDuet.length!==2)return null;
@@ -992,8 +995,19 @@ function home(){
   +'<p class="note">Mantén pulsada una canción para borrarla</p></div>'
   +'<div class="col-side"><h2>🏆 Ranking general (cantar suelto)</h2>'+rankingLines()
   +(nxt?'<p class="sub"><b>🎤 Siguiente turno: '+esc(nxt.avatar)+" "+esc(nxt.name)+"</b></p>":"")
-  +btn("🏆 Rankings e historial","b-amber","rankingsMenu",true)
-  +btn("🛠️ Reiniciar ranking / añadir canción","b-purple","toolsMenu",true)
+  +btn("🏆 Rankings e historial "+(rankingsOpen?"▾":"▸"),"b-amber","toggleRankings",true)
+   .replace("<button ",'<button aria-expanded="'+rankingsOpen+'" ')
+  +(rankingsOpen?'<div class="dropdown">'
+   +btn("🏆 Ranking general completo","b-amber","ranking",true)
+   +btn("🎮 Ranking de partidas","b-purple","partidasRanking",true)
+   +btn("📜 Historial de partidas","b-purple","matchHistory",true)
+   +"</div>":"")
+  +btn("🛠️ Reiniciar ranking / añadir canción "+(toolsOpen?"▾":"▸"),"b-purple","toggleTools",true)
+   .replace("<button ",'<button aria-expanded="'+toolsOpen+'" ')
+  +(toolsOpen?'<div class="dropdown">'
+   +(S.players.length?btn("↺ Reiniciar ranking general (todos a 0)","b-amber","resetRanking",true):"")
+   +btn("➕ Añadir canción (pegar enlace)","b-pink","addSong",true)
+   +"</div>":"")
   +btn("👤 Añadir jugador","b-blue","addPlayer",true)
   +btn("📱 Usar el móvil"+(deviceMode==="tv"&&remoteMicOn()?"  ✅ conectado":""),"b-purple","usePhone",true)
   +btn("🔀 Cambiar de aparato (TV / móvil)","","deviceChoice",true)
@@ -1009,8 +1023,17 @@ function home(){
  on("usePhone",function(){if(deviceMode==="tv")micSetup();else phoneMicScreen("");});
  on("deviceChoice",deviceChoice);
  on("addPlayer",function(){setup.returnToSetup=false;addPlayer();});
- on("rankingsMenu",rankingsMenu);
- on("toolsMenu",toolsMenu);
+ on("toggleRankings",function(){rankingsOpen=!rankingsOpen;home();
+  var b=app.querySelector('[data-act="toggleRankings"]');
+  if(b){b.focus();b.scrollIntoView({block:"nearest"});}});
+ on("toggleTools",function(){toolsOpen=!toolsOpen;home();
+  var b=app.querySelector('[data-act="toggleTools"]');
+  if(b){b.focus();b.scrollIntoView({block:"nearest"});}});
+ on("ranking",ranking);
+ on("partidasRanking",partidasRanking);
+ on("matchHistory",matchHistoryScreen);
+ on("resetRanking",function(){confirmResetRanking("tools",1);});
+ on("addSong",function(){addSong("tools");});
  on("playerDetail",function(arg){playerDetail(+arg,false);});
  /* mantener pulsado = borrar canción */
  app.querySelectorAll(".card").forEach(function(card){
@@ -1022,40 +1045,6 @@ function home(){
   ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
    card.addEventListener(ev,function(){clearTimeout(timer);});});
  });
-}
-
-/* Menús de la pantalla principal: los botones de la derecha van agrupados
-   para que el inicio quede limpio, como pidió Raúl. Cada opción sigue
-   haciendo lo mismo que antes y volver atrás es un botón claro. */
-function rankingsMenu(){
- screen="rankingsMenu";stopMic();
- render('<h1>🏆 Rankings e historial</h1>'
-  +'<p class="sub">Dos rankings separados, sin mezclarse: el <b>general</b> es solo cantar suelto '
-  +'y el de <b>partidas</b> solo suma los puntos de las partidas. El historial guarda las partidas terminadas.</p>'
-  +btn("🏆 Ranking general completo","b-amber","ranking",true).replace("<button ","<button data-focus ")
-  +btn("🎮 Ranking de partidas","b-purple","partidasRanking",true)
-  +btn("📜 Historial de partidas","b-purple","matchHistory",true)
-  +btn("← Volver al inicio","","home",true)
-  +'<p class="note">Con el mando: flechas hasta marcar en amarillo y pulsa OK/Enter. En el móvil, toca con el dedo.</p>');
- on("ranking",ranking);
- on("partidasRanking",partidasRanking);
- on("matchHistory",matchHistoryScreen);
- on("home",home);
-}
-function toolsMenu(){
- screen="toolsMenu";stopMic();
- render('<h1>🛠️ Reiniciar ranking / añadir canción</h1>'
-  +'<p class="sub">Reiniciar pone el ranking general a 0 y pide <b>doble validación</b> antes de borrar nada. '
-  +'Añadir canción guarda un enlace de YouTube en el almacén de este aparato.</p>'
-  +(S.players.length?btn("↺ Reiniciar ranking general (todos a 0)","b-amber","resetRanking",true)
-    .replace("<button ","<button data-focus "):"")
-  +btn("➕ Añadir canción (pegar enlace)","b-pink","addSong",true)
-   .replace("<button ",S.players.length?"<button ":"<button data-focus ")
-  +btn("← Volver al inicio","","home",true)
-  +'<p class="note">Con el mando: flechas hasta marcar en amarillo y pulsa OK/Enter. En el móvil, toca con el dedo.</p>');
- on("resetRanking",function(){confirmResetRanking("tools",1);});
- on("addSong",function(){addSong("tools");});
- on("home",home);
 }
 
 function openSetup(){
@@ -1245,7 +1234,7 @@ function matchRanking(){
 }
 function addSong(from){
  screen="addSong";stopMic();
- var backTo=function(){if(from==="tools")toolsMenu();else home();};
+ var backTo=function(){if(from==="tools")toolsOpen=true;home();};
  render('<h1>➕ Añadir canción</h1>'
   +'<p class="sub">Pega el enlace de YouTube (karaoke). Se guarda en este dispositivo. Las que me pases por WhatsApp aparecen solas al abrir.</p>'
   +'<input id="link" placeholder="https://youtu.be/…  o  https://www.youtube.com/watch?v=…" data-focus>'
