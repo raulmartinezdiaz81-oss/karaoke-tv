@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Karaoke</title>
-<!-- Karaoke web v14 · pantalla de cantar reacondicionada y chula en TV: vídeo protagonista entero, panel del juez en tarjeta ordenada sin texto gigante, botones completos abajo y quién canta/puntos claros · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
+<!-- Karaoke web v15 · actualización que sí salta: prueba GitHub Pages, raw y la API de GitHub con marca única, descarta copias viejas de caché y no se cae si fallan las canciones · pantalla de cantar reacondicionada y chula en TV: vídeo protagonista entero, panel del juez en tarjeta ordenada sin texto gigante, botones completos abajo y quién canta/puntos claros · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;min-height:100%}
@@ -153,9 +153,12 @@ input::placeholder{color:#c4b5fd}
 <div id="toast"></div>
 <script>
 "use strict";
-var APP_VERSION="v14";
+var APP_VERSION="v15";
 var APP_URL="https://raw.githubusercontent.com/raulmartinezdiaz81-oss/karaoke-tv/main/index.html";
+var APP_PAGE_URL="https://raulmartinezdiaz81-oss.github.io/karaoke-tv/index.html";
+var APP_API_URL="https://api.github.com/repos/raulmartinezdiaz81-oss/karaoke-tv/contents/index.html?ref=main";
 var LIST_URL="https://raw.githubusercontent.com/raulmartinezdiaz81-oss/karaoke-tv/main/canciones.json";
+var LIST_PAGE_URL="https://raulmartinezdiaz81-oss.github.io/karaoke-tv/canciones.json";
 var ORIGIN="https://es.raul.karaoketv";
 var AV=["🎤","🦁","🐼","🦊","🐸","🦄","🐯","🐵","🦉","🐺","🦋","⭐"];
 var MEDALS=["🥇","🥈","🥉"];
@@ -372,10 +375,23 @@ function mergeSongs(data){
  if(changed)save();
  return added;
 }
+function bust(){return "karaoke="+Date.now()+"-"+Math.floor(Math.random()*1e9);}
+function fetchTextFresh(url,headers){
+ var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+ var timer=ctrl?setTimeout(function(){try{ctrl.abort();}catch(e){}},9000):null;
+ var sep=url.indexOf("?")>=0?"&":"?";
+ return fetch(url+sep+bust(),{cache:"no-store",credentials:"omit",
+   headers:headers||{},signal:ctrl?ctrl.signal:undefined})
+  .then(function(r){if(timer)clearTimeout(timer);
+   if(!r.ok)throw new Error("http "+r.status);return r.text();})
+  .catch(function(e){if(timer)clearTimeout(timer);throw e;});
+}
 function fetchSongs(){
- return fetch(LIST_URL+"?t="+Date.now(),{cache:"no-store"})
-  .then(function(r){if(!r.ok)throw new Error("http");return r.json();})
-  .then(function(data){return mergeSongs(data);});
+ /* Las canciones se intentan por dos vías; si fallan, la actualización
+    de la aplicación NO se cae con ellas. */
+ return fetchTextFresh(LIST_PAGE_URL)
+  .catch(function(){return fetchTextFresh(LIST_URL);})
+  .then(function(txt){return mergeSongs(JSON.parse(txt));});
 }
 function syncSongs(manual){
  return fetchSongs().then(function(added){
@@ -406,27 +422,53 @@ function appHash(html){
  return String(h);
 }
 function versionNum(v){var n=parseInt(String(v||"").replace(/\D/g,""),10);return isNaN(n)?0:n;}
+function fetchAppFresh(){
+ /* Tres vías a GitHub, cada una con marca única para saltar la caché.
+    Se prueban en orden y nos quedamos con la primera que traiga una
+    versión más nueva que la que corre; una copia vieja de caché (la
+    que dejaba la TV en la v13) se descarta y se prueba la siguiente.
+    Si ninguna es más nueva, se reinicia con la mejor copia válida. */
+ var sources=[
+  {url:APP_PAGE_URL},
+  {url:APP_URL},
+  {url:APP_API_URL,headers:{"Accept":"application/vnd.github.raw+json"}}
+ ];
+ var best=null;
+ function valid(html){
+  return html&&html.length>5000&&html.indexOf("Karaoke")>=0&&
+   html.indexOf("__mic")>=0&&appVersionOf(html);
+ }
+ function tryNext(i){
+  if(i>=sources.length){
+   if(best)return Promise.resolve(best);
+   throw new Error("sin copia válida");
+  }
+  return fetchTextFresh(sources[i].url,sources[i].headers)
+   .then(function(html){
+    if(!valid(html))return tryNext(i+1);
+    var ver=appVersionOf(html);
+    if(versionNum(ver)>versionNum(APP_VERSION))return html;
+    if(!best||versionNum(ver)>versionNum(appVersionOf(best)))best=html;
+    return tryNext(i+1);
+   })
+   .catch(function(){return tryNext(i+1);});
+ }
+ return tryNext(0);
+}
 function updateApp(){
  if(updatingApp)return;
  updatingApp=true;
  save(); /* estado a salvo antes de tocar nada */
  toast("🔄 Reiniciando la aplicación y trayendo lo nuevo…");
- var stamp="?t="+Date.now();
- Promise.all([
-  fetch(APP_URL+stamp,{cache:"no-store"}).then(function(r){
-   if(!r.ok)throw new Error("http");return r.text();}),
-  fetchSongs()
- ]).then(function(res){
-  var html=res[0],added=res[1];
-  if(!html||html.length<5000||html.indexOf("Karaoke")<0||html.indexOf("__mic")<0)
-   throw new Error("bad");
-  var newVer=appVersionOf(html),hash=appHash(html);
-  var isNewer=versionNum(newVer)>versionNum(APP_VERSION);
-  var changedSameVer=!isNewer&&versionNum(newVer)===versionNum(APP_VERSION)&&
-   !!S.appHash&&S.appHash!==hash;
-  /* Reinicio sin salir: se aplica lo traído de GitHub aquí mismo, haya
-     versión nueva o sea la misma (reiniciar de verdad, no solo avisar). */
-  {
+ var songsP=fetchSongs().catch(function(){return -1;});
+ fetchAppFresh().then(function(html){
+  return songsP.then(function(added){
+   var newVer=appVersionOf(html),hash=appHash(html);
+   if(versionNum(newVer)<versionNum(APP_VERSION))
+    throw new Error("copia vieja "+newVer);
+   var isNewer=versionNum(newVer)>versionNum(APP_VERSION);
+   var changedSameVer=!isNewer&&versionNum(newVer)===versionNum(APP_VERSION)&&
+    !!S.appHash&&S.appHash!==hash;
    S.appHash=hash;
    S.pendingUpdate={version:newVer||APP_VERSION,added:added,
     updated:!!(isNewer||changedSameVer),
@@ -438,11 +480,11 @@ function updateApp(){
    try{stopPhoneMic();}catch(e){}
    try{if(remote.client)remote.client.close();}catch(e){}
    document.open();document.write(html);document.close();
-   return;
-  }
+  });
  }).catch(function(){
   updatingApp=false;
-  toast("Sin internet: no se pudo reiniciar trayendo lo nuevo. Sigues con la "+APP_VERSION+" y todo lo guardado");
+  toast("No se pudo traer la versión nueva. Sigues con la "+APP_VERSION+
+   " y todo lo guardado; prueba otra vez en un minuto");
  });
 }
 window.__karaokeUpdate={updateApp:updateApp,version:APP_VERSION,
