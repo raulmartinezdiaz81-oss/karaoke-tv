@@ -5,9 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Karaoke</title>
-<!-- Karaoke web v23 · diseño móvil web reacondicionado solo para el móvil (vertical y horizontal, barras del navegador y zona segura): tarjetas y botones compactos y enteros, vídeo a todo el ancho al cantar, panel del juez que llena sin huecos y nada cortado ni saliéndose; la TV, el juez, las canciones, los rankings, las partidas y el historial quedan como estaban · v22 · «Bonito, Bonito» con vídeo que sí se reproduce dentro (el anterior lo tenía bloqueado; se sustituye solo en el almacén, sin duplicar) y las canciones se piden por las tres vías de GitHub y se juntan, para que una copia vieja de caché no deje fuera las nuevas ni los cambios · v21 · sin cantar, cero: la calibración solo cuenta con la música sonando de verdad, la música de fondo no da puntos ni la primera estrella, y la primera estrella solo llega cantando con voz entonada cerca del micro · v20 · ranking de partidas separado del general: los puntos de partidas con más gente van solo al ranking de partidas y los de cantar suelto solo al general, sin mezclarse; historial de partidas guardado entre visitas con fecha, jugadores, canciones, puntos y ganador, y detalle al tocar cada partida · v19 · estrellas según lo que hagas: índice del juez 0-100 (afinación 50 + constancia 40 + aguante 10), de 1 a 5 estrellas con bandas estrechas, en directo en el panel y explicado al final en cristiano; parar pronto pone tope; dueto y detalle del ranking guardan las mismas estrellas · v18 · reiniciar el ranking general pide doble validación en cristiano (dos pantallas de confirmación, «No» marcado por defecto, mando y dedo) para que no se borre por un toque sin querer · Waka Waka cambiado a karaoke de verdad que marca la palabra (KaraokeMedia, en español, sustituye al vídeo con letra sin duplicar) · v17: panel del juez sin salirse: botones Terminar/YouTube/Cancelar en tres columnas que encogen dentro de la tarjeta, completos en TV y móvil · «Si me voy» de Paula Rojo cambiado al lyric vídeo que sí se incrusta (la copia bloqueada por UMG se sustituye sola en el almacén, sin duplicar) · actualización que sí salta: prueba GitHub Pages, raw y la API de GitHub con marca única, descarta copias viejas de caché y no se cae si fallan las canciones · pantalla de cantar reacondicionada y chula en TV: vídeo protagonista entero, panel del juez en tarjeta ordenada sin texto gigante, botones completos abajo y quién canta/puntos claros · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
+<!-- Karaoke web v24 · móvil con letra grande del sistema: escala de letra fijada dentro de la app, el diseño de móvil tumbado solo entra en horizontal (en vertical las tarjetas de elegir van una debajo de otra aunque el alto útil sea pequeño) y ningún texto se sale de su tarjeta; cantando en el propio móvil el juez local ya oye la voz (la función propia performance() pisaba window.performance y el micrófono web moría al arrancar; renombrada), arranca el audio en el toque, reanuda si el navegador lo deja suspendido, usa umbrales para voz y música en el mismo aparato y, si el micrófono está bloqueado, lo dice en cristiano con botón para permitirlo y reintentar; la TV queda como estaba · v23 · diseño móvil web reacondicionado solo para el móvil (vertical y horizontal, barras del navegador y zona segura): tarjetas y botones compactos y enteros, vídeo a todo el ancho al cantar, panel del juez que llena sin huecos y nada cortado ni saliéndose; la TV, el juez, las canciones, los rankings, las partidas y el historial quedan como estaban · v22 · «Bonito, Bonito» con vídeo que sí se reproduce dentro (el anterior lo tenía bloqueado; se sustituye solo en el almacén, sin duplicar) y las canciones se piden por las tres vías de GitHub y se juntan, para que una copia vieja de caché no deje fuera las nuevas ni los cambios · v21 · sin cantar, cero: la calibración solo cuenta con la música sonando de verdad, la música de fondo no da puntos ni la primera estrella, y la primera estrella solo llega cantando con voz entonada cerca del micro · v20 · ranking de partidas separado del general: los puntos de partidas con más gente van solo al ranking de partidas y los de cantar suelto solo al general, sin mezclarse; historial de partidas guardado entre visitas con fecha, jugadores, canciones, puntos y ganador, y detalle al tocar cada partida · v19 · estrellas según lo que hagas: índice del juez 0-100 (afinación 50 + constancia 40 + aguante 10), de 1 a 5 estrellas con bandas estrechas, en directo en el panel y explicado al final en cristiano; parar pronto pone tope; dueto y detalle del ranking guardan las mismas estrellas · v18 · reiniciar el ranking general pide doble validación en cristiano (dos pantallas de confirmación, «No» marcado por defecto, mando y dedo) para que no se borre por un toque sin querer · Waka Waka cambiado a karaoke de verdad que marca la palabra (KaraokeMedia, en español, sustituye al vídeo con letra sin duplicar) · v17: panel del juez sin salirse: botones Terminar/YouTube/Cancelar en tres columnas que encogen dentro de la tarjeta, completos en TV y móvil · «Si me voy» de Paula Rojo cambiado al lyric vídeo que sí se incrusta (la copia bloqueada por UMG se sustituye sola en el almacén, sin duplicar) · actualización que sí salta: prueba GitHub Pages, raw y la API de GitHub con marca única, descarta copias viejas de caché y no se cae si fallan las canciones · pantalla de cantar reacondicionada y chula en TV: vídeo protagonista entero, panel del juez en tarjeta ordenada sin texto gigante, botones completos abajo y quién canta/puntos claros · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+/* Letra grande del sistema: la escala se fija dentro de la app (como en
+   el juego familiar) para que el navegador no infle los textos y rompa
+   las tarjetas en el móvil de Raúl. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,.card,.choice,.histrow{max-width:100%;min-width:0;overflow-wrap:break-word}
+button,.choice{white-space:normal}
 html,body{margin:0;padding:0;min-height:100%}
 body{font-family:system-ui,Roboto,Arial,sans-serif;color:#fff;
  background:linear-gradient(135deg,#160a2e,#3b0764 55%,#831843);min-height:100vh}
@@ -99,7 +105,7 @@ input::placeholder{color:#c4b5fd}
  .singhead{min-height:32px}.singhead .who{font-size:20px}.singhead .score{font-size:25px}
  .singbtns button{min-height:46px;font-size:clamp(12px,1.25vw,16px)}
 }
-@media (max-height:540px){
+@media (max-height:540px) and (orientation:landscape){
  .singpage{height:calc(100dvh - 36px)}
  .video iframe{width:min(100%,calc((100dvh - 96px)*16/9))}
  .side h2{display:none}
@@ -168,8 +174,11 @@ input::placeholder{color:#c4b5fd}
  .note{font-size:14px}.warn{font-size:17px}
  button{font-size:17px;padding:12px 14px;min-height:52px;border-radius:14px}
  button:focus,.card:focus,input:focus{outline-width:4px;outline-offset:2px}
- .choice{font-size:24px;padding:20px 18px;margin:10px 6px;border-radius:18px}
- .choice .s{font-size:16px;margin-top:6px}
+ .choice{display:block;width:calc(100% - 12px);font-size:23px;line-height:1.2;
+  padding:18px;margin:10px 6px;border-radius:18px;overflow-wrap:break-word}
+ .choice .s{font-size:15px;line-height:1.35;margin-top:6px;overflow-wrap:break-word}
+ .row button,.rankactions button{flex:1 1 calc(100% - 12px)}
+ input#micCode{font-size:28px!important;letter-spacing:3px!important}
  .card{gap:12px;padding:10px 12px;margin:7px 0;border-radius:14px}
  .card>span{min-width:0}
  .card img{width:88px;height:50px;border-radius:8px}
@@ -212,7 +221,7 @@ input::placeholder{color:#c4b5fd}
  .singbtns{gap:8px}
  .singbtns button{font-size:16px;min-height:56px;padding:10px 2px}
 }
-@media (max-height:540px) and (max-width:1023px){
+@media (max-height:540px) and (max-width:1023px) and (orientation:landscape){
  /* Móvil en horizontal: no es una TV pequeña, es un móvil tumbado. */
  html{background:#160a2e}
  html,body{overflow-x:hidden}
@@ -267,7 +276,7 @@ input::placeholder{color:#c4b5fd}
 <div id="toast"></div>
 <script>
 "use strict";
-var APP_VERSION="v23";
+var APP_VERSION="v24";
 var APP_URL="https://raw.githubusercontent.com/raulmartinezdiaz81-oss/karaoke-tv/main/index.html";
 var APP_PAGE_URL="https://raulmartinezdiaz81-oss.github.io/karaoke-tv/index.html";
 var APP_API_URL="https://api.github.com/repos/raulmartinezdiaz81-oss/karaoke-tv/contents/index.html?ref=main";
@@ -592,7 +601,7 @@ function matchHistoryDetail(id){
    40 (qué parte del tiempo se te oyó cantar) y aguante 10 (aguantar la
    canción; parar muy pronto pone tope a las estrellas). */
 function clamp01(x){return Math.max(0,Math.min(1,x));}
-function performance(score,voicePct,secs,voicedSecs,naturalEnd,applauseStars){
+function judgePerformance(score,voicePct,secs,voicedSecs,naturalEnd,applauseStars){
  if(applauseStars!==null&&applauseStars!==undefined)
   return{stars:Math.max(0,Math.min(5,applauseStars)),index:null,applause:true};
  if(!score||score<=0)return{stars:0,index:0,tune:0,constancy:0,endurance:0,cap:0};
@@ -628,9 +637,9 @@ function performance(score,voicePct,secs,voicedSecs,naturalEnd,applauseStars){
 function starsFor(score,perf){
  if(perf&&typeof perf==="object"&&perf.stars!==undefined)return perf.stars;
  if(perf&&typeof perf==="object")
-  return performance(score,perf.voicePct,perf.secs,perf.voicedSecs,
+  return judgePerformance(score,perf.voicePct,perf.secs,perf.voicedSecs,
    perf.naturalEnd,perf.applauseStars).stars;
- return performance(score,0,0,0,false,null).stars;
+ return judgePerformance(score,0,0,0,false,null).stars;
 }
 function starsText(n){var t="";for(var i=0;i<n;i++)t+="⭐";return t;}
 function starsRow(n){var t="";for(var i=0;i<5;i++)t+=(i<n?"⭐":"☆");return t;}
@@ -1396,8 +1405,18 @@ function detectPitch(buf,sampleRate){
  if(shift>1)shift=1;if(shift<-1)shift=-1;
  return{freq:sr/(chosen+shift),clarity:Math.max(0,Math.min(1,r1))};
 }
-function createJudge(){
- var J={bg:0.018,bgInit:false,calibMs:0,calibAudibleMs:0,calibDone:false,
+function createJudge(profile){
+ /* En el propio móvil la música sale por el mismo aparato que escucha:
+    el fondo es más alto y la voz no puede sonar 2,3 veces por encima
+    como con un micro separado. Perfil local con umbrales propios; el
+    de TV/micro de la TV queda como estaba. Sin cantar sigue siendo
+    cero: la calibración aprende la música y la música sola no puntúa. */
+ var local=profile==="phoneLocal";
+ var T=local?{bgCap:0.30,calibRms:0.010,clarity:0.55,ratio:1.45,rms:0.028,
+   excess:1.25,excessRatio:2.0,candidateMs:320,dropRatio:1.25,dropClarity:0.45}
+  :{bgCap:0.18,calibRms:0.015,clarity:0.62,ratio:2.30,rms:0.045,
+   excess:2.0,excessRatio:3.4,candidateMs:500,dropRatio:1.90,dropClarity:0.52};
+ var J={t:T,local:local,bg:0.018,bgInit:false,calibMs:0,calibAudibleMs:0,calibDone:false,
   lastPitch:0,stableMs:0,lastMidi:-1,pendingMidi:-1,pendingMs:0,changes:0,
   candidateMs:0,candidateMidi:-1,singing:false,msg:"",msgAt:0,praiseIdx:0,bgBands:null,
   reset:function(){
@@ -1463,12 +1482,12 @@ function createJudge(){
        arrancar hay silencio o una intro flojita, esperar a oír la música.
        Si no, el fondo quedaba en casi nada y al entrar la música fuerte
        parecía voz y regalaba puntos sin cantar. */
-    if(rms>=0.015)J.calibAudibleMs+=dt;
-    if(!J.bgInit){J.bg=Math.max(0.006,Math.min(0.18,rms));J.bgInit=true;}
+    if(rms>=J.t.calibRms)J.calibAudibleMs+=dt;
+    if(!J.bgInit){J.bg=Math.max(0.006,Math.min(J.t.bgCap,rms));J.bgInit=true;}
     else if(rms<J.bg)J.bg=J.bg*0.80+rms*0.20;      /* baja rápido al fondo real */
     else J.bg=J.bg*0.94+rms*0.06;                  /* sube despacio: si canta, no lo aprende */
-    J.bg=Math.max(0.006,Math.min(0.18,J.bg));
-    if(rms>=0.015)J.learnBands(bands,0.25);
+    J.bg=Math.max(0.006,Math.min(J.t.bgCap,J.bg));
+    if(rms>=J.t.calibRms)J.learnBands(bands,0.25);
     if(J.calibAudibleMs>=1800||J.calibMs>=8000)J.calibDone=true;
     out.state="calibrating";out.ratio=rms/Math.max(J.bg,1e-6);
     out.msg=J.setMsg("⚖️ Juez aprendiendo la música de fondo… 2 segundos sin cantar",now,true);
@@ -1490,26 +1509,29 @@ function createJudge(){
    /* Voz de verdad: cerca del micro (muy por encima del fondo musical),
       tono claro en rango de voz y armónicos por encima del fondo. */
    var midiNow=pd.freq>0?Math.round(69+12*Math.log(pd.freq/440)/Math.LN2):-1;
-   var voiceLike=pd.freq>=70&&pd.freq<=600&&pd.clarity>=0.62&&
-    ratio>=2.30&&rms>=0.045&&(excess>=2.0||ratio>=3.4);
+   var voiceLike=pd.freq>=70&&pd.freq<=600&&pd.clarity>=J.t.clarity&&
+    ratio>=J.t.ratio&&rms>=J.t.rms&&(excess>=J.t.excess||ratio>=J.t.excessRatio);
    if(voiceLike){
     /* Para empezar a puntuar hay que sostener una nota de voz cerca del
        micro un rato seguido: un golpe de música no basta. */
     if(J.candidateMidi>=0&&Math.abs(midiNow-J.candidateMidi)<=1)
      J.candidateMs+=dt;
     else{J.candidateMidi=midiNow;J.candidateMs=dt;}
-    if(J.candidateMs>=500)J.singing=true;
+    if(J.candidateMs>=J.t.candidateMs)J.singing=true;
    }else{
     J.candidateMs=0;J.candidateMidi=-1;
-    if(ratio<1.90||pd.clarity<0.52)J.singing=false;
+    if(ratio<J.t.dropRatio||pd.clarity<J.t.dropClarity)J.singing=false;
    }
    /* Fondo adaptativo: aprende la música cuando no hay voz cantando;
       si parece voz cercana, casi no aprende para no comerse al cantante. */
    if(!J.singing){
-    var alpha=rms>J.bg?((voiceLike||ratio>1.8)?dt/2600:dt/900):dt/650;
+    /* Si parece voz y se está confirmando, el fondo casi no sube: si
+       subiera, se comería a la voz antes de que el juez la acepte y
+       nunca puntuaría (pasaba cantando en el móvil). */
+    var alpha=rms>J.bg?(voiceLike?dt/14000:(ratio>1.8?dt/2600:dt/900)):dt/650;
     J.bg+=(rms-J.bg)*Math.min(0.25,alpha);
-    J.bg=Math.max(0.006,Math.min(0.18,J.bg));
-    J.learnBands(bands,(voiceLike||ratio>1.8)?0.02:0.06);
+    J.bg=Math.max(0.006,Math.min(J.t.bgCap,J.bg));
+    J.learnBands(bands,voiceLike?0.004:(ratio>1.8?0.02:0.06));
    }
    /* Entonación: nota estable y cambios de nota sostenidos. */
    var midi=pd.freq>0?Math.round(69+12*Math.log(pd.freq/440)/Math.LN2):-1;
@@ -1690,6 +1712,7 @@ function sing(){
     antes de que la marca llegue por canciones.json. */
  yt.noCaptions=!!(currentSong.sinSubtitulos||currentSong.id==="BTViivdQ0_o");
  mic.score=0;mic.level=0;mic.voicedMs=0;mic.totalMs=0;mic.start=Date.now();
+ mic.judge=createJudge(deviceMode==="phone-karaoke"?"phoneLocal":"standard");
  mic.judge.reset();mic.bridgeBase=0;mic.bridgeVoicedBase=0;
  /* YouTube exige identificar la app con Referer (si no, Error 153):
     la carcasa carga esta página con base https://es.raul.karaoketv y el
@@ -1716,7 +1739,7 @@ function sing(){
     +'<div class="dr"><span>'+esc(duet[0].avatar)+" "+esc(duet[0].name)+'</span><span id="duetScore0">⭐ 0</span></div>'
     +'<div class="dr"><span>'+esc(duet[1].avatar)+" "+esc(duet[1].name)+'</span><span id="duetScore1">⭐ 0</span></div>'
     +'<div class="note">Los puntos del juez se reparten entre los dos, mitad para cada uno.</div></div>':"")
-  +'<p class="note" id="micNote"></p>'
+  +'<p class="note" id="micNote"></p><div id="micRetry"></div>'
   +'<div class="singbtns">'
   +btn("🏁 Terminar","b-pink","finish")
   +btn("▶ YouTube","","openYt")
@@ -1783,7 +1806,7 @@ function micUi(level,score,voiced,info){
     así que van subiendo si sigues cantando. */
  var secsNow=Math.max(0,Math.round((Date.now()-mic.start)/1000));
  var voicePctNow=mic.totalMs>0?Math.round(100*mic.voicedMs/mic.totalMs):0;
- var perfNow=performance(Math.floor(score),voicePctNow,secsNow,
+ var perfNow=judgePerformance(Math.floor(score),voicePctNow,secsNow,
   mic.voicedMs/1000,false,null);
  var sl=document.getElementById("starsLive");
  if(sl)sl.innerHTML=starsRow(perfNow.stars)
@@ -1817,27 +1840,58 @@ window.__mic=function(level,score,voiced,voicedMs,totalMs,note,msg,state,bgLevel
 window.__micStatus=function(msg){
  var el=document.getElementById("levelText");if(el)el.textContent=msg;
 };
+function micBlocked(msg){
+ /* En cristiano y con salida: qué pasa y cómo permitirlo, sin dejar al
+    cantante con un panel mudo. El botón reintenta en el toque, que es
+    cuando el navegador deja pedir el micrófono y arrancar el audio. */
+ window.__micStatus(msg);
+ micNote(msg);
+ var box=document.getElementById("micRetry");
+ if(box){box.innerHTML=btn("🎙️ Permitir el micrófono y reintentar","b-pink","retryMic",true);
+  on("retryMic",function(){box.innerHTML="";startMic();});}
+}
 function startMic(){
+ if(mic.starting)return;
  mic.running=true;
  if(bridge&&bridge.startMic){bridge.startMic();return;}
- /* En navegador (sin carcasa): micrófono web, misma puntuación de fiesta. */
+ /* En navegador (sin carcasa): micrófono web. El contexto de audio se
+    crea y se reanuda AQUÍ, en el toque de cantar: si se crea después
+    de pedir permiso, Chrome lo deja suspendido y el juez no oye nada
+    aunque el micrófono esté permitido. */
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-  window.__micStatus("No hay micrófono disponible: puntuarán los aplausos al terminar.");return;}
+  micBlocked("🎙️ Este navegador no deja usar el micrófono aquí. Abre el enlace en Chrome y con https; si no, puntuarán los aplausos al terminar.");
+  return;}
+ var AC=window.AudioContext||window.webkitAudioContext;
+ try{mic.ctx=new AC();}catch(e){mic.ctx=null;}
+ if(mic.ctx&&mic.ctx.resume)mic.ctx.resume().catch(function(){});
+ mic.starting=true;
  navigator.mediaDevices.getUserMedia({audio:{
-   echoCancellation:true,noiseSuppression:false,autoGainControl:false}})
+   /* En el propio móvil, la cancelación de eco quita la música que sale
+      por su altavoz y la ganancia automática levanta la voz floja. */
+   echoCancellation:true,noiseSuppression:false,
+   autoGainControl:deviceMode==="phone-karaoke"}})
  .then(function(stream){
+  mic.starting=false;
   if(!mic.running){stream.getTracks().forEach(function(t){t.stop();});return;}
   mic.stream=stream;
-  mic.ctx=new (window.AudioContext||window.webkitAudioContext)();
+  if(!mic.ctx)mic.ctx=new AC();
+  if(mic.ctx.resume)mic.ctx.resume().catch(function(){});
+  mic.ctx.onstatechange=function(){
+   if(mic.running&&mic.ctx&&mic.ctx.state==="suspended")
+    mic.ctx.resume().catch(function(){});};
+  var track=stream.getAudioTracks&&stream.getAudioTracks()[0];
+  if(track)track.onended=function(){
+   if(mic.running&&screen==="sing")
+    micBlocked("🎙️ El micrófono se ha parado. Toca «Permitir el micrófono y reintentar» y canta cerca del móvil.");};
   var src=mic.ctx.createMediaStreamSource(stream);
   var an=mic.ctx.createAnalyser();an.fftSize=4096;an.smoothingTimeConstant=0.55;
   src.connect(an);
   var buf=new Float32Array(an.fftSize);
   var freq=new Float32Array(an.frequencyBinCount);
-  var last=performance.now(),lastAn=0;
+  var last=window.performance.now(),lastAn=0;
   var tick=function(){
    if(!mic.running)return;
-   var now=performance.now();
+   var now=window.performance.now();
    if(now-lastAn>=45){
     var dt=Math.max(1,now-last);last=now;lastAn=now;
     an.getFloatTimeDomainData(buf);
@@ -1853,11 +1907,20 @@ function startMic(){
    mic.raf=requestAnimationFrame(tick);
   };
   tick();
- }).catch(function(){
-  window.__micStatus("Sin permiso de micrófono: puntuarán los aplausos al terminar.");});
+ }).catch(function(err){
+  mic.starting=false;
+  if(mic.ctx){try{mic.ctx.close();}catch(e){}mic.ctx=null;}
+  var name=err&&err.name||"";
+  if(name==="NotAllowedError"||name==="SecurityError")
+   micBlocked("🎙️ El navegador ha bloqueado el micrófono, por eso el juez no oye tu voz. Toca el candado o el icono de ajustes junto a la dirección, entra en Permisos → Micrófono → Permitir, y luego toca «Permitir el micrófono y reintentar».");
+  else if(name==="NotFoundError"||name==="OverconstrainedError")
+   micBlocked("🎙️ No se encuentra micrófono en este aparato. Si no, puntuarán los aplausos al terminar.");
+  else
+   micBlocked("🎙️ No se ha podido abrir el micrófono. Toca «Permitir el micrófono y reintentar»; si sigue igual, puntuarán los aplausos al terminar.");
+ });
 }
 function stopMic(){
- mic.running=false;
+ mic.running=false;mic.starting=false;
  if(bridge&&bridge.stopMic)try{bridge.stopMic();}catch(e){}
  if(mic.raf)cancelAnimationFrame(mic.raf);
  if(mic.stream){mic.stream.getTracks().forEach(function(t){t.stop();});mic.stream=null;}
@@ -1891,7 +1954,7 @@ function applause(){
 }
 function applyScore(score,voicePct,secs,opts){
  opts=opts||{};
- var perf=performance(score,voicePct,secs,opts.voicedSecs,
+ var perf=judgePerformance(score,voicePct,secs,opts.voicedSecs,
   opts.naturalEnd,opts.applauseStars);
  var duet=duetPlayers();
  lastSplit=null;
@@ -1946,7 +2009,7 @@ function result(){
  screen="result";stopMic();
  var score=lastScore;
  var duetRes=(lastSplit&&lastSplit.length===2)?lastSplit:null;
- var perf=lastPerf||performance(score,lastVoicePct,lastSecs,0,false,null);
+ var perf=lastPerf||judgePerformance(score,lastVoicePct,lastSecs,0,false,null);
  var stars=starsRow(perf.stars);
  var verdict=perf.stars>=5?"🔥 ¡Actuación de estrella!":perf.stars===4?"🌟 ¡Muy bien cantado!":
   perf.stars===3?"🎶 ¡Buen turno!":perf.stars===2?"👏 ¡A seguir practicando!":
@@ -2356,6 +2419,9 @@ function startPhoneMic(){
   toast("Este navegador no deja usar el micrófono. Abre el enlace del QR en Chrome.");
   return;
  }
+ var AC=window.AudioContext||window.webkitAudioContext;
+ try{phoneMic.ctx=new AC();}catch(e){phoneMic.ctx=null;}
+ if(phoneMic.ctx&&phoneMic.ctx.resume)phoneMic.ctx.resume().catch(function(){});
  navigator.mediaDevices.getUserMedia({audio:{
    echoCancellation:true,noiseSuppression:false,autoGainControl:false}})
  .then(function(stream){
@@ -2376,16 +2442,20 @@ function startPhoneMic(){
     +btn("⏹ Parar el micrófono","b-dark","stopPhoneMicBtn",true);
    on("stopPhoneMicBtn",function(){stopPhoneMic();phoneMicScreen(phoneMic.code);});
   }
-  phoneMic.ctx=new (window.AudioContext||window.webkitAudioContext)();
+  if(!phoneMic.ctx)phoneMic.ctx=new AC();
+  if(phoneMic.ctx.resume)phoneMic.ctx.resume().catch(function(){});
+  phoneMic.ctx.onstatechange=function(){
+   if(phoneMic.running&&phoneMic.ctx&&phoneMic.ctx.state==="suspended")
+    phoneMic.ctx.resume().catch(function(){});};
   var src=phoneMic.ctx.createMediaStreamSource(stream);
   var an=phoneMic.ctx.createAnalyser();an.fftSize=4096;an.smoothingTimeConstant=0.55;
   src.connect(an);
   var buf=new Float32Array(an.fftSize);
   var freq=new Float32Array(an.frequencyBinCount);
-  var last=performance.now(),lastAn=0,lastJudge=null;
+  var last=window.performance.now(),lastAn=0,lastJudge=null;
   var tick=function(){
    if(!phoneMic.running)return;
-   var now=performance.now();
+   var now=window.performance.now();
    if(now-lastAn>=45){
     var dt=Math.max(1,now-last);last=now;lastAn=now;
     an.getFloatTimeDomainData(buf);
@@ -2415,8 +2485,12 @@ function startPhoneMic(){
   };
   tick();
   phoneMicHello();
- }).catch(function(){
-  toast("Sin permiso de micrófono: actívalo para que la TV te escuche.");
+ }).catch(function(err){
+  if(phoneMic.ctx){try{phoneMic.ctx.close();}catch(e){}phoneMic.ctx=null;}
+  var name=err&&err.name||"";
+  toast(name==="NotAllowedError"||name==="SecurityError"
+   ?"🎙️ Micrófono bloqueado: toca el candado junto a la dirección → Permisos → Micrófono → Permitir, y vuelve a tocar «Activar el micrófono»."
+   :"Sin permiso de micrófono: actívalo para que la TV te escuche.");
  });
 }
 function phoneMicUi(level,voiced,info){
