@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Karaoke</title>
-<!-- Karaoke web v7 · se actualiza sola desde GitHub (repo karaoke-tv) · móvil como micrófono de la TV -->
+<!-- Karaoke web v8 · se actualiza sola desde GitHub (repo karaoke-tv) · juez de entonación: solo puntúa la voz, no la música -->
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;min-height:100%}
@@ -38,8 +38,11 @@ input::placeholder{color:#c4b5fd}
 .singwrap{display:flex;gap:22px;align-items:stretch}
 .video{flex:2.2;min-width:0}.video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000;display:block}
 .side{flex:1;min-width:0}
-.meter{height:36px;background:rgba(255,255,255,.15);border-radius:10px;overflow:hidden;margin:10px 0}
-.meter>div{height:100%;width:0;background:linear-gradient(90deg,#22c55e,#ffd400,#ef4444);transition:width .12s}
+.meter{height:36px;background:rgba(255,255,255,.15);border-radius:10px;overflow:hidden;margin:10px 0;position:relative}
+.meter>div{height:100%;width:0;background:linear-gradient(90deg,#22c55e,#ffd400,#ef4444);transition:width .12s;position:relative;z-index:2}
+.meter>.meterbg{position:absolute;left:0;top:0;height:100%;background:rgba(147,197,253,.45);z-index:1;transition:width .3s}
+.judgemsg{font-size:30px;font-weight:900;color:#ffd400;min-height:42px;margin:8px 0;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.meterleg{font-size:14px;color:#c4b5fd;margin:2px 0 8px}
 .big{font-size:34px;font-weight:800}.score{color:#ffd400;font-size:32px;font-weight:800}
 .center{text-align:center}.center .row{justify-content:center}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#111827;
@@ -448,31 +451,287 @@ function ranking(){
  on("reset",function(){S.players.forEach(function(p){p.total=0;p.best=0;p.turns=0;});S.turn=0;save();ranking();});
 }
 
-/* ---------- cantar: vídeo + sonómetro ---------- */
-var mic={score:0,level:0,voicedMs:0,totalMs:0,start:0,running:false,stream:null,ctx:null,raf:0};
+
+/* ---------- juez de entonación ----------
+   Escucha solo lo que entra por el micrófono y puntúa como juez de karaoke:
+   claridad del tono (pitch por autocorrelación), nota sostenida, cambios de
+   entonación, constancia y nivel sin saturar. La música de la TV que el
+   móvil oye de fondo se aprende como fondo (calibración corta + fondo
+   adaptativo) y NO da estrellas: para puntuar la voz tiene que sonar cerca
+   del micro, por encima de ese fondo y con tono claro de voz.
+   Honesto: sin la pista del cantante original no se compara nota a nota con
+   la melodía de YouTube; es juez de la entonación que entra por el micro. */
+var NOTE_NAMES=["Do","Do#","Re","Re#","Mi","Fa","Fa#","Sol","Sol#","La","La#","Si"];
+function noteName(freq){
+ if(!freq||freq<40)return "";
+ var midi=Math.round(69+12*Math.log(freq/440)/Math.LN2);
+ return NOTE_NAMES[((midi%12)+12)%12]+(Math.floor(midi/12)-1);
+}
+function detectPitch(buf,sampleRate){
+ /* Autocorrelación normalizada sobre la señal diezmada a la mitad. */
+ var n=Math.floor(buf.length/2),x=new Float32Array(n),i,lag;
+ var mean=0;for(i=0;i<n;i++){x[i]=(buf[2*i]+buf[2*i+1])*0.5;mean+=x[i];}
+ mean/=n;var energy=0;
+ for(i=0;i<n;i++){x[i]-=mean;energy+=x[i]*x[i];}
+ if(energy<1e-7)return{freq:0,clarity:0};
+ var sr=sampleRate/2;
+ var minLag=Math.max(2,Math.floor(sr/600)),maxLag=Math.min(n-2,Math.ceil(sr/70));
+ var bestLag=0,bestR=-1,rs=new Float32Array(maxLag+2);
+ for(lag=minLag;lag<=maxLag;lag++){
+  var num=0,a=0,b=0,lim=n-lag;
+  for(i=0;i<lim;i++){num+=x[i]*x[i+lag];a+=x[i]*x[i];b+=x[i+lag]*x[i+lag];}
+  var r=(a>0&&b>0)?num/Math.sqrt(a*b):0;rs[lag]=r;
+  if(r>bestR){bestR=r;bestLag=lag;}
+ }
+ if(!bestLag||bestR<0.3)return{freq:0,clarity:Math.max(0,bestR)};
+ /* La lag más corta casi tan buena como la mejor: evita bajar una octava. */
+ var chosen=bestLag;
+ for(lag=minLag;lag<bestLag;lag++){
+  if(rs[lag]>=bestR*0.92&&rs[lag]>=rs[lag-1]&&rs[lag]>=rs[lag+1]){chosen=lag;break;}
+ }
+ /* Interpolación parabólica para afinar la frecuencia. */
+ var shift=0,r0=rs[chosen-1]||0,r1=rs[chosen],r2=rs[chosen+1]||0;
+ var den=r0-2*r1+r2;if(den!==0)shift=0.5*(r0-r2)/den;
+ if(shift>1)shift=1;if(shift<-1)shift=-1;
+ return{freq:sr/(chosen+shift),clarity:Math.max(0,Math.min(1,r1))};
+}
+function createJudge(){
+ var J={bg:0.018,bgInit:false,calibMs:0,calibDone:false,
+  lastPitch:0,stableMs:0,lastMidi:-1,pendingMidi:-1,pendingMs:0,changes:0,
+  candidateMs:0,singing:false,msg:"",msgAt:0,praiseIdx:0,bgBands:null,
+  reset:function(){
+   J.bg=0.018;J.bgInit=false;J.calibMs=0;J.calibDone=false;J.lastPitch=0;
+   J.stableMs=0;J.lastMidi=-1;J.pendingMidi=-1;J.pendingMs=0;J.changes=0;
+   J.candidateMs=0;J.singing=false;J.msg="";J.msgAt=0;J.bgBands=null;
+  },
+  bands:function(freqDb,sampleRate){
+   /* 24 bandas logarítmicas 80-8000 Hz: perfil del fondo musical. */
+   if(!freqDb||!freqDb.length)return null;
+   var out=new Float32Array(24),cnt=new Float32Array(24);
+   var binHz=sampleRate/2/freqDb.length;
+   for(var i=1;i<freqDb.length;i++){
+    var f=i*binHz;if(f<80)continue;if(f>8000)break;
+    var b=Math.min(23,Math.floor(24*Math.log(f/80)/Math.log(100)));
+    var p=Math.pow(10,freqDb[i]/10);out[b]+=p;cnt[b]++;
+   }
+   for(var j=0;j<24;j++)if(cnt[j])out[j]/=cnt[j];
+   return out;
+  },
+  learnBands:function(bands,alpha){
+   if(!bands)return;
+   if(!J.bgBands){J.bgBands=Float32Array.from(bands);return;}
+   for(var i=0;i<24;i++)J.bgBands[i]+=(bands[i]-J.bgBands[i])*alpha;
+  },
+  harmonicExcess:function(bands,freq){
+   if(!bands||!J.bgBands||!freq)return 2; /* sin espectro: neutro */
+   var sum=0,wsum=0;
+   for(var h=1;h<=4;h++){
+    var f=freq*h;if(f>7000)break;
+    var b=Math.min(23,Math.max(0,Math.floor(24*Math.log(f/80)/Math.log(100))));
+    var ratio=bands[b]/Math.max(J.bgBands[b],1e-12);
+    var w=1/h;sum+=Math.min(ratio,12)*w;wsum+=w;
+   }
+   return wsum?sum/wsum:2;
+  },
+  setMsg:function(msg,now,force){
+   if(force||msg!==J.msg&&now-J.msgAt>900){J.msg=msg;J.msgAt=now;}
+   return J.msg;
+  },
+  analyze:function(buf,sampleRate,freqDb,dtMs,playing,nowMs){
+   var now=nowMs||Date.now(),dt=Math.max(1,Math.min(250,dtMs||50));
+   var sum=0,peak=0,clip=0,i;
+   for(i=0;i<buf.length;i++){var v=buf[i];sum+=v*v;
+    var av=Math.abs(v);if(av>peak)peak=av;if(av>0.98)clip++;}
+   var rms=Math.sqrt(sum/Math.max(1,buf.length));
+   var db=20*Math.log(rms+1e-9)/Math.LN10;
+   var level=Math.max(0,Math.min(100,(db+55)*2.2));
+   var bands=J.bands(freqDb,sampleRate);
+   var bgDb=20*Math.log(Math.max(J.bg,1e-9))/Math.LN10;
+   var out={level:0,rawLevel:level,bgLevel:Math.max(0,Math.min(100,(bgDb+55)*2.2)),
+    rms:rms,voiced:false,singing:false,scoreDelta:0,
+    pitch:0,clarity:0,note:"",state:"",msg:"",ratio:0,quality:0,changes:J.changes};
+   if(!playing){
+    J.singing=false;J.candidateMs=0;J.stableMs=0;
+    out.state="paused";
+    out.msg=J.setMsg("⏸ Canción en pausa: el juez no puntúa",now,true);
+    return out;
+   }
+   if(!J.calibDone){
+    J.calibMs+=dt;
+    if(!J.bgInit){J.bg=Math.max(0.004,Math.min(0.10,rms));J.bgInit=true;}
+    else if(rms<J.bg)J.bg=J.bg*0.80+rms*0.20;      /* baja rápido al fondo real */
+    else J.bg=J.bg*0.965+rms*0.035;                /* sube despacio: si canta, no lo aprende */
+    J.bg=Math.max(0.004,Math.min(0.10,J.bg));
+    J.learnBands(bands,0.25);
+    if(J.calibMs>=1800)J.calibDone=true;
+    out.state="calibrating";out.ratio=rms/Math.max(J.bg,1e-6);
+    out.msg=J.setMsg("⚖️ Juez aprendiendo la música de fondo… 2 segundos sin cantar",now,true);
+    return out;
+   }
+   var pd=rms>0.008?detectPitch(buf,sampleRate):{freq:0,clarity:0};
+   /* Sonómetro de voz: solo la energía por encima del fondo musical y con
+      tono de voz. La música sola apenas mueve la barra principal. */
+   var voiceRms=Math.sqrt(Math.max(0,rms*rms-Math.pow(J.bg*1.15,2)));
+   voiceRms*=Math.max(0,Math.min(1,(pd.clarity-0.25)/0.35));
+   var vDb=20*Math.log(voiceRms+1e-9)/Math.LN10;
+   out.level=voiceRms>0.004?Math.max(0,Math.min(100,(vDb+55)*2.2)):0;
+   if(rms/Math.max(J.bg,1e-6)<1.5)out.level=Math.min(out.level,10);
+   out.pitch=pd.freq;out.clarity=pd.clarity;
+   out.note=pd.clarity>0.45?noteName(pd.freq):"";
+   var ratio=rms/Math.max(J.bg,1e-6);out.ratio=ratio;
+   var excess=J.harmonicExcess(bands,pd.freq);
+   var saturated=clip/buf.length>0.02||rms>0.42;
+   /* Voz de verdad: cerca del micro (muy por encima del fondo musical),
+      tono claro en rango de voz y armónicos por encima del fondo. */
+   var voiceLike=pd.freq>=70&&pd.freq<=600&&pd.clarity>=0.50&&
+    ratio>=1.90&&rms>=0.035&&(excess>=1.6||ratio>=2.9);
+   if(voiceLike){
+    J.candidateMs+=dt;
+    if(J.candidateMs>=150)J.singing=true;
+   }else{
+    J.candidateMs=0;
+    if(ratio<1.55||pd.clarity<0.42)J.singing=false;
+   }
+   /* Fondo adaptativo: aprende la música cuando no hay voz cantando;
+      si parece voz cercana, casi no aprende para no comerse al cantante. */
+   if(!J.singing){
+    var alpha=rms>J.bg?((voiceLike||ratio>1.8)?dt/6000:dt/1100):dt/650;
+    J.bg+=(rms-J.bg)*Math.min(0.25,alpha);
+    J.bg=Math.max(0.004,Math.min(0.10,J.bg));
+    J.learnBands(bands,(voiceLike||ratio>1.8)?0.008:0.06);
+   }
+   /* Entonación: nota estable y cambios de nota sostenidos. */
+   var midi=pd.freq>0?Math.round(69+12*Math.log(pd.freq/440)/Math.LN2):-1;
+   if(J.singing&&pd.freq>0){
+    if(J.lastPitch>0&&Math.abs(pd.freq-J.lastPitch)/J.lastPitch<0.05)
+     J.stableMs+=dt;
+    else J.stableMs=0;
+    J.lastPitch=pd.freq;
+    if(midi!==J.lastMidi){
+     if(midi===J.pendingMidi){J.pendingMs+=dt;
+      if(J.pendingMs>=220){J.changes++;J.lastMidi=midi;J.pendingMs=0;
+       out.scoreDelta+=6; /* bonus por cambiar de entonación y sostenerla */}}
+     else{J.pendingMidi=midi;J.pendingMs=0;}
+    }else{J.pendingMidi=midi;J.pendingMs=0;}
+   }else{J.stableMs=0;if(!voiceLike)J.lastPitch=0;}
+   out.changes=J.changes;
+   if(J.singing){
+    var clarityQ=Math.max(0,Math.min(1,(pd.clarity-0.5)/0.45));
+    var levelQ=1-Math.min(1,Math.abs(rms-0.17)/0.24);
+    var stableQ=Math.min(1,J.stableMs/750);
+    var excessQ=Math.max(0,Math.min(1,(excess-1.4)/2.6));
+    var quality=0.38*clarityQ+0.24*stableQ+0.20*levelQ+0.18*excessQ;
+    if(saturated)quality*=0.45;
+    out.quality=quality;out.voiced=true;out.singing=true;
+    out.scoreDelta+=dt*0.055*(0.35+0.90*quality);
+    out.state=saturated?"saturated":(quality>0.62?"great":quality>0.38?"good":"singing");
+    var praise=["¡Muy bien! 🎉","¡Eso es entonar! 🎤","¡Nota sostenida, artista! ⭐",
+     "¡Tono clarísimo! 🌟","¡Sigue así! 🎶"];
+    if(saturated)out.msg=J.setMsg("¡Muy fuerte! Aléjate un poco del micro, saturas 🔊",now);
+    else if(quality>0.62){
+     if(now-J.msgAt>4200)J.praiseIdx=(J.praiseIdx+1)%praise.length;
+     out.msg=J.setMsg(praise[J.praiseIdx]+(out.note?" · "+out.note:""),now);
+    }else if(quality>0.38)
+     out.msg=J.setMsg("¡Bien! Se te oye entonar"+(out.note?" · "+out.note:"")+" 🎶",now);
+    else
+     out.msg=J.setMsg("Te oigo cantar"+(out.note?" · "+out.note:"")+": sostén la nota 🎤",now);
+    return out;
+   }
+   /* Sin voz cantando: la música sola no da ni una estrella. */
+   if(saturated){out.state="saturated";
+    out.msg=J.setMsg("¡Muy fuerte! Aléjate un poco del micro, saturas 🔊",now);}
+   else if(rms>=Math.max(0.035,J.bg*1.5)&&pd.clarity<0.56){
+    out.state="noPitch";
+    out.msg=J.setMsg("Te oigo, pero sin entonar claro: sostén una nota 🎤",now);}
+   else if(rms>=0.02&&ratio<1.95){
+    out.state="far";
+    out.msg=J.setMsg("Se oye la música, tu voz queda lejos: acércate al micro 📱",now);}
+   else{out.state="noVoice";
+    out.msg=J.setMsg("No oigo tu voz: la música sola no da estrellas ⭐",now);}
+   return out;
+  }
+ };
+ return J;
+}
+window.__karaokeJudge={createJudge:createJudge,detectPitch:detectPitch,noteName:noteName};
+
+
+/* ---------- fin/pausa de la canción de YouTube ----------
+   Con enablejsapi=1 el reproductor avisa por postMessage de su estado:
+   0 terminada, 1 sonando, 2 pausa, 3 cargando. El juez solo puntúa
+   sonando; al terminar, el turno se cierra solo y se avisa al móvil. */
+var yt={state:null,startedAt:0,endedHandled:false};
+var turnFinished=false;
+function scoringAllowed(){
+ return screen==="sing"&&!turnFinished&&
+  (yt.state===1||(yt.state===null&&Date.now()-yt.startedAt>1500));
+}
+function ytListen(){
+ var f=document.getElementById("ytFrame");if(!f||!f.contentWindow)return;
+ try{f.contentWindow.postMessage(JSON.stringify(
+  {event:"listening",id:1,channel:"widget"}),"*");}catch(e){}
+}
+window.addEventListener("message",function(ev){
+ if(!/youtube(-nocookie)?\.com$/.test(String(ev.origin||"").replace(/^https?:\/\//,"")))return;
+ var d=ev.data;if(typeof d==="string"){try{d=JSON.parse(d);}catch(e){return;}}
+ if(!d)return;
+ var st=null;
+ if(d.event==="onStateChange"&&typeof d.info==="number")st=d.info;
+ else if(d.event==="infoDelivery"&&d.info&&typeof d.info.playerState==="number")
+  st=d.info.playerState;
+ else if(d.event==="onReady"){ytListen();return;}
+ if(st===null||screen!=="sing")return;
+ setYtState(st);
+});
+function setYtState(st){
+ var was=yt.state;yt.state=st;
+ if(bridge&&bridge.setMicGate)try{bridge.setMicGate(st===1);}catch(e){}
+ if(remote.active&&remote.client)
+  remote.client.publish(ctrlTopic(),JSON.stringify(
+   {t:"gate",playing:st===1,turn:remote.turnId}),true);
+ if(st===0&&!yt.endedHandled){ /* canción terminada: para y cierra el turno */
+  yt.endedHandled=true;
+  toast("🏁 Canción terminada: el juez para de puntuar");
+  finishTurn();
+ }else if((st===2||st===3)&&was!==st){
+  var jm=document.getElementById("judgeMsg");
+  if(jm)jm.textContent="⏸ Canción en pausa: el juez no puntúa";
+ }
+}
+
+/* ---------- cantar: vídeo + sonómetro de voz + juez ---------- */
+var mic={score:0,level:0,voicedMs:0,totalMs:0,start:0,running:false,stream:null,ctx:null,raf:0,
+ judge:createJudge(),bridgeBase:0,bridgeVoicedBase:0};
 function sing(){
- screen="sing";
+ screen="sing";turnFinished=false;
+ yt.state=null;yt.startedAt=Date.now();yt.endedHandled=false;
  mic.score=0;mic.level=0;mic.voicedMs=0;mic.totalMs=0;mic.start=Date.now();
+ mic.judge.reset();mic.bridgeBase=0;mic.bridgeVoicedBase=0;
  /* YouTube exige identificar la app con Referer (si no, Error 153):
     la carcasa carga esta página con base https://es.raul.karaoketv y el
     iframe lleva origin con ese mismo valor, nunca youtube.com. */
  var src="https://www.youtube-nocookie.com/embed/"+currentSong.id
-  +"?autoplay=1&rel=0&playsinline=1&origin="+ORIGIN;
+  +"?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin="+ORIGIN;
  render('<h1>'+(inMatchTurn?("🎮 Canción "+(S.match.turn+1)+" de "+matchTotal()+" · "):"")
   +"🎤 "+esc(currentPlayer.avatar)+" "+esc(currentPlayer.name)+" canta: "+esc(currentSong.title)
   +' <span class="score" id="score">⭐ 0</span></h1>'
   +'<div class="singwrap"><div class="video">'
-  +'<iframe src="'+src+'" referrerpolicy="strict-origin-when-cross-origin" '
+  +'<iframe id="ytFrame" src="'+src+'" referrerpolicy="strict-origin-when-cross-origin" '
   +'allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>'
-  +'<div class="side"><h2>🔊 Sonómetro</h2>'
-  +'<div class="meter"><div id="meterFill"></div></div>'
-  +'<p class="sub" id="levelText">Escuchando tu voz…</p>'
+  +'<div class="side"><h2>⚖️ Juez de entonación</h2>'
+  +'<div class="meter"><div class="meterbg" id="meterBg"></div><div id="meterFill"></div></div>'
+  +'<p class="meterleg">Barra de colores: tu voz · barra azul: fondo de música (no puntúa)</p>'
+  +'<p class="judgemsg" id="judgeMsg">⚖️ El juez escucha tu entonación…</p>'
+  +'<p class="sub" id="levelText">Deja sonar la música 2 segundos sin cantar y luego canta cerca del micro.</p>'
   +'<p class="big" id="verdict">¡Canta con ganas! 🎶</p>'
   +'<p class="note" id="micNote"></p>'
   +btn("🏁 Terminar turno","b-pink","finish",true)
   +btn("▶ Abrir en YouTube","","openYt",true)
   +btn(inMatchTurn?"✖ Salir sin puntuar":"✖ Cancelar","b-dark","cancel",true)
   +"</div></div>");
+  var yf=document.getElementById("ytFrame");
+ if(yf){yf.addEventListener("load",ytListen);
+  [600,1500,3000].forEach(function(ms){setTimeout(ytListen,ms);});}
  on("finish",finishTurn);
  on("openYt",function(){
   if(bridge&&bridge.openYouTube)bridge.openYouTube(currentSong.id);
@@ -484,30 +743,48 @@ function sing(){
  if(deviceMode==="tv"&&remoteMicOn()){
   remote.baseScore=0;remote.baseVoiced=0;remote.baseTotal=0;
   remoteStartTurn();
-  micNote("📱 Micrófono del móvil conectado: canta hacia el móvil, los puntos llegan aquí a la vez que la canción.");
+  micNote("📱 Micrófono del móvil conectado: el juez escucha tu voz en el móvil y los puntos llegan aquí. La música de fondo no da estrellas.");
  }else{
   remote.active=false;
   micNote(deviceMode==="tv"
-   ?"Escuchando por el micrófono de la TV o del mando. Si conectas el móvil como micrófono (botón en el inicio), el sonómetro pasará a escuchar desde él."
-   :"La app escucha por el micrófono de este dispositivo.");
+   ?"El juez escucha por el micrófono de la TV o del mando y solo puntúa tu voz entonada, no la música. Con el móvil como micrófono (botón en el inicio) escucha mejor, cerca de quien canta."
+   :"El juez escucha por el micrófono de este dispositivo y solo puntúa tu voz entonada, no la música.");
   startMic();
  }
 }
 function micNote(t){var el=document.getElementById("micNote");if(el)el.textContent=t;}
-function micUi(level,score,voiced){
+function micUi(level,score,voiced,info){
  var fill=document.getElementById("meterFill");if(!fill)return;
  fill.style.width=Math.max(0,Math.min(100,level))+"%";
+ var bg=document.getElementById("meterBg");
+ if(bg&&info&&typeof info.bgLevel==="number")
+  bg.style.width=Math.max(0,Math.min(100,info.bgLevel))+"%";
  document.getElementById("score").textContent="⭐ "+Math.floor(score);
+ var jm=document.getElementById("judgeMsg");
+ if(jm&&info&&info.msg)jm.textContent=info.msg;
  document.getElementById("levelText").textContent=
-  voiced?("🎤 ¡Te escucho! Nivel "+Math.round(level)+"%"):"… canta más cerca del micrófono";
+  voiced?("🎤 Voz entonada"+(info&&info.note?": "+info.note:"")+" · nivel de voz "+Math.round(level)+"%")
+        :"… el juez espera tu voz cerca del micro (la música sola no puntúa)";
  document.getElementById("verdict").textContent=
   score>6000?"🔥 ¡Estrella total!":score>3500?"🌟 ¡Muy bien!":
   score>1500?"🎶 ¡Sigue así!":"¡Canta con ganas! 🎶";
 }
-/* La carcasa Android escucha con el micrófono y llama aquí. */
-window.__mic=function(level,score,voiced,voicedMs,totalMs){
- mic.level=level;mic.score=score;mic.voicedMs=voicedMs;mic.totalMs=totalMs;
- if(screen==="sing")micUi(level,score,voiced);
+/* La carcasa Android escucha con el micrófono y llama aquí (kara7 ya trae
+   el juez dentro; con kara6 el juez web cierra el grifo en pausa/fin). */
+window.__mic=function(level,score,voiced,voicedMs,totalMs,note,msg,state,bgLevel){
+ if(screen!=="sing")return;
+ if(!scoringAllowed()){
+  /* Pausa/cargando/terminada: ni una estrella más, aunque el micro oiga. */
+  mic.bridgeBase=score-mic.score;
+  mic.bridgeVoicedBase=voicedMs-mic.voicedMs;
+  micUi(0,mic.score,false,{msg:"⏸ Canción en pausa: el juez no puntúa",bgLevel:bgLevel||0});
+  return;
+ }
+ mic.level=level;
+ mic.score=Math.max(mic.score,score-mic.bridgeBase);
+ mic.voicedMs=Math.max(mic.voicedMs,voicedMs-mic.bridgeVoicedBase);
+ mic.totalMs=totalMs;
+ micUi(level,mic.score,voiced,{note:note||"",msg:msg||"",state:state||"",bgLevel:bgLevel});
 };
 window.__micStatus=function(msg){
  var el=document.getElementById("levelText");if(el)el.textContent=msg;
@@ -518,30 +795,33 @@ function startMic(){
  /* En navegador (sin carcasa): micrófono web, misma puntuación de fiesta. */
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
   window.__micStatus("No hay micrófono disponible: puntuarán los aplausos al terminar.");return;}
- navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+ navigator.mediaDevices.getUserMedia({audio:{
+   echoCancellation:true,noiseSuppression:false,autoGainControl:false}})
+ .then(function(stream){
   if(!mic.running){stream.getTracks().forEach(function(t){t.stop();});return;}
   mic.stream=stream;
   mic.ctx=new (window.AudioContext||window.webkitAudioContext)();
   var src=mic.ctx.createMediaStreamSource(stream);
-  var an=mic.ctx.createAnalyser();an.fftSize=2048;src.connect(an);
-  var buf=new Float32Array(an.fftSize),last=performance.now();
+  var an=mic.ctx.createAnalyser();an.fftSize=4096;an.smoothingTimeConstant=0.55;
+  src.connect(an);
+  var buf=new Float32Array(an.fftSize);
+  var freq=new Float32Array(an.frequencyBinCount);
+  var last=performance.now(),lastAn=0;
   var tick=function(){
    if(!mic.running)return;
-   an.getFloatTimeDomainData(buf);
-   var sum=0,cross=0;
-   for(var i=0;i<buf.length;i++){sum+=buf[i]*buf[i];
-    if(i>0&&((buf[i-1]<0&&buf[i]>=0)||(buf[i-1]>=0&&buf[i]<0)))cross++;}
-   var rms=Math.sqrt(sum/buf.length);
-   var db=20*Math.log10(rms+1e-9);
-   var level=Math.max(0,Math.min(100,(db+55)*2.2));
-   var pitch=cross*mic.ctx.sampleRate/(2*buf.length);
-   var now=performance.now(),dt=Math.max(1,now-last);last=now;mic.totalMs+=dt;
-   var voiced=rms>0.025&&pitch>60&&pitch<1200;
-   if(voiced){mic.voicedMs+=dt;
-    var sweet=1-Math.min(1,Math.abs(rms-0.22)/0.30);
-    mic.score+=dt*0.055*(0.45+0.55*sweet);}
-   mic.level=level;
-   if(screen==="sing")micUi(level,mic.score,voiced);
+   var now=performance.now();
+   if(now-lastAn>=45){
+    var dt=Math.max(1,now-last);last=now;lastAn=now;
+    an.getFloatTimeDomainData(buf);
+    try{an.getFloatFrequencyData(freq);}catch(e){freq=null;}
+    var playing=scoringAllowed();
+    var r=mic.judge.analyze(buf,mic.ctx.sampleRate,freq,dt,playing);
+    if(playing){mic.totalMs+=dt;
+     if(r.voiced)mic.voicedMs+=dt;
+     mic.score+=r.scoreDelta;}
+    mic.level=r.level;
+    if(screen==="sing")micUi(r.level,mic.score,r.voiced,r);
+   }
    mic.raf=requestAnimationFrame(tick);
   };
   tick();
@@ -556,6 +836,8 @@ function stopMic(){
  if(mic.ctx){try{mic.ctx.close();}catch(e){}mic.ctx=null;}
 }
 function finishTurn(){
+ if(turnFinished||screen!=="sing")return;
+ turnFinished=true;
  var score=Math.min(10000,Math.floor(mic.score));
  var secs=Math.max(1,Math.round((Date.now()-mic.start)/1000));
  var voicePct=mic.totalMs>0?Math.round(100*mic.voicedMs/mic.totalMs):0;
@@ -823,7 +1105,8 @@ function startRemoteListener(){
    mic.score=remote.baseScore+(msg.score||0);
    mic.voicedMs=remote.baseVoiced+(msg.voicedMs||0);
    mic.totalMs=remote.baseTotal+(msg.totalMs||0);
-   micUi(mic.level,mic.score,!!msg.voiced);
+   micUi(mic.level,mic.score,!!msg.voiced,
+    {note:msg.note||"",msg:msg.msg||"",state:msg.state||"",bgLevel:msg.bgLevel});
   }
  },function(){
   /* Al conectar, avisar a la TV (latido) para que el móvil la vea enseguida. */
@@ -844,12 +1127,13 @@ function remoteTakeOver(){
  stopMic(); /* para el micrófono local de la TV */
  remote.baseScore=mic.score;remote.baseVoiced=mic.voicedMs;remote.baseTotal=mic.totalMs;
  remoteStartTurn();
- micNote("📱 Micrófono del móvil conectado: canta hacia el móvil, los puntos llegan aquí a la vez que la canción.");
- toast("📱 Sonómetro desde el móvil");
+ micNote("📱 Micrófono del móvil conectado: el juez escucha tu voz en el móvil; la música de fondo no da estrellas.");
+ toast("📱 Juez escuchando desde el móvil");
 }
 function remoteStartTurn(){
  remote.active=true;
  remote.turnId=Date.now();
+ if(bridge&&bridge.setMicGate)try{bridge.setMicGate(scoringAllowed());}catch(e){}
  if(remote.client)remote.client.publish(ctrlTopic(),JSON.stringify({
   t:"start",turn:remote.turnId,
   song:currentSong?currentSong.title:"",
@@ -873,7 +1157,8 @@ function micSetup(){
   +'<p id="micStatus"></p></div>'
   +'<p class="note">El móvil escucha con su micrófono y manda aquí solo el nivel y los puntos, '
   +'sincronizados con la canción. Tu voz no se graba ni viaja. Deja el móvil cerca de quien canta '
-  +'y la pantalla encendida.</p>'
+  +'y la pantalla encendida. El juez aprende la música de fondo en los 2 primeros '
+  +'segundos: que nadie cante ese momento; luego, a cantar cerca del móvil.</p>'
   +'<div class="row">'+btn("← Volver","b-pink","home")
   +btn("🔁 Código nuevo","","newCode")+"</div>");
  on("home",home);
@@ -894,15 +1179,17 @@ function micSetupStatus(){
 /* ---------- móvil: hacer de micrófono de la TV ---------- */
 var phoneMic={client:null,code:"",stream:null,ctx:null,raf:0,running:false,
  score:0,level:0,voicedMs:0,totalMs:0,lastSent:0,lastHello:0,lastTv:0,
- singing:false,turn:0,song:"",player:"",session:"",wake:null};
+ singing:false,gate:true,turn:0,song:"",player:"",session:"",wake:null,
+ judge:createJudge()};
 function phoneMicScreen(codeFromQr){
  deviceMode="phone-mic";screen="phoneMic";stopMic();
  var saved="";
  try{saved=localStorage.getItem("karaoke-phone-code")||"";}catch(e){}
  phoneMic.code=(codeFromQr||saved||"").toUpperCase();
  render('<h1>🎙️ Micro de la TV</h1>'
-  +'<p class="sub">Este móvil escucha y el sonómetro y los puntos salen en la TV, '
-  +'a la vez que la canción. Tu voz no se graba ni viaja: solo el nivel y los puntos.</p>'
+  +'<p class="sub">Este móvil es el micro del juez: escucha tu entonación y los puntos '
+  +'salen en la TV a la vez que la canción. La música de fondo no da estrellas. '
+  +'Tu voz no se graba ni viaja: solo el nivel de voz y los puntos.</p>'
   +'<p class="sub">Código que sale en la TV:</p>'
   +'<input id="micCode" placeholder="ABC123" maxlength="8" value="'+esc(phoneMic.code)+'" '
   +'style="text-transform:uppercase;text-align:center;font-size:34px;letter-spacing:6px">'
@@ -927,12 +1214,16 @@ function phoneMicConnect(){
   var msg;try{msg=JSON.parse(payload);}catch(e){return;}
   phoneMic.lastTv=Date.now();
   if(msg.t==="start"){
-   phoneMic.singing=true;phoneMic.turn=msg.turn||0;
+   phoneMic.singing=true;phoneMic.gate=true;phoneMic.turn=msg.turn||0;
    phoneMic.song=msg.song||"";phoneMic.player=msg.player||"";
    phoneMic.score=0;phoneMic.voicedMs=0;phoneMic.totalMs=0;
+   phoneMic.judge.reset();
    phoneMicUi();
+  }else if(msg.t==="gate"){
+   if(!msg.turn||msg.turn===phoneMic.turn){
+    phoneMic.gate=!!msg.playing;phoneMicUi();}
   }else if(msg.t==="stop"){
-   phoneMic.singing=false;phoneMicUi();
+   phoneMic.singing=false;phoneMic.gate=false;phoneMicUi();
   }
   phoneMicStatus();
  },function(){phoneMicStatus();phoneMicHello();});
@@ -979,12 +1270,15 @@ function startPhoneMic(){
   phoneMic.stream=stream;phoneMic.running=true;
   phoneMic.session=Math.random().toString(36).slice(2,10);
   phoneMic.score=0;phoneMic.voicedMs=0;phoneMic.totalMs=0;
+  phoneMic.judge.reset();
   try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(w){
    phoneMic.wake=w;}).catch(function(){});}catch(e){}
   var box=document.getElementById("phoneMicBox");
   if(box){
-   box.innerHTML='<h2>🔊 Sonómetro (también sale en la TV)</h2>'
-    +'<div class="meter"><div id="phoneMeter"></div></div>'
+   box.innerHTML='<h2>⚖️ Juez de entonación (también sale en la TV)</h2>'
+    +'<div class="meter"><div class="meterbg" id="phoneMeterBg"></div><div id="phoneMeter"></div></div>'
+    +'<p class="meterleg">Barra de colores: tu voz · barra azul: fondo de música (no puntúa)</p>'
+    +'<p class="judgemsg" id="phoneJudge">⚖️ El juez espera la canción…</p>'
     +'<p class="score" id="phoneScore">⭐ 0</p>'
     +'<p class="big" id="phoneSong">Esperando a que empiece la canción en la TV…</p>'
     +btn("⏹ Parar el micrófono","b-dark","stopPhoneMicBtn",true);
@@ -992,35 +1286,37 @@ function startPhoneMic(){
   }
   phoneMic.ctx=new (window.AudioContext||window.webkitAudioContext)();
   var src=phoneMic.ctx.createMediaStreamSource(stream);
-  var an=phoneMic.ctx.createAnalyser();an.fftSize=2048;src.connect(an);
-  var buf=new Float32Array(an.fftSize),last=performance.now();
+  var an=phoneMic.ctx.createAnalyser();an.fftSize=4096;an.smoothingTimeConstant=0.55;
+  src.connect(an);
+  var buf=new Float32Array(an.fftSize);
+  var freq=new Float32Array(an.frequencyBinCount);
+  var last=performance.now(),lastAn=0,lastJudge=null;
   var tick=function(){
    if(!phoneMic.running)return;
-   an.getFloatTimeDomainData(buf);
-   var sum=0,cross=0,i;
-   for(i=0;i<buf.length;i++){sum+=buf[i]*buf[i];
-    if(i>0&&((buf[i-1]<0&&buf[i]>=0)||(buf[i-1]>=0&&buf[i]<0)))cross++;}
-   var rms=Math.sqrt(sum/buf.length);
-   var db=20*Math.log10(rms+1e-9);
-   var level=Math.max(0,Math.min(100,(db+55)*2.2));
-   var pitch=cross*phoneMic.ctx.sampleRate/(2*buf.length);
-   var now=performance.now(),dt=Math.max(1,now-last);last=now;
-   var voiced=rms>0.025&&pitch>60&&pitch<1200;
-   if(phoneMic.singing){
-    phoneMic.totalMs+=dt;
-    if(voiced){phoneMic.voicedMs+=dt;
-     var sweet=1-Math.min(1,Math.abs(rms-0.22)/0.30);
-     phoneMic.score+=dt*0.055*(0.45+0.55*sweet);}
+   var now=performance.now();
+   if(now-lastAn>=45){
+    var dt=Math.max(1,now-last);last=now;lastAn=now;
+    an.getFloatTimeDomainData(buf);
+    try{an.getFloatFrequencyData(freq);}catch(e){freq=null;}
+    var playing=phoneMic.singing&&phoneMic.gate;
+    var r=phoneMic.judge.analyze(buf,phoneMic.ctx.sampleRate,freq,dt,playing);
+    lastJudge=r;
+    if(playing){phoneMic.totalMs+=dt;
+     if(r.voiced)phoneMic.voicedMs+=dt;
+     phoneMic.score+=r.scoreDelta;}
+    phoneMic.level=r.level;
+    phoneMicUi(r.level,r.voiced,r);
    }
-   phoneMic.level=level;
-   phoneMicUi(level,voiced);
-   if(now-phoneMic.lastSent>=100){
+   if(now-phoneMic.lastSent>=100&&lastJudge){
     phoneMic.lastSent=now;
     if(phoneMic.client)phoneMic.client.publish(
      "karaoke-raul/"+phoneMic.code+"/mic",JSON.stringify({
       t:"m",turn:phoneMic.turn,session:phoneMic.session,
-      level:Math.round(level),score:Math.floor(phoneMic.score),
-      voiced:voiced,voicedMs:Math.round(phoneMic.voicedMs),
+      level:Math.round(lastJudge.level),bgLevel:Math.round(lastJudge.bgLevel||0),
+      score:Math.floor(phoneMic.score),
+      voiced:lastJudge.voiced,note:lastJudge.note||"",
+      msg:lastJudge.msg||"",state:lastJudge.state||"",
+      voicedMs:Math.round(phoneMic.voicedMs),
       totalMs:Math.round(phoneMic.totalMs)}));
    }
    phoneMic.raf=requestAnimationFrame(tick);
@@ -1031,12 +1327,17 @@ function startPhoneMic(){
   toast("Sin permiso de micrófono: actívalo para que la TV te escuche.");
  });
 }
-function phoneMicUi(level,voiced){
+function phoneMicUi(level,voiced,info){
  var fill=document.getElementById("phoneMeter");
  if(fill)fill.style.width=Math.max(0,Math.min(100,level||phoneMic.level))+"%";
+ var bg=document.getElementById("phoneMeterBg");
+ if(bg&&info&&typeof info.bgLevel==="number")
+  bg.style.width=Math.max(0,Math.min(100,info.bgLevel))+"%";
+ var jm=document.getElementById("phoneJudge");
+ if(jm&&info&&info.msg)jm.textContent=info.msg;
  var sc=document.getElementById("phoneScore");
  if(sc)sc.textContent="⭐ "+Math.floor(phoneMic.score)
-  +(voiced?"  🎤 ¡Te escucho!":"");
+  +(voiced?"  🎤 ¡Entonando!"+(info&&info.note?" "+info.note:""):"");
  var sg=document.getElementById("phoneSong");
  if(sg)sg.textContent=phoneMic.singing
   ?("🎤 Canta "+(phoneMic.player||"")+(phoneMic.song?": "+phoneMic.song:""))
