@@ -36,9 +36,10 @@
       "sinSubtitulos": true
     },
     {
-      "id": "AJhQ9xkx1bc",
-      "titulo": "Shakira y Freshlyground - Waka Waka (Esto es África) (con letra)",
-      "sinSubtitulos": true
+      "id": "FDaE9SgBtB4",
+      "titulo": "Shakira - Waka Waka (Esto es África) (karaoke)",
+      "sinSubtitulos": true,
+      "reemplaza": "AJhQ9xkx1bc"
     },
     {
       "id": "zOI19ixtcqE",

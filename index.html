@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Karaoke</title>
-<!-- Karaoke web v17 · panel del juez sin salirse: botones Terminar/YouTube/Cancelar en tres columnas que encogen dentro de la tarjeta, completos en TV y móvil · «Si me voy» de Paula Rojo cambiado al lyric vídeo que sí se incrusta (la copia bloqueada por UMG se sustituye sola en el almacén, sin duplicar) · actualización que sí salta: prueba GitHub Pages, raw y la API de GitHub con marca única, descarta copias viejas de caché y no se cae si fallan las canciones · pantalla de cantar reacondicionada y chula en TV: vídeo protagonista entero, panel del juez en tarjeta ordenada sin texto gigante, botones completos abajo y quién canta/puntos claros · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
+<!-- Karaoke web v18 · reiniciar el ranking general pide doble validación en cristiano (dos pantallas de confirmación, «No» marcado por defecto, mando y dedo) para que no se borre por un toque sin querer · Waka Waka cambiado a karaoke de verdad que marca la palabra (KaraokeMedia, en español, sustituye al vídeo con letra sin duplicar) · v17: panel del juez sin salirse: botones Terminar/YouTube/Cancelar en tres columnas que encogen dentro de la tarjeta, completos en TV y móvil · «Si me voy» de Paula Rojo cambiado al lyric vídeo que sí se incrusta (la copia bloqueada por UMG se sustituye sola en el almacén, sin duplicar) · actualización que sí salta: prueba GitHub Pages, raw y la API de GitHub con marca única, descarta copias viejas de caché y no se cae si fallan las canciones · pantalla de cantar reacondicionada y chula en TV: vídeo protagonista entero, panel del juez en tarjeta ordenada sin texto gigante, botones completos abajo y quién canta/puntos claros · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;min-height:100%}
@@ -156,7 +156,7 @@ input::placeholder{color:#c4b5fd}
 <div id="toast"></div>
 <script>
 "use strict";
-var APP_VERSION="v17";
+var APP_VERSION="v18";
 var APP_URL="https://raw.githubusercontent.com/raulmartinezdiaz81-oss/karaoke-tv/main/index.html";
 var APP_PAGE_URL="https://raulmartinezdiaz81-oss.github.io/karaoke-tv/index.html";
 var APP_API_URL="https://api.github.com/repos/raulmartinezdiaz81-oss/karaoke-tv/contents/index.html?ref=main";
@@ -359,6 +359,29 @@ function resetGeneral(){
  S.players.forEach(function(p){p.total=0;p.best=0;p.turns=0;p.resetAt=resetAt;});
  S.turn=0;save();
 }
+/* Doble validación para reiniciar el ranking: dos pantallas seguidas en
+   cristiano antes de borrar nada, para que un toque u OK sin querer no
+   lo borre. El botón seguro («No») sale marcado en amarillo por defecto;
+   con el mando se llega a todo con flechas y OK/Enter, y en el móvil
+   con el dedo. Cancelar vuelve a la pantalla de donde se vino. */
+function confirmResetRanking(from,step){
+ screen="confirmReset";
+ var back=function(){if(from==="ranking")ranking();else home();};
+ var head=step===1?"⚠️ ¿Reiniciar el ranking general?":"⚠️ Última confirmación";
+ var body=step===1
+  ?"Esto pone a <b>todos los jugadores a 0 puntos</b> en el ranking general. No se borran los jugadores ni las canciones, pero los puntos <b>no se pueden recuperar</b>."
+  :"¿Seguro de verdad? Si pulsas «Sí», el ranking general se borra <b>ahora mismo</b> y todos quedan a 0.";
+ render("<h1>"+head+"</h1>"
+  +'<p class="sub">'+body+"</p>"
+  +'<p class="note">Confirmación '+step+" de 2 · Con el mando: flechas hasta marcar en amarillo el botón que quieras y pulsa OK/Enter. En el móvil, tócalo con el dedo.</p>"
+  +btn("✅ No, dejar el ranking como está","b-green","resetNo",true).replace("<button ","<button data-focus ")
+  +btn(step===1?"Sí, quiero reiniciarlo (1 de 2)":"Sí, reiniciar ahora, todos a 0 (2 de 2)","b-amber","resetYes",true));
+ on("resetNo",function(){back();toast("Ranking sin tocar 👍");});
+ on("resetYes",function(){
+  if(step===1){confirmResetRanking(from,2);return;}
+  resetGeneral();back();
+  toast("↺ Ranking general reiniciado: todos a 0");});
+}
 function nextPlayer(){return S.players.length?S.players[S.turn%S.players.length]:null;}
 
 /* ---------- sincronizar canciones desde GitHub ---------- */
@@ -554,8 +577,7 @@ function home(){
  on("addPlayer",function(){setup.returnToSetup=false;addPlayer();});
  on("ranking",ranking);
  on("playerDetail",function(arg){playerDetail(+arg,false);});
- on("resetRanking",function(){resetGeneral();home();
-  toast("↺ Ranking general reiniciado: todos a 0");});
+ on("resetRanking",function(){confirmResetRanking("home",1);});
  /* mantener pulsado = borrar canción */
  app.querySelectorAll(".card").forEach(function(card){
   var timer=null;
@@ -886,8 +908,7 @@ function ranking(){
  on("home",home);
  on("matchRanking",matchRanking);
  on("playerDetail",function(arg){playerDetail(+arg,false);});
- on("reset",function(){resetGeneral();ranking();
-  toast("↺ Ranking general reiniciado: todos a 0");});
+ on("reset",function(){confirmResetRanking("ranking",1);});
 }
 
 
