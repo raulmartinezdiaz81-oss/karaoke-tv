@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Karaoke</title>
-<!-- Karaoke web v19 · estrellas según lo que hagas: índice del juez 0-100 (afinación 50 + constancia 40 + aguante 10), de 1 a 5 estrellas con bandas estrechas, en directo en el panel y explicado al final en cristiano; parar pronto pone tope; dueto y detalle del ranking guardan las mismas estrellas · v18 · reiniciar el ranking general pide doble validación en cristiano (dos pantallas de confirmación, «No» marcado por defecto, mando y dedo) para que no se borre por un toque sin querer · Waka Waka cambiado a karaoke de verdad que marca la palabra (KaraokeMedia, en español, sustituye al vídeo con letra sin duplicar) · v17: panel del juez sin salirse: botones Terminar/YouTube/Cancelar en tres columnas que encogen dentro de la tarjeta, completos en TV y móvil · «Si me voy» de Paula Rojo cambiado al lyric vídeo que sí se incrusta (la copia bloqueada por UMG se sustituye sola en el almacén, sin duplicar) · actualización que sí salta: prueba GitHub Pages, raw y la API de GitHub con marca única, descarta copias viejas de caché y no se cae si fallan las canciones · pantalla de cantar reacondicionada y chula en TV: vídeo protagonista entero, panel del juez en tarjeta ordenada sin texto gigante, botones completos abajo y quién canta/puntos claros · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
+<!-- Karaoke web v20 · ranking de partidas separado del general: los puntos de partidas con más gente van solo al ranking de partidas y los de cantar suelto solo al general, sin mezclarse; historial de partidas guardado entre visitas con fecha, jugadores, canciones, puntos y ganador, y detalle al tocar cada partida · v19 · estrellas según lo que hagas: índice del juez 0-100 (afinación 50 + constancia 40 + aguante 10), de 1 a 5 estrellas con bandas estrechas, en directo en el panel y explicado al final en cristiano; parar pronto pone tope; dueto y detalle del ranking guardan las mismas estrellas · v18 · reiniciar el ranking general pide doble validación en cristiano (dos pantallas de confirmación, «No» marcado por defecto, mando y dedo) para que no se borre por un toque sin querer · Waka Waka cambiado a karaoke de verdad que marca la palabra (KaraokeMedia, en español, sustituye al vídeo con letra sin duplicar) · v17: panel del juez sin salirse: botones Terminar/YouTube/Cancelar en tres columnas que encogen dentro de la tarjeta, completos en TV y móvil · «Si me voy» de Paula Rojo cambiado al lyric vídeo que sí se incrusta (la copia bloqueada por UMG se sustituye sola en el almacén, sin duplicar) · actualización que sí salta: prueba GitHub Pages, raw y la API de GitHub con marca única, descarta copias viejas de caché y no se cae si fallan las canciones · pantalla de cantar reacondicionada y chula en TV: vídeo protagonista entero, panel del juez en tarjeta ordenada sin texto gigante, botones completos abajo y quién canta/puntos claros · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;min-height:100%}
@@ -159,7 +159,7 @@ input::placeholder{color:#c4b5fd}
 <div id="toast"></div>
 <script>
 "use strict";
-var APP_VERSION="v19";
+var APP_VERSION="v20";
 var APP_URL="https://raw.githubusercontent.com/raulmartinezdiaz81-oss/karaoke-tv/main/index.html";
 var APP_PAGE_URL="https://raulmartinezdiaz81-oss.github.io/karaoke-tv/index.html";
 var APP_API_URL="https://api.github.com/repos/raulmartinezdiaz81-oss/karaoke-tv/contents/index.html?ref=main";
@@ -173,7 +173,7 @@ var bridge=(typeof Android!=="undefined")?Android:null;
 
 /* ---------- estado ---------- */
 function defaultState(){return{songs:[{id:"8k0Vm-Z1l7I",title:"Estopa - Como Camarón (karaoke)"}],
- players:[],turn:0,match:null,micCode:""};}
+ players:[],turn:0,match:null,matchHistory:[],micCode:""};}
 function newMicCode(){
  var abc="ABCDEFGHJKMNPQRSTUVWXYZ23456789",c="";
  for(var i=0;i<6;i++)c+=abc.charAt(Math.floor(Math.random()*abc.length));
@@ -205,6 +205,8 @@ function loadState(){
  }
  save();
  validateMatch();
+ ensureMatchData();
+ save();
 }
 function save(){
  var raw=JSON.stringify(S);
@@ -264,6 +266,208 @@ function rankingLines(){
    +(i<3?MEDALS[i]:(i+1)+".")+" "+esc(p.avatar)+" "+esc(p.name)+" — "+p.total+" pts"
    +'<span class="s">Toca para ver sus canciones y puntos</span></button>';
  }).join("");
+}
+
+/* ---------- ranking de partidas e historial de partidas ----------
+   Dos rankings separados, sin mezclar puntos:
+   - General: solo cantar suelto (turno libre o dueto libre).
+   - Partidas: solo los puntos ganados dentro de partidas.
+   Cada partida terminada queda guardada en el historial del aparato
+   (fecha, jugadores, canciones, puntos y ganador) entre visitas. */
+function ensurePlayerMatchFields(p){
+ if(typeof p.matchTotal!=="number")p.matchTotal=0;
+ if(typeof p.matchBest!=="number")p.matchBest=0;
+ if(typeof p.matchTurns!=="number")p.matchTurns=0;
+}
+function matchModeText(m){
+ if(!m)return "Partida";
+ if(m.duet)return "🎤🎤 Dueto";
+ if(m.solo)return "🎤 Un solo cantante";
+ return "🏆 Competitiva";
+}
+function matchSongsOf(m){
+ var out=[];
+ if(!m)return out;
+ (m.players||[]).forEach(function(idx){
+  var p=S.players[idx];if(!p)return;
+  (p.history||[]).forEach(function(e){
+   if(e.matchId===m.id)out.push({playerIdx:idx,name:p.name,avatar:p.avatar,
+    songId:e.songId,title:e.title,score:e.score,stars:e.stars,
+    perfIndex:(e.perfIndex===undefined?null:e.perfIndex),
+    duetWith:e.duetWith||null,voicePct:e.voicePct||0,secs:e.secs||0,
+    when:e.when||0});
+  });
+ });
+ out.sort(function(a,b){return (a.when||0)-(b.when||0);});
+ return out;
+}
+function archiveMatch(m){
+ if(!m||!m.finished)return null;
+ if(!Array.isArray(S.matchHistory))S.matchHistory=[];
+ for(var i=0;i<S.matchHistory.length;i++)
+  if(S.matchHistory[i].id===m.id)return S.matchHistory[i];
+ var players=(m.players||[]).map(function(idx,pos){
+  var p=S.players[idx]||{name:"Jugador",avatar:"🎤"};
+  return{idx:idx,name:p.name,avatar:p.avatar,score:m.scores[pos]||0,
+   best:m.best[pos]||0,turns:m.turns[pos]||0};
+ });
+ var top=players.length?Math.max.apply(null,players.map(function(x){return x.score;})):0;
+ var winners=players.filter(function(x){return x.score===top;})
+  .map(function(x){return x.avatar+" "+x.name;});
+ var started=m.startedAt||0;
+ if(!started&&/^m\d+$/.test(m.id||""))started=+m.id.slice(1);
+ var snap={id:m.id,startedAt:started,finishedAt:m.finishedAt||Date.now(),
+  solo:!!m.solo,duet:!!m.duet,songsEach:m.songsEach||1,
+  totalSongs:(function(){var old=S.match;S.match=m;var t=matchTotal();S.match=old;return t;})(),
+  players:players,winners:winners,songs:matchSongsOf(m)};
+ S.matchHistory.push(snap);
+ if(S.matchHistory.length>100)S.matchHistory=S.matchHistory.slice(-100);
+ m.archived=true;
+ return snap;
+}
+function ensureMatchData(){
+ if(!Array.isArray(S.matchHistory))S.matchHistory=[];
+ S.players.forEach(ensurePlayerMatchFields);
+ if(!S.matchRankingV20){
+  /* Primera vez: el ranking de partidas nace de las canciones de
+     partida ya guardadas canción a canción (desde el último reinicio
+     del ranking), sin tocar ni borrar el general que ya había. */
+  S.players.forEach(function(p){
+   p.matchResetAt=p.resetAt||0;p.matchTotal=0;p.matchBest=0;p.matchTurns=0;
+   (p.history||[]).forEach(function(e){
+    if(e.matchId&&(!p.matchResetAt||e.when>p.matchResetAt)){
+     p.matchTotal+=e.score||0;
+     p.matchBest=Math.max(p.matchBest,e.score||0);p.matchTurns++;
+    }
+   });
+  });
+  var m=S.match;
+  if(m&&m.finished&&!matchSongsOf(m).length){
+   /* Partida terminada de antes de guardarse canción a canción:
+      sus puntos cuentan en el ranking de partidas tal cual están. */
+   m.players.forEach(function(idx,pos){
+    var p=S.players[idx];if(!p)return;
+    p.matchTotal+=m.scores[pos]||0;
+    p.matchBest=Math.max(p.matchBest,m.best[pos]||0);
+    p.matchTurns+=m.turns[pos]||0;
+   });
+  }
+  S.matchRankingV20=true;
+ }
+ if(S.match&&S.match.finished)archiveMatch(S.match);
+}
+function matchRankingLines(){
+ if(!S.players.length)return '<p class="sub">Añade jugadores para empezar la partida.</p>';
+ var order=S.players.map(function(p,i){return i;})
+  .sort(function(a,b){return (S.players[b].matchTotal||0)-(S.players[a].matchTotal||0);});
+ return order.map(function(idx,i){
+  var p=S.players[idx];ensurePlayerMatchFields(p);
+  return '<button class="rankbtn" data-act="partidasPlayerDetail" data-arg="'+idx+'">'
+   +(i<3?MEDALS[i]:(i+1)+".")+" "+esc(p.avatar)+" "+esc(p.name)+" — "+p.matchTotal+" pts"
+   +'<span class="s">Solo puntos de partidas · toca para ver sus canciones de partida</span></button>';
+ }).join("");
+}
+function fmtDateTime(ts){
+ if(!ts)return "";
+ var d=new Date(ts);
+ function pad(n){return (n<10?"0":"")+n;}
+ return pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear()
+  +" "+pad(d.getHours())+":"+pad(d.getMinutes());
+}
+function partidasRanking(){
+ screen="partidasRanking";stopMic();
+ var order=S.players.map(function(p,i){return i;})
+  .sort(function(a,b){return (S.players[b].matchTotal||0)-(S.players[a].matchTotal||0);});
+ var cards=order.length?order.map(function(idx,i){
+  var p=S.players[idx];ensurePlayerMatchFields(p);
+  return '<button class="card '+(i===0?"c4":"c"+(i%6))+'" data-act="partidasPlayerDetail" data-arg="'+idx+'"><span>'
+   +'<span class="t">'+(i<3?MEDALS[i]:(i+1)+".")+" "+esc(p.avatar)+" "+esc(p.name)+"</span>"
+   +'<div class="s">'+p.matchTotal+" pts de partidas · mejor canción "+p.matchBest+" · "+p.matchTurns
+   +' cantadas en partidas · toca para verlas</div></span></button>';
+ }).join(""):'<p class="sub">Todavía no hay jugadores.</p>';
+ render('<h1>🎮 Ranking de partidas</h1>'
+  +'<p class="sub">Aquí van <b>solo los puntos de las partidas</b> con más gente. '
+  +'El ranking general es otra cosa: solo cantar suelto. No se mezclan.</p>'
+  +'<div class="rankactions">'
+  +btn("📜 Historial de partidas","b-purple","matchHistory").replace("<button ","<button data-focus ")
+  +btn("🏆 Ranking general (cantar suelto)","b-amber","ranking")
+  +btn("🎤 Seguir cantando","b-pink","home")
+  +"</div>"
+  +'<p class="note">Con el mando: flechas hasta marcar en amarillo y pulsa OK/Enter. En el móvil, toca con el dedo.</p>'
+  +cards);
+ on("matchHistory",matchHistoryScreen);
+ on("ranking",ranking);
+ on("home",home);
+ on("partidasPlayerDetail",function(arg){playerDetail(+arg,"partidas");});
+}
+function matchHistoryScreen(){
+ screen="matchHistory";stopMic();
+ ensureMatchData();
+ var list=(S.matchHistory||[]).slice().reverse();
+ var cards=list.length?list.map(function(h,i){
+  var scores=h.players.slice().sort(function(a,b){return b.score-a.score;})
+   .map(function(x){return esc(x.avatar)+" "+esc(x.name)+" "+x.score+" pts";}).join(" · ");
+  var songs=h.songs&&h.songs.length?h.songs.length:(h.totalSongs||0);
+  return '<button class="card c'+(i%6)+'" data-act="matchHistoryDetail" data-arg="'+esc(h.id)+'"><span>'
+   +'<span class="t">'+matchModeText(h)+" · "+fmtDateTime(h.finishedAt||h.startedAt)+"</span>"
+   +'<div class="s">🏆 Ganador: '+esc((h.winners||[]).join(" y ")||"—")
+   +" · "+songs+(songs===1?" canción":" canciones")+"<br>"+scores
+   +"<br>Toca para ver el detalle de esta partida</div></span></button>";
+ }).join(""):'<p class="sub">Todavía no hay partidas terminadas guardadas. '
+  +'Cuando terminéis una partida, quedará aquí con su fecha, jugadores, canciones, puntos y ganador.</p>';
+ render('<h1>📜 Historial de partidas</h1>'
+  +'<p class="sub">Las partidas terminadas se quedan guardadas aquí entre visitas. '
+  +'Toca una para ver su detalle.</p>'
+  +'<div class="rankactions">'
+  +btn("🎮 Ranking de partidas","b-purple","partidasRanking").replace("<button ","<button data-focus ")
+  +btn("🏠 Inicio","b-pink","home")
+  +"</div>"+cards);
+ on("partidasRanking",partidasRanking);
+ on("home",home);
+ on("matchHistoryDetail",function(arg){matchHistoryDetail(arg);});
+}
+function matchHistoryDetail(id){
+ screen="matchHistoryDetail";stopMic();
+ ensureMatchData();
+ var h=null;
+ (S.matchHistory||[]).forEach(function(x){if(x.id===id)h=x;});
+ if(!h){matchHistoryScreen();return;}
+ var order=h.players.map(function(x,i){return i;})
+  .sort(function(a,b){return h.players[b].score-h.players[a].score;});
+ var cards=order.map(function(pos,i){
+  var x=h.players[pos];
+  return '<button class="card '+(i===0?"c4":"c"+(i%6))+'" data-act="partidasPlayerDetail" data-arg="'+x.idx+'"><span>'
+   +'<span class="t">'+(i<3?MEDALS[i]:(i+1)+".")+" "+esc(x.avatar)+" "+esc(x.name)+"</span>"
+   +'<div class="s">'+x.score+" pts en esta partida · mejor canción "+x.best+" · "+x.turns
+   +' cantadas · toca para ver todas sus canciones de partidas</div></span></button>';
+ }).join("");
+ var songsHtml=(h.songs&&h.songs.length)?h.songs.slice().reverse().map(function(e){
+  var bits=[esc(e.avatar)+" "+esc(e.name),
+   starsRow(e.stars!==undefined?e.stars:starsFor(e.score,e))];
+  if(e.perfIndex!==null&&e.perfIndex!==undefined)bits.push("índice del juez "+e.perfIndex+"/100");
+  if(e.duetWith)bits.push("🎤🎤 dueto con "+esc(e.duetWith)+" (puntos repartidos)");
+  if(e.voicePct>0)bits.push("voz el "+e.voicePct+"%"+(e.secs?" · "+e.secs+" s":""));
+  if(e.when)bits.push(fmtWhen(e.when));
+  return '<div class="histrow">'
+   +'<img src="https://i.ytimg.com/vi/'+esc(e.songId)+'/hqdefault.jpg" alt="">'
+   +'<span><span class="t">'+esc(e.title)+'</span>'
+   +'<div class="s">'+bits.join(" · ")+"</div></span>"
+   +'<span class="pts">'+e.score+" pts</span></div>";
+ }).join(""):'<p class="sub">De esta partida antigua no quedaron guardadas las canciones una a una, y no se inventan. Los puntos de cada jugador sí están arriba.</p>';
+ render('<h1>📜 Partida del '+fmtDateTime(h.finishedAt||h.startedAt)+"</h1>"
+  +'<p class="sub">'+matchModeText(h)+" · "+(h.totalSongs||0)
+  +' canciones · 🏆 Ganador: <b>'+esc((h.winners||[]).join(" y ")||"—")+"</b></p>"
+  +'<div class="rankactions">'
+  +btn("← Volver al historial","b-amber","matchHistory").replace("<button ","<button data-focus ")
+  +btn("🎮 Ranking de partidas","b-purple","partidasRanking")
+  +btn("🏠 Inicio","","home")
+  +"</div>"
+  +"<h2>🏆 Así quedó esta partida</h2>"+cards
+  +"<h2>🎵 Canciones de esta partida</h2>"+songsHtml);
+ on("matchHistory",matchHistoryScreen);
+ on("partidasRanking",partidasRanking);
+ on("home",home);
+ on("partidasPlayerDetail",function(arg){playerDetail(+arg,"partidas");});
 }
 
 /* ---------- historial por jugador ----------
@@ -343,9 +547,15 @@ function recordHistory(player,score,judgeScore,extra){
 }
 function playerEntries(p,matchId){
  var h=(p&&p.history)||[];
+ if(matchId==="__partidas__"){
+  var msince=p.matchResetAt||0;
+  return h.filter(function(e){
+   return !!e.matchId&&(!msince||e.when>msince);});
+ }
  if(matchId)return h.filter(function(e){return e.matchId===matchId;});
  var since=p.resetAt||0;
- return h.filter(function(e){return !since||e.when>since;});
+ return h.filter(function(e){
+  return !e.matchId&&(!since||e.when>since);});
 }
 function bestEntry(entries){
  var best=null;
@@ -377,13 +587,18 @@ function historyHtml(entries){
 function playerDetail(idx,fromMatch){
  screen="playerDetail";stopMic();
  var p=S.players[idx];if(!p){home();return;}
+ ensurePlayerMatchFields(p);
  var m=S.match;
- var pos=(fromMatch&&m)?m.players.indexOf(idx):-1;
- var inMatch=pos>=0;
- var entries=inMatch?playerEntries(p,m.id||"__sin-id__"):playerEntries(p,null);
- var total=inMatch?m.scores[pos]:p.total;
- var sung=inMatch?m.turns[pos]:p.turns;
- var bestPts=inMatch?m.best[pos]:p.best;
+ var mode=fromMatch===true?"current":fromMatch==="partidas"?"partidas":"general";
+ var pos=(mode==="current"&&m)?m.players.indexOf(idx):-1;
+ if(mode==="current"&&pos<0)mode="partidas";
+ var inMatch=mode==="current";
+ var entries=inMatch?playerEntries(p,m.id||"__sin-id__")
+  :mode==="partidas"?playerEntries(p,"__partidas__")
+  :playerEntries(p,null);
+ var total=inMatch?m.scores[pos]:mode==="partidas"?p.matchTotal:p.total;
+ var sung=inMatch?m.turns[pos]:mode==="partidas"?p.matchTurns:p.turns;
+ var bestPts=inMatch?m.best[pos]:mode==="partidas"?p.matchBest:p.best;
  var best=bestEntry(entries);
  var missing=Math.max(0,sung-entries.length);
  var bestHtml=best
@@ -391,8 +606,11 @@ function playerDetail(idx,fromMatch){
     +starsRow(best.stars!==undefined?best.stars:starsFor(best.score,best))+"</p>"
   :(bestPts>0?'<p class="big">🌟 Su mejor turno: '+bestPts+" pts</p>"
              +'<p class="sub">De antes de esta versión no quedó guardado qué canción fue.</p>':"");
+ var headSub=inMatch?"🎮 Detalle en esta partida"
+  :mode==="partidas"?"🎮 Detalle en el ranking de partidas (solo puntos de partidas)"
+  :"🏆 Detalle en el ranking general (solo cantar suelto)";
  render('<h1>'+esc(p.avatar)+" "+esc(p.name)+"</h1>"
-  +'<p class="sub">'+(inMatch?"🎮 Detalle en esta partida":"🏆 Detalle en el ranking general")+"</p>"
+  +'<p class="sub">'+headSub+"</p>"
   +'<p class="big">🏆 Total: '+total+" pts · 🎤 "+sung
   +(sung===1?" canción cantada":" canciones cantadas")+"</p>"
   +bestHtml
@@ -402,14 +620,18 @@ function playerDetail(idx,fromMatch){
   +"<h2>🎵 Sus canciones</h2>"+historyHtml(entries)
   +'<div class="row">'
   +(inMatch?btn("← Volver al ranking de la partida","b-amber","backMatch")
+           :mode==="partidas"?btn("← Volver al ranking de partidas","b-amber","backPartidas")
            :btn("← Volver al ranking general","b-amber","backRanking"))
-  +(inMatch?btn("🏆 Ver su detalle general","b-purple","seeGeneral")
-           :(m&&m.players.indexOf(idx)>=0
-             ?btn("🎮 Ver su detalle en la partida","b-purple","seeMatch"):""))
+  +(mode!=="general"?btn("🏆 Ver su detalle general","b-purple","seeGeneral"):"")
+  +(mode!=="partidas"?btn("🎮 Ver su detalle en partidas","b-purple","seePartidas"):"")
+  +(mode!=="current"&&m&&m.players.indexOf(idx)>=0
+    ?btn("🎮 Ver su detalle en la partida","b-purple","seeMatch"):"")
   +btn("🏠 Inicio","","home")+"</div>");
  on("backMatch",matchRanking);
+ on("backPartidas",partidasRanking);
  on("backRanking",ranking);
  on("seeGeneral",function(){playerDetail(idx,false);});
+ on("seePartidas",function(){playerDetail(idx,"partidas");});
  on("seeMatch",function(){playerDetail(idx,true);});
  on("home",home);
 }
@@ -430,7 +652,7 @@ function confirmResetRanking(from,step){
  var back=function(){if(from==="ranking")ranking();else home();};
  var head=step===1?"⚠️ ¿Reiniciar el ranking general?":"⚠️ Última confirmación";
  var body=step===1
-  ?"Esto pone a <b>todos los jugadores a 0 puntos</b> en el ranking general. No se borran los jugadores ni las canciones, pero los puntos <b>no se pueden recuperar</b>."
+  ?"Esto pone a <b>todos los jugadores a 0 puntos</b> en el ranking general (cantar suelto). No toca el ranking de partidas ni el historial de partidas, y no se borran los jugadores ni las canciones, pero esos puntos <b>no se pueden recuperar</b>."
   :"¿Seguro de verdad? Si pulsas «Sí», el ranking general se borra <b>ahora mismo</b> y todos quedan a 0.";
  render("<h1>"+head+"</h1>"
   +'<p class="sub">'+body+"</p>"
@@ -611,14 +833,16 @@ function home(){
   +'<p class="sub">Partidas, sonómetro y ranking tipo Just Dance</p>'
   +'<div class="row">'+matchBtns
   +btn("🎤🎤 Dueto (un móvil de juez)","b-purple","duetHome")+'</div>'
-  +'<p class="sub">Cada partida empieza con puntos nuevos; el ranking general sigue sumando.</p>'
+  +'<p class="sub">Dos rankings separados, sin mezclarse: el <b>general</b> es solo cantar suelto y el de <b>partidas</b> solo suma los puntos de las partidas.</p>'
   +'<div class="cols"><div class="col-songs">'
   +'<h2>🎵 Almacén ('+S.songs.length+') — o toca una para cantar libre</h2>'+songsHtml
   +'<p class="note">Mantén pulsada una canción para borrarla</p></div>'
-  +'<div class="col-side"><h2>🏆 Ranking general</h2>'+rankingLines()
+  +'<div class="col-side"><h2>🏆 Ranking general (cantar suelto)</h2>'+rankingLines()
   +(nxt?'<p class="sub"><b>🎤 Siguiente turno: '+esc(nxt.avatar)+" "+esc(nxt.name)+"</b></p>":"")
   +(S.players.length?btn("↺ Reiniciar ranking general (todos a 0)","b-amber","resetRanking",true):"")
   +btn("🏆 Ranking general completo","b-amber","ranking",true)
+  +btn("🎮 Ranking de partidas","b-purple","partidasRanking",true)
+  +btn("📜 Historial de partidas","b-purple","matchHistory",true)
   +btn("🔄 Reiniciar la aplicación y traer lo nuevo","b-green","sync",true)
   +btn("➕ Añadir canción (pegar enlace)","b-pink","addSong",true)
   +btn("👤 Añadir jugador","b-blue","addPlayer",true)
@@ -637,6 +861,8 @@ function home(){
  on("addSong",addSong);
  on("addPlayer",function(){setup.returnToSetup=false;addPlayer();});
  on("ranking",ranking);
+ on("partidasRanking",partidasRanking);
+ on("matchHistory",matchHistoryScreen);
  on("playerDetail",function(arg){playerDetail(+arg,false);});
  on("resetRanking",function(){confirmResetRanking("home",1);});
  /* mantener pulsado = borrar canción */
@@ -668,7 +894,7 @@ function setupScreen(){
    marked?"b-on":"", "pickPlayer",true).replace('data-act="pickPlayer"','data-act="pickPlayer" data-arg="'+i+'"');
  }).join(""):'<p class="sub">Todavía no hay jugadores. Añade el primero.</p>';
  render('<h1>🎮 Nueva partida</h1>'
-  +'<p class="sub">Puntos nuevos para esta partida. Al terminar veréis su ranking, y los puntos también sumarán al ranking general.</p>'
+  +'<p class="sub">Puntos nuevos para esta partida. Al terminar veréis su ranking y quedará en el historial; esos puntos van solo al ranking de partidas, no al general de cantar suelto.</p>'
   +(S.match&&S.match.active?'<p class="warn">Hay una partida guardada en curso: si empiezas esta, la sustituye.</p>':"")
   +"<h2>1 · Modo de juego</h2><div class='row'>"
   +btn((setup.solo?"✓ ":"")+"🎤 Un solo cantante",setup.solo?"b-on":"","modeSolo")
@@ -731,7 +957,7 @@ function startMatch(){
  var idxs=[];
  if(setup.solo)idxs=[Math.max(0,Math.min(setup.soloIdx,S.players.length-1))];
  else S.players.forEach(function(p,i){if(setup.selected[i])idxs.push(i);});
- S.match={id:"m"+Date.now(),active:true,finished:false,solo:setup.solo,duet:!!setup.duet,random:setup.random,
+ S.match={id:"m"+Date.now(),startedAt:Date.now(),active:true,finished:false,solo:setup.solo,duet:!!setup.duet,random:setup.random,
   songsEach:setup.songsEach,turn:0,players:idxs,
   scores:idxs.map(function(){return 0;}),best:idxs.map(function(){return 0;}),
   turns:idxs.map(function(){return 0;}),queue:[]};
@@ -741,7 +967,8 @@ function startMatch(){
 function nextMatchTurn(){
  var m=S.match;if(!m||!m.players.length){home();return;}
  if(!S.songs.length){toast("No hay canciones en el almacén: actualiza o añade una");home();return;}
- if(m.turn>=matchTotal()){m.active=false;m.finished=true;save();matchRanking();return;}
+ if(m.turn>=matchTotal()){m.active=false;m.finished=true;
+  if(!m.finishedAt)m.finishedAt=Date.now();archiveMatch(m);save();matchRanking();return;}
  m.active=true;m.finished=false;inMatchTurn=false;
  currentPlayer=S.players[m.players[m.duet?0:matchPos()]];
  currentDuet=m.duet?m.players.slice(0,2):null;
@@ -818,17 +1045,22 @@ function matchRanking(){
    +"</span></button>";}).join("");
  render('<h1>🏆 '+(m.finished?"Ranking de la partida":"Así va la partida")+"</h1>"
   +'<p class="sub">'+(m.solo?"Un solo cantante":m.duet?"🎤🎤 Dueto: un solo móvil de juez, puntos repartidos":"Competitivo")+" · "+matchTotal()
-  +" canciones · puntos nuevos de esta partida</p>"+cards
-  +"<h2>🏆 Ranking general (suma de todas las partidas)</h2>"+rankingLines()
+  +" canciones · puntos nuevos de esta partida</p>"
+  +'<p class="note">Estos puntos van solo al ranking de partidas. El general es de cantar suelto y no se mezcla.</p>'+cards
+  +"<h2>🎮 Ranking de partidas (suma de todas las partidas)</h2>"+matchRankingLines()
   +'<div class="row">'
   +(m.active?btn("▶ Seguir la partida","b-green","continueMatch"):"")
+  +btn("📜 Historial de partidas","b-purple","matchHistory")
+  +btn("🏆 Ranking general (cantar suelto)","b-amber","ranking")
   +btn("🎮 Nueva partida","b-pink","newMatch")
   +btn("🏠 Inicio","","home")+"</div>");
  on("continueMatch",nextMatchTurn);
  on("newMatch",openSetup);
  on("home",home);
  on("matchPlayerDetail",function(arg){playerDetail(+arg,true);});
- on("playerDetail",function(arg){playerDetail(+arg,false);});
+ on("partidasPlayerDetail",function(arg){playerDetail(+arg,"partidas");});
+ on("matchHistory",matchHistoryScreen);
+ on("ranking",ranking);
 }
 function addSong(){
  screen="addSong";stopMic();
@@ -873,7 +1105,7 @@ function addPlayer(){
  on("savePlayer",function(){
   var n=document.getElementById("name").value.trim();
   if(!n){toast("Pon un nombre");return;}
-  S.players.push({name:n,avatar:AV[avatarPick],total:0,best:0,turns:0,history:[]});
+  S.players.push({name:n,avatar:AV[avatarPick],total:0,best:0,turns:0,matchTotal:0,matchBest:0,matchTurns:0,history:[]});
   avatarPick=(avatarPick+1)%AV.length;save();
   if(setup.returnToSetup){setup.returnToSetup=false;
    if(setup.solo)setup.soloIdx=S.players.length-1;else setup.selected[S.players.length-1]=true;
@@ -956,18 +1188,22 @@ function ranking(){
    +' turnos · toca para ver sus canciones</div></span></button>';
  }).join(""):'<p class="sub">Todavía no hay jugadores.</p>';
  render('<h1>🏆 Ranking general</h1>'
-  +'<p class="sub">Suma los puntos de todas las partidas y turnos libres. Toca un jugador para ver qué canciones ha cantado y los puntos de cada una.</p>'
+  +'<p class="sub">Aquí va <b>solo cantar suelto</b>: turno libre o dueto libre. Los puntos de las partidas van a su propio ranking y no se mezclan. Toca un jugador para ver sus canciones.</p>'
   /* Acciones arriba y visibles: antes el botón de reiniciar quedaba al
      final, tras las tarjetas, y en la TV no se marcaba con el mando. */
   +'<div class="rankactions">'
   +btn("🎤 Seguir cantando","b-pink","home").replace("<button ","<button data-focus ")
   +btn("↺ Reiniciar ranking general (todos a 0)","b-amber","reset")
+  +btn("🎮 Ranking de partidas","b-purple","partidasRanking")
+  +btn("📜 Historial de partidas","b-purple","matchHistory")
   +(S.match?btn(S.match.finished?"🏆 Ranking de la partida":"🏆 Así va la partida","b-purple","matchRanking"):"")
   +"</div>"
   +'<p class="note">Con el mando: flechas hasta marcar en amarillo el botón que quieras y pulsa OK/Enter.</p>'
   +cards);
  on("home",home);
  on("matchRanking",matchRanking);
+ on("partidasRanking",partidasRanking);
+ on("matchHistory",matchHistoryScreen);
  on("playerDetail",function(arg){playerDetail(+arg,false);});
  on("reset",function(){confirmResetRanking("ranking",1);});
 }
@@ -1508,7 +1744,9 @@ function applyScore(score,voicePct,secs,opts){
   var half=Math.floor(score/2),shares=[score-half,half];
   lastSplit=duet.map(function(p,i){return{player:p,score:shares[i]};});
   duet.forEach(function(p,i){
-   p.total+=shares[i];p.best=Math.max(p.best,shares[i]);p.turns++;
+   if(inMatchTurn&&S.match){ensurePlayerMatchFields(p);
+    p.matchTotal+=shares[i];p.matchBest=Math.max(p.matchBest,shares[i]);p.matchTurns++;}
+   else{p.total+=shares[i];p.best=Math.max(p.best,shares[i]);p.turns++;}
    recordHistory(p,shares[i],score,{duetWith:duet[1-i].name,
     matchId:(inMatchTurn&&S.match&&S.match.id)||null,
     voicePct:voicePct,secs:secs,voicedSecs:opts.voicedSecs,
@@ -1520,9 +1758,13 @@ function applyScore(score,voicePct,secs,opts){
    }
   });
  }else{
-  currentPlayer.total+=score;
-  currentPlayer.best=Math.max(currentPlayer.best,score);
-  currentPlayer.turns++;
+  if(inMatchTurn&&S.match){ensurePlayerMatchFields(currentPlayer);
+   currentPlayer.matchTotal+=score;
+   currentPlayer.matchBest=Math.max(currentPlayer.matchBest,score);
+   currentPlayer.matchTurns++;}
+  else{currentPlayer.total+=score;
+   currentPlayer.best=Math.max(currentPlayer.best,score);
+   currentPlayer.turns++;}
   recordHistory(currentPlayer,score,score,{
    matchId:(inMatchTurn&&S.match&&S.match.id)||null,
    voicePct:voicePct,secs:secs,voicedSecs:opts.voicedSecs,
@@ -1537,7 +1779,8 @@ function applyScore(score,voicePct,secs,opts){
  lastWasMatch=inMatchTurn;
  if(inMatchTurn&&S.match){
   S.match.turn++;inMatchTurn=false;
-  if(S.match.turn>=matchTotal()){S.match.active=false;S.match.finished=true;}
+  if(S.match.turn>=matchTotal()){S.match.active=false;S.match.finished=true;
+   if(!S.match.finishedAt)S.match.finishedAt=Date.now();archiveMatch(S.match);}
  }
  save();
  lastScore=score;lastVoicePct=voicePct;lastSecs=secs;lastPerf=perf;
@@ -1558,9 +1801,13 @@ function result(){
  if(duetRes)extra+="<br>🎤🎤 En dueto las estrellas son del dúo: las mismas para los dos, y los puntos se reparten.";
  if(lastWasMatch&&S.match){
   var pos=S.match.players.indexOf(S.players.indexOf(currentPlayer));
+  ensurePlayerMatchFields(currentPlayer);
   extra+="<br>🎮 Partida: "+(pos>=0?S.match.scores[pos]:0)+" pts · canción "+S.match.turn
-   +" de "+matchTotal()+(S.match.finished?" · ¡partida terminada!":"")
-   +"<br>🏆 General: "+currentPlayer.total+" pts";
+   +" de "+matchTotal()+(S.match.finished?" · ¡partida terminada y guardada en el historial!":"")
+   +"<br>🎮 Ranking de partidas: "+currentPlayer.matchTotal
+   +" pts (separado del general de cantar suelto)";
+ }else{
+  extra+="<br>🏆 Ranking general (cantar suelto): "+currentPlayer.total+" pts";
  }
  var buttons="";
  if(lastWasMatch&&S.match&&S.match.finished){
