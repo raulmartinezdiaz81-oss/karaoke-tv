@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Karaoke</title>
-<!-- Karaoke web v16 · actualización que sí salta: prueba GitHub Pages, raw y la API de GitHub con marca única, descarta copias viejas de caché y no se cae si fallan las canciones · pantalla de cantar reacondicionada y chula en TV: vídeo protagonista entero, panel del juez en tarjeta ordenada sin texto gigante, botones completos abajo y quién canta/puntos claros · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
+<!-- Karaoke web v17 · panel del juez sin salirse: botones Terminar/YouTube/Cancelar en tres columnas que encogen dentro de la tarjeta, completos en TV y móvil · «Si me voy» de Paula Rojo cambiado al lyric vídeo que sí se incrusta (la copia bloqueada por UMG se sustituye sola en el almacén, sin duplicar) · actualización que sí salta: prueba GitHub Pages, raw y la API de GitHub con marca única, descarta copias viejas de caché y no se cae si fallan las canciones · pantalla de cantar reacondicionada y chula en TV: vídeo protagonista entero, panel del juez en tarjeta ordenada sin texto gigante, botones completos abajo y quién canta/puntos claros · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;min-height:100%}
@@ -48,11 +48,11 @@ input::placeholder{color:#c4b5fd}
 /* Cantar: todo cabe en la pantalla, sin scroll. El panel del juez es
    compacto y su texto tiene tope, para que nunca empuje los botones
    fuera por abajo (en la TV de Raúl salían cortados a medias). */
-.singpage{height:calc(100dvh - 28px);display:flex;flex-direction:column;overflow:hidden}
+.singpage{height:calc(100dvh - 36px);display:flex;flex-direction:column;overflow:hidden}
 .singwrap{display:flex;gap:18px;align-items:stretch;flex:1;min-height:0}
-.video{flex:2.35;min-width:0;min-height:0;display:flex;align-items:flex-start;justify-content:center}
+.video{flex:1 1 62%;min-width:0;min-height:0;display:flex;align-items:flex-start;justify-content:center}
 .video iframe{width:min(100%,calc((100dvh - 118px)*16/9));aspect-ratio:16/9;max-height:100%;border:0;border-radius:14px;background:#000;display:block}
-.side{flex:1;min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.side{flex:0 1 36%;max-width:580px;min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column}
 .side>*{flex:none}
 .side h2{margin:0 0 4px;font-size:23px;line-height:1.15}
 .meter{height:27px;background:rgba(255,255,255,.15);border-radius:10px;overflow:hidden;margin:4px 0;position:relative}
@@ -71,8 +71,11 @@ input::placeholder{color:#c4b5fd}
 .duetbox .dt{font-size:18px;font-weight:900;color:#ffd400}
 .duetbox .dr{display:flex;justify-content:space-between;font-size:19px;font-weight:800;margin-top:3px}
 .duetbox .note{font-size:13px}
-.singbtns{display:flex;gap:8px;margin-top:auto;padding-top:8px;flex:none}
-.singbtns button{flex:1;margin:0;padding:10px 6px;font-size:17px;min-height:50px;white-space:nowrap}
+.singbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+ margin-top:auto;padding-top:8px;flex:none;width:100%;max-width:100%}
+.singbtns button{margin:0;padding:10px 4px;font-size:clamp(12px,1.25vw,18px);
+ min-height:50px;min-width:0;width:100%;white-space:normal;line-height:1.1;
+ overflow-wrap:normal;text-align:center}
 .big{font-size:34px;font-weight:800}.score{color:#ffd400;font-size:30px;font-weight:800}
 /* Reacondicionado: vídeo centrado y protagonista, juez en su tarjeta */
 .video{align-items:center}
@@ -92,23 +95,23 @@ input::placeholder{color:#c4b5fd}
  .side .sub{font-size:14px}.side .big{font-size:20px}
  .side .note{display:none}
  .singhead{min-height:32px}.singhead .who{font-size:20px}.singhead .score{font-size:25px}
- .singbtns button{min-height:46px;font-size:16px}
+ .singbtns button{min-height:46px;font-size:clamp(12px,1.25vw,16px)}
 }
 @media (max-height:540px){
- .singpage{height:calc(100dvh - 24px)}
+ .singpage{height:calc(100dvh - 36px)}
  .video iframe{width:min(100%,calc((100dvh - 96px)*16/9))}
  .side h2{display:none}
  .side{padding:10px 12px;border-radius:16px}
  .judgemsg{padding:6px 8px}
  .singhead{padding:4px 12px;margin-top:8px}
  .meter{height:19px;margin:2px 0}.meterleg{display:none}
- .judgemsg{font-size:16px;min-height:0;max-height:2.3em;margin:3px 0}
+ .judgemsg{font-size:16px;min-height:0;max-height:calc(3.45em + 12px);margin:3px 0}
  .duetbox{padding:5px 9px;margin:3px 0}
  .duetbox .dt{font-size:14px}.duetbox .dr{font-size:15px;margin-top:1px}
  .duetbox .note{display:none}
  .side .sub,.side .big,.side .note{display:none}
- .singbtns{flex-wrap:nowrap;padding-top:5px}
- .singbtns button{flex:1;font-size:13px;min-height:40px;padding:5px 2px}
+ .singbtns{padding-top:5px;gap:6px}
+ .singbtns button{font-size:13px;min-height:40px;padding:5px 2px}
  .singhead{min-height:28px;margin:5px 0 0}
  .singhead .who{font-size:17px}.singhead .score{font-size:22px}
 }
@@ -143,7 +146,7 @@ input::placeholder{color:#c4b5fd}
  .judgemsg{font-size:23px;min-height:32px;margin:4px 0}
  .side .sub{font-size:15px}.side .big{font-size:21px;margin:2px 0}
  .side .note{display:none}.meterleg{display:none}
- .singbtns button{font-size:15px;min-height:48px;padding:10px 4px}
+ .singbtns button{font-size:15px;min-height:48px;padding:10px 2px}
  .rank{font-size:20px}
 }
 </style>
@@ -153,7 +156,7 @@ input::placeholder{color:#c4b5fd}
 <div id="toast"></div>
 <script>
 "use strict";
-var APP_VERSION="v16";
+var APP_VERSION="v17";
 var APP_URL="https://raw.githubusercontent.com/raulmartinezdiaz81-oss/karaoke-tv/main/index.html";
 var APP_PAGE_URL="https://raulmartinezdiaz81-oss.github.io/karaoke-tv/index.html";
 var APP_API_URL="https://api.github.com/repos/raulmartinezdiaz81-oss/karaoke-tv/contents/index.html?ref=main";
@@ -364,10 +367,18 @@ function mergeSongs(data){
  list.forEach(function(item){
   if(!item||!item.id)return;
   var found=findSong(item.id);
+  /* Sustitución: si una canción del almacén sale bloqueada en YouTube,
+     canciones.json puede traer la nueva con «reemplaza» = id viejo; la
+     copia guardada en el aparato se cambia en su sitio, sin duplicar
+     la canción ni dejar la bloqueada rondando. */
+  if(item.reemplaza&&item.reemplaza!==item.id){
+   var old=findSong(item.reemplaza);
+   if(old&&!found){old.id=item.id;found=old;changed=true;}
+   else if(old&&found){S.songs.splice(S.songs.indexOf(old),1);changed=true;}}
   if(!found){var ns={id:item.id,title:item.titulo||("Canción "+item.id)};
    if(item.sinSubtitulos)ns.sinSubtitulos=true;
    S.songs.push(ns);added++;changed=true;}
-  else{if(found.title.indexOf("Canción ")===0&&item.titulo){found.title=item.titulo;changed=true;}
+  else{if(item.titulo&&found.title!==item.titulo){found.title=item.titulo;changed=true;}
    if(!!found.sinSubtitulos!==!!item.sinSubtitulos){
     if(item.sinSubtitulos)found.sinSubtitulos=true;else delete found.sinSubtitulos;
     changed=true;}}
