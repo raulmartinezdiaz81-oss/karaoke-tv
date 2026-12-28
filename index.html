@@ -2,10 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Karaoke</title>
-<!-- Karaoke web v22 · «Bonito, Bonito» con vídeo que sí se reproduce dentro (el anterior lo tenía bloqueado; se sustituye solo en el almacén, sin duplicar) y las canciones se piden por las tres vías de GitHub y se juntan, para que una copia vieja de caché no deje fuera las nuevas ni los cambios · v21 · sin cantar, cero: la calibración solo cuenta con la música sonando de verdad, la música de fondo no da puntos ni la primera estrella, y la primera estrella solo llega cantando con voz entonada cerca del micro · v20 · ranking de partidas separado del general: los puntos de partidas con más gente van solo al ranking de partidas y los de cantar suelto solo al general, sin mezclarse; historial de partidas guardado entre visitas con fecha, jugadores, canciones, puntos y ganador, y detalle al tocar cada partida · v19 · estrellas según lo que hagas: índice del juez 0-100 (afinación 50 + constancia 40 + aguante 10), de 1 a 5 estrellas con bandas estrechas, en directo en el panel y explicado al final en cristiano; parar pronto pone tope; dueto y detalle del ranking guardan las mismas estrellas · v18 · reiniciar el ranking general pide doble validación en cristiano (dos pantallas de confirmación, «No» marcado por defecto, mando y dedo) para que no se borre por un toque sin querer · Waka Waka cambiado a karaoke de verdad que marca la palabra (KaraokeMedia, en español, sustituye al vídeo con letra sin duplicar) · v17: panel del juez sin salirse: botones Terminar/YouTube/Cancelar en tres columnas que encogen dentro de la tarjeta, completos en TV y móvil · «Si me voy» de Paula Rojo cambiado al lyric vídeo que sí se incrusta (la copia bloqueada por UMG se sustituye sola en el almacén, sin duplicar) · actualización que sí salta: prueba GitHub Pages, raw y la API de GitHub con marca única, descarta copias viejas de caché y no se cae si fallan las canciones · pantalla de cantar reacondicionada y chula en TV: vídeo protagonista entero, panel del juez en tarjeta ordenada sin texto gigante, botones completos abajo y quién canta/puntos claros · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
+<!-- Karaoke web v23 · diseño móvil web reacondicionado solo para el móvil (vertical y horizontal, barras del navegador y zona segura): tarjetas y botones compactos y enteros, vídeo a todo el ancho al cantar, panel del juez que llena sin huecos y nada cortado ni saliéndose; la TV, el juez, las canciones, los rankings, las partidas y el historial quedan como estaban · v22 · «Bonito, Bonito» con vídeo que sí se reproduce dentro (el anterior lo tenía bloqueado; se sustituye solo en el almacén, sin duplicar) y las canciones se piden por las tres vías de GitHub y se juntan, para que una copia vieja de caché no deje fuera las nuevas ni los cambios · v21 · sin cantar, cero: la calibración solo cuenta con la música sonando de verdad, la música de fondo no da puntos ni la primera estrella, y la primera estrella solo llega cantando con voz entonada cerca del micro · v20 · ranking de partidas separado del general: los puntos de partidas con más gente van solo al ranking de partidas y los de cantar suelto solo al general, sin mezclarse; historial de partidas guardado entre visitas con fecha, jugadores, canciones, puntos y ganador, y detalle al tocar cada partida · v19 · estrellas según lo que hagas: índice del juez 0-100 (afinación 50 + constancia 40 + aguante 10), de 1 a 5 estrellas con bandas estrechas, en directo en el panel y explicado al final en cristiano; parar pronto pone tope; dueto y detalle del ranking guardan las mismas estrellas · v18 · reiniciar el ranking general pide doble validación en cristiano (dos pantallas de confirmación, «No» marcado por defecto, mando y dedo) para que no se borre por un toque sin querer · Waka Waka cambiado a karaoke de verdad que marca la palabra (KaraokeMedia, en español, sustituye al vídeo con letra sin duplicar) · v17: panel del juez sin salirse: botones Terminar/YouTube/Cancelar en tres columnas que encogen dentro de la tarjeta, completos en TV y móvil · «Si me voy» de Paula Rojo cambiado al lyric vídeo que sí se incrusta (la copia bloqueada por UMG se sustituye sola en el almacén, sin duplicar) · actualización que sí salta: prueba GitHub Pages, raw y la API de GitHub con marca única, descarta copias viejas de caché y no se cae si fallan las canciones · pantalla de cantar reacondicionada y chula en TV: vídeo protagonista entero, panel del juez en tarjeta ordenada sin texto gigante, botones completos abajo y quién canta/puntos claros · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;min-height:100%}
@@ -152,6 +152,114 @@ input::placeholder{color:#c4b5fd}
  .singbtns button{font-size:15px;min-height:48px;padding:10px 2px}
  .rank{font-size:20px}
 }
+
+/* ---------- móvil web: solo cambia el móvil, la TV queda como estaba ----------
+   Vertical (ancho pequeño) y horizontal (alto pequeño y ancho de móvil):
+   nada cortado ni saliéndose, botones enteros y tocables, vídeo entero,
+   teniendo en cuenta las barras del navegador (100dvh) y la zona segura. */
+@media (max-width:719px){
+ html{background:#160a2e}
+ html,body{overflow-x:hidden}
+ body{min-height:100dvh;background-attachment:fixed}
+ #app{padding:12px 12px max(12px,env(safe-area-inset-bottom))}
+ h1{font-size:30px;line-height:1.15;overflow-wrap:break-word}
+ h2{font-size:21px;margin:16px 0 6px}
+ .sub{font-size:16px;line-height:1.35}
+ .note{font-size:14px}.warn{font-size:17px}
+ button{font-size:17px;padding:12px 14px;min-height:52px;border-radius:14px}
+ button:focus,.card:focus,input:focus{outline-width:4px;outline-offset:2px}
+ .choice{font-size:24px;padding:20px 18px;margin:10px 6px;border-radius:18px}
+ .choice .s{font-size:16px;margin-top:6px}
+ .card{gap:12px;padding:10px 12px;margin:7px 0;border-radius:14px}
+ .card>span{min-width:0}
+ .card img{width:88px;height:50px;border-radius:8px}
+ .card .t{font-size:17px;line-height:1.2;overflow-wrap:break-word}
+ .card .s{font-size:13px;line-height:1.3}
+ button.rankbtn{font-size:19px;padding:12px 14px}
+ button.rankbtn .s{font-size:14px}
+ .histrow{gap:10px;padding:10px;margin:7px 0}
+ .histrow>span{min-width:0}
+ .histrow img{width:72px;height:41px}
+ .histrow .t{font-size:16px;line-height:1.2;overflow-wrap:break-word}
+ .histrow .s{font-size:13px;line-height:1.35}
+ .histrow .pts{font-size:18px}
+ input{font-size:17px;padding:14px;margin:8px 0}
+ .big{font-size:26px;line-height:1.25}
+ .score{font-size:26px}
+ .code{font-size:clamp(38px,13vw,64px);letter-spacing:.12em}
+ .qr img{width:min(260px,70vw);height:auto}
+ .url{font-size:16px}
+ #toast{bottom:max(16px,env(safe-area-inset-bottom));font-size:16px;
+  width:calc(100vw - 24px);max-width:calc(100vw - 24px)}
+ /* Cantar en vertical: vídeo a todo el ancho y entero, juez debajo
+    llenando su tarjeta sin hueco vacío y botones tocables abajo. */
+ .singpage{height:calc(100dvh - 12px - max(12px,env(safe-area-inset-bottom)))}
+ .video{margin:0 -12px;width:calc(100% + 24px)}
+ .video iframe{width:100%;border-radius:0}
+ .singhead{margin:8px 0;padding:6px 12px}
+ .singhead .who{font-size:16px}
+ .singhead .score{font-size:23px}
+ .side{padding:14px;border-radius:18px}
+ .side h2{font-size:21px}
+ .meter{height:32px;margin:6px 0}
+ .judgemsg{font-size:25px;min-height:calc(2.3em + 20px);padding:12px}
+ .side .sub{font-size:15px}
+ .starslive{font-size:34px;margin:6px 0}
+ .starslive .sl{display:block;font-size:13px;margin-top:2px}
+ .side .big{font-size:24px;margin:6px 0}
+ .duetbox{padding:10px 12px;margin:8px 0}
+ .duetbox .dt{font-size:17px}.duetbox .dr{font-size:19px}
+ .singbtns{gap:8px}
+ .singbtns button{font-size:16px;min-height:56px;padding:10px 2px}
+}
+@media (max-height:540px) and (max-width:1023px){
+ /* Móvil en horizontal: no es una TV pequeña, es un móvil tumbado. */
+ html{background:#160a2e}
+ html,body{overflow-x:hidden}
+ body{min-height:100dvh;background-attachment:fixed}
+ #app{padding:10px max(14px,env(safe-area-inset-right))
+  max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+ h1{font-size:27px;margin:2px 0}
+ h2{font-size:20px;margin:12px 0 6px}
+ .sub{font-size:15px;line-height:1.3;margin:2px 0 8px}
+ .note{font-size:13px}.warn{font-size:16px}
+ button{font-size:16px;padding:10px 14px;min-height:46px;border-radius:13px;margin:5px}
+ button:focus,.card:focus,input:focus{outline-width:4px;outline-offset:2px}
+ .choice{display:inline-block;vertical-align:top;width:calc(50% - 16px);
+  font-size:23px;padding:18px;margin:8px 6px;border-radius:18px}
+ .choice .s{font-size:15px;margin-top:6px}
+ .cols{gap:18px}
+ .card{gap:12px;padding:9px 12px;margin:6px 0;border-radius:13px}
+ .card>span{min-width:0}
+ .card img{width:96px;height:54px;border-radius:8px}
+ .card .t{font-size:17px;line-height:1.2;overflow-wrap:break-word}
+ .card .s{font-size:13px;line-height:1.3}
+ button.rankbtn{font-size:18px;padding:10px 12px}
+ button.rankbtn .s{font-size:13px}
+ .rankactions button{flex:1 1 200px}
+ .histrow{gap:10px;padding:9px 11px;margin:6px 0}
+ .histrow>span{min-width:0}
+ .histrow img{width:84px;height:47px}
+ .histrow .t{font-size:17px}.histrow .s{font-size:13px}
+ .histrow .pts{font-size:19px}
+ input{font-size:17px;padding:12px 14px;margin:7px 0}
+ .big{font-size:25px}.score{font-size:25px}
+ .code{font-size:44px;letter-spacing:8px}
+ .qr img{width:190px;height:190px}
+ .url{font-size:16px}
+ #toast{bottom:max(12px,env(safe-area-inset-bottom));font-size:16px}
+ /* Cantar en horizontal: vídeo entero a la izquierda, juez a la derecha
+    y botones completos, sin que la barra del navegador tape nada. */
+ .singpage{height:calc(100dvh - 10px - max(10px,env(safe-area-inset-bottom)))}
+ .singwrap{gap:14px}
+ .video iframe{width:min(100%,calc((100dvh - 92px)*16/9))}
+ .side{padding:11px 13px}
+ .judgemsg{font-size:17px}
+ .starslive{font-size:23px}
+ .singbtns button{font-size:14px;min-height:46px}
+ .singhead{margin:6px 0 0;padding:5px 13px}
+ .singhead .who{font-size:17px}.singhead .score{font-size:23px}
+}
 </style>
 </head>
 <body>
@@ -159,7 +267,7 @@ input::placeholder{color:#c4b5fd}
 <div id="toast"></div>
 <script>
 "use strict";
-var APP_VERSION="v22";
+var APP_VERSION="v23";
 var APP_URL="https://raw.githubusercontent.com/raulmartinezdiaz81-oss/karaoke-tv/main/index.html";
 var APP_PAGE_URL="https://raulmartinezdiaz81-oss.github.io/karaoke-tv/index.html";
 var APP_API_URL="https://api.github.com/repos/raulmartinezdiaz81-oss/karaoke-tv/contents/index.html?ref=main";
