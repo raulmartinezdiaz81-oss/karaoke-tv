@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Karaoke</title>
-<!-- Karaoke web v8 · se actualiza sola desde GitHub (repo karaoke-tv) · juez de entonación: solo puntúa la voz, no la música -->
+<!-- Karaoke web v9 · botón Actualizar = aplicación completa + canciones desde GitHub (repo karaoke-tv) · vídeo primero entero · juez: solo voz entonada, mensajes solo cuando afina o desentona -->
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;min-height:100%}
@@ -35,9 +35,35 @@ input{font:inherit;font-size:22px;color:#fff;background:#2e1065;border:2px solid
  border-radius:16px;padding:16px 18px;margin:10px 0;width:100%}
 input::placeholder{color:#c4b5fd}
 .note{color:#c4b5fd;font-size:16px}.warn{color:#ffd400;font-weight:700;font-size:19px}
-.singwrap{display:flex;gap:22px;align-items:stretch}
-.video{flex:2.2;min-width:0}.video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000;display:block}
-.side{flex:1;min-width:0}
+.singpage{height:calc(100dvh - 36px);display:flex;flex-direction:column;overflow:hidden}
+.singwrap{display:flex;gap:20px;align-items:stretch;flex:1;min-height:0}
+.video{flex:2.4;min-width:0;min-height:0;display:flex;align-items:flex-start;justify-content:center}
+.video iframe{width:min(100%,calc((100dvh - 150px)*16/9));aspect-ratio:16/9;max-height:100%;border:0;border-radius:14px;background:#000;display:block}
+.side{flex:1;min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.side h2{margin:2px 0 6px;font-size:25px}
+.singhead{display:flex;align-items:center;gap:14px;margin:10px 0 2px;min-height:38px}
+.singhead .who{font-size:25px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.singhead .score{flex:none}
+.singbtns{display:flex;gap:8px;margin-top:auto}
+.singbtns button{flex:1;margin:4px 0;padding:12px 8px;font-size:18px;min-height:52px}
+@media (max-height:540px){
+ .singpage{height:calc(100dvh - 24px)}
+ .video iframe{width:min(100%,calc((100dvh - 105px)*16/9))}
+ .side h2{font-size:18px;margin:0}
+ .meter{height:22px;margin:4px 0}.meterleg{display:none}
+ .judgemsg{font-size:20px;min-height:0;margin:4px 0}
+ .side .sub,.side .big,.side .note{display:none}
+ .singbtns{flex-wrap:wrap}
+ .singbtns button{flex:1 1 28%;font-size:15px;min-height:44px;padding:8px 4px}
+ .singhead{min-height:30px;margin:6px 0 0}
+ .singhead .who{font-size:18px}.singhead .score{font-size:24px}
+}
+@media (max-height:780px){
+ .side h2{font-size:21px}.judgemsg{font-size:24px;min-height:34px}
+ .side .sub{font-size:16px;margin:2px 0 6px}.side .big{font-size:24px;margin:4px 0}
+ .side .note{display:none}.meter{height:28px;margin:6px 0}
+ .singhead .who{font-size:21px}.singhead .score{font-size:26px}
+}
 .meter{height:36px;background:rgba(255,255,255,.15);border-radius:10px;overflow:hidden;margin:10px 0;position:relative}
 .meter>div{height:100%;width:0;background:linear-gradient(90deg,#22c55e,#ffd400,#ef4444);transition:width .12s;position:relative;z-index:2}
 .meter>.meterbg{position:absolute;left:0;top:0;height:100%;background:rgba(147,197,253,.45);z-index:1;transition:width .3s}
@@ -62,7 +88,20 @@ input::placeholder{color:#c4b5fd}
  .row button{width:calc(100% - 12px)}
  .cols{flex-direction:column}.col-songs,.col-side{width:100%}
  .card img{width:112px;height:63px}.card .t{font-size:20px}
- .singwrap{flex-direction:column}.rank{font-size:20px}
+ .singpage{height:calc(100dvh - 28px)}
+ .singwrap{display:contents}
+ .video{order:1;flex:none;width:100%}
+ .video iframe{width:100%}
+ .singhead{order:2}
+ .side{order:3;flex:1}
+ .singhead{margin:6px 0 0;min-height:32px}
+ .singhead .who{font-size:18px}.singhead .score{font-size:24px}
+ .side h2{font-size:20px;margin:0 0 2px}
+ .judgemsg{font-size:23px;min-height:32px;margin:4px 0}
+ .side .sub{font-size:15px}.side .big{font-size:21px;margin:2px 0}
+ .side .note{display:none}.meterleg{display:none}
+ .singbtns button{font-size:15px;min-height:48px;padding:10px 4px}
+ .rank{font-size:20px}
 }
 </style>
 </head>
@@ -71,6 +110,8 @@ input::placeholder{color:#c4b5fd}
 <div id="toast"></div>
 <script>
 "use strict";
+var APP_VERSION="v9";
+var APP_URL="https://raw.githubusercontent.com/raulmartinezdiaz81-oss/karaoke-tv/main/index.html";
 var LIST_URL="https://raw.githubusercontent.com/raulmartinezdiaz81-oss/karaoke-tv/main/canciones.json";
 var ORIGIN="https://es.raul.karaoketv";
 var AV=["🎤","🦁","🐼","🦊","🐸","🦄","🐯","🐵","🦉","🐺","🦋","⭐"];
@@ -142,21 +183,96 @@ function rankingLines(){
 function nextPlayer(){return S.players.length?S.players[S.turn%S.players.length]:null;}
 
 /* ---------- sincronizar canciones desde GitHub ---------- */
+function mergeSongs(data){
+ var list=(data&&data.canciones)||[],added=0,changed=false;
+ list.forEach(function(item){
+  if(!item||!item.id)return;
+  var found=findSong(item.id);
+  if(!found){S.songs.push({id:item.id,title:item.titulo||("Canción "+item.id)});added++;changed=true;}
+  else if(found.title.indexOf("Canción ")===0&&item.titulo){found.title=item.titulo;changed=true;}
+ });
+ if(changed)save();
+ return added;
+}
+function fetchSongs(){
+ return fetch(LIST_URL+"?t="+Date.now(),{cache:"no-store"})
+  .then(function(r){if(!r.ok)throw new Error("http");return r.json();})
+  .then(function(data){return mergeSongs(data);});
+}
 function syncSongs(manual){
- fetch(LIST_URL+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();})
- .then(function(data){
-  var list=(data&&data.canciones)||[],added=0,changed=false;
-  list.forEach(function(item){
-   if(!item||!item.id)return;
-   var found=findSong(item.id);
-   if(!found){S.songs.push({id:item.id,title:item.titulo||("Canción "+item.id)});added++;changed=true;}
-   else if(found.title.indexOf("Canción ")===0&&item.titulo){found.title=item.titulo;changed=true;}
-  });
-  if(changed)save();
+ return fetchSongs().then(function(added){
   if(screen==="home")home();
   if(manual)toast(added>0?("🎵 "+added+" canción(es) nueva(s) en el almacén"):"Ya tienes todas las canciones");
- }).catch(function(){if(manual)toast("Sin internet: sigues con tus canciones guardadas");});
+  return added;
+ }).catch(function(){
+  if(manual)toast("Sin internet: sigues con tus canciones guardadas");
+  return -1;
+ });
 }
+
+/* ---------- actualizar la aplicación por completo ----------
+   El botón trae canciones nuevas (canciones.json) Y funciones nuevas
+   (index.html), saltándose la caché, sin salir y volver a entrar y sin
+   descargar APK. La página nueva se escribe sobre esta misma (misma base
+   https://es.raul.karaoketv en la carcasa, para no romper YouTube), y el
+   estado guardado —canciones locales, jugadores, puntos, partida y código
+   de emparejamiento TV-móvil— se conserva porque vive fuera de la página. */
+var updatingApp=false;
+function appVersionOf(html){
+ var m=String(html||"").match(/APP_VERSION\s*=\s*"(v\d+)"/)||
+       String(html||"").match(/Karaoke web (v\d+)/);
+ return m?m[1]:"";
+}
+function appHash(html){
+ var h=5381;for(var i=0;i<html.length;i++)h=((h<<5)+h+html.charCodeAt(i))>>>0;
+ return String(h);
+}
+function versionNum(v){var n=parseInt(String(v||"").replace(/\D/g,""),10);return isNaN(n)?0:n;}
+function updateApp(){
+ if(updatingApp)return;
+ updatingApp=true;
+ save(); /* estado a salvo antes de tocar nada */
+ toast("🔄 Buscando actualización completa…");
+ var stamp="?t="+Date.now();
+ Promise.all([
+  fetch(APP_URL+stamp,{cache:"no-store"}).then(function(r){
+   if(!r.ok)throw new Error("http");return r.text();}),
+  fetchSongs()
+ ]).then(function(res){
+  var html=res[0],added=res[1];
+  if(!html||html.length<5000||html.indexOf("Karaoke")<0||html.indexOf("__mic")<0)
+   throw new Error("bad");
+  var newVer=appVersionOf(html),hash=appHash(html);
+  var isNewer=versionNum(newVer)>versionNum(APP_VERSION);
+  var changedSameVer=!isNewer&&versionNum(newVer)===versionNum(APP_VERSION)&&
+   !!S.appHash&&S.appHash!==hash;
+  if(isNewer||changedSameVer){
+   /* Funciones nuevas: se aplica la página nueva aquí mismo. */
+   S.appHash=hash;
+   S.pendingUpdate={version:newVer||APP_VERSION,added:added,
+    mode:deviceMode||"",screen:screen,
+    micWasRunning:!!(typeof phoneMic!=="undefined"&&phoneMic.running),
+    code:(typeof phoneMic!=="undefined"&&phoneMic.code)||""};
+   save();
+   try{stopMic();}catch(e){}
+   try{stopPhoneMic();}catch(e){}
+   try{if(remote.client)remote.client.close();}catch(e){}
+   document.open();document.write(html);document.close();
+   return;
+  }
+  S.appHash=hash;save();
+  updatingApp=false;
+  if(screen==="home")home();
+  toast(added>0
+   ?("✅ Aplicación al día ("+APP_VERSION+") · 🎵 "+added+" canción(es) nueva(s)")
+   :("✅ Ya estás en la última versión ("+APP_VERSION+"), con todas las canciones"));
+ }).catch(function(){
+  updatingApp=false;
+  toast("Sin internet: no se pudo actualizar. Sigues con la "+APP_VERSION+" y tus canciones guardadas");
+ });
+}
+window.__karaokeUpdate={updateApp:updateApp,version:APP_VERSION,
+ appVersionOf:appVersionOf,mergeSongs:mergeSongs};
 
 /* ---------- pantallas ---------- */
 var screen="home",currentSong=null,currentPlayer=null,inMatchTurn=false,lastWasMatch=false;
@@ -180,20 +296,20 @@ function home(){
   +'<p class="note">Mantén pulsada una canción para borrarla</p></div>'
   +'<div class="col-side"><h2>🏆 Ranking general</h2>'+rankingLines()
   +(nxt?'<p class="sub"><b>🎤 Siguiente turno: '+esc(nxt.avatar)+" "+esc(nxt.name)+"</b></p>":"")
-  +btn("🔄 Actualizar canciones","b-green","sync",true)
+  +btn("🔄 Actualizar aplicación y canciones","b-green","sync",true)
   +btn("➕ Añadir canción (pegar enlace)","b-pink","addSong",true)
   +btn("👤 Añadir jugador","b-blue","addPlayer",true)
   +(deviceMode==="tv"?btn("📱 Usar el móvil como micrófono"+(remoteMicOn()?"  ✅ conectado":""),"b-purple","micSetup",true):"")
   +btn("🏆 Ranking general completo","b-amber","ranking",true)
   +btn("🔀 Cambiar de aparato (TV / móvil)","","deviceChoice",true)
   +(S.players.length?btn("↺ Reiniciar ranking general","","resetRanking",true):"")
-  +'<p class="ver">Aplicación actualizada sola desde GitHub · las canciones que pases por WhatsApp aparecen aquí</p>'
+  +'<p class="ver">Versión '+APP_VERSION+' · con «Actualizar» se pone al día por completo (funciones y canciones), sin salir ni descargar nada</p>'
   +"</div></div>");
  on("newMatch",openSetup);
  on("continueMatch",nextMatchTurn);
  on("matchRanking",matchRanking);
  on("freeSing",function(id){var s=findSong(id);if(s)choosePlayer(s);});
- on("sync",function(){syncSongs(true);});
+ on("sync",updateApp);
  on("micSetup",micSetup);
  on("deviceChoice",deviceChoice);
  on("addSong",addSong);
@@ -629,7 +745,7 @@ function createJudge(){
      "¡Tono clarísimo! 🌟","¡Sigue así! 🎶"];
     if(saturated)out.msg=J.setMsg("¡Muy fuerte! Aléjate un poco del micro, saturas 🔊",now);
     else if(quality>0.62){
-     if(now-J.msgAt>4200)J.praiseIdx=(J.praiseIdx+1)%praise.length;
+     if(now-J.msgAt>18000)J.praiseIdx=(J.praiseIdx+1)%praise.length;
      out.msg=J.setMsg(praise[J.praiseIdx]+(out.note?" · "+out.note:""),now);
     }else if(quality>0.38)
      out.msg=J.setMsg("¡Bien! Se te oye entonar"+(out.note?" · "+out.note:"")+" 🎶",now);
@@ -653,7 +769,49 @@ function createJudge(){
  };
  return J;
 }
-window.__karaokeJudge={createJudge:createJudge,detectPitch:detectPitch,noteName:noteName};
+window.__karaokeJudge={createJudge:createJudge,detectPitch:detectPitch,noteName:noteName,judgeMessage:judgeMessage,resetJudgeGate:resetJudgeGate};
+
+/* Mensajes del juez sin ser cansinos: solo salen cuando cambia algo con
+   sentido —empieza a afinar/entona claro, desentona o pierde el tono,
+   satura, o lleva un rato sin oírse voz— con pausa larga entre mensajes
+   y sin repetir lo mismo seguido. Nada de relleno todo el rato. */
+var judgeGates={};
+function judgeCat(state){
+ if(state==="great"||state==="good")return "inTune";
+ if(state==="singing")return "weak";
+ if(state==="noPitch")return "noPitch";
+ if(state==="far"||state==="noVoice")return "noVoice";
+ return state||"";
+}
+function judgeMessage(key,msg,state,note){
+ if(!msg&&!state)return null;
+ var now=Date.now(),cat=judgeCat(state);
+ var g=judgeGates[key]||(judgeGates[key]=
+  {shownCat:"",shownAt:0,candCat:"",candSince:0,wasSinging:false});
+ if(cat==="inTune"||cat==="weak"||cat==="noPitch")g.wasSinging=true;
+ if(cat!==g.candCat){g.candCat=cat;g.candSince=now;}
+ var held=now-g.candSince,gap=now-g.shownAt;
+ var need={calibrating:0,paused:0,inTune:1500,weak:3000,noPitch:3000,
+  noVoice:6000,saturated:1000}[cat];
+ if(need===undefined)need=3000;
+ if(cat===g.shownCat)return null;          /* lo mismo seguido: no */
+ if(held<need)return null;                 /* que se note de verdad */
+ var minGap=(cat==="calibrating"||cat==="paused")?0:
+  (cat==="inTune"&&g.shownCat==="calibrating")?3500:9000;
+ if(g.shownAt&&gap<minGap)return null;     /* pausa larga entre mensajes */
+ var text=msg;
+ if(cat==="inTune")text="🎯 ¡Ahí afinas! Entonas claro"+(note?" · "+note:"");
+ else if(cat==="weak"||cat==="noPitch")
+  text=g.wasSinging?"🎵 Ahí desentona un poco: sostén la nota"
+                   :"Te oigo, pero sin entonar claro: sostén una nota 🎤";
+ else if(cat==="noVoice")
+  text="No oigo tu voz: la música sola no da estrellas ⭐";
+ g.shownCat=cat;g.shownAt=now;
+ if(cat==="noVoice")g.wasSinging=false;
+ return text;
+}
+function resetJudgeGate(key){delete judgeGates[key];}
+
 
 
 /* ---------- fin/pausa de la canción de YouTube ----------
@@ -695,7 +853,8 @@ function setYtState(st){
   finishTurn();
  }else if((st===2||st===3)&&was!==st){
   var jm=document.getElementById("judgeMsg");
-  if(jm)jm.textContent="⏸ Canción en pausa: el juez no puntúa";
+  var pt=judgeMessage("sing","⏸ Canción en pausa: el juez no puntúa","paused","");
+  if(jm&&pt)jm.textContent=pt;
  }
 }
 
@@ -712,9 +871,11 @@ function sing(){
     iframe lleva origin con ese mismo valor, nunca youtube.com. */
  var src="https://www.youtube-nocookie.com/embed/"+currentSong.id
   +"?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin="+ORIGIN;
- render('<h1>'+(inMatchTurn?("🎮 Canción "+(S.match.turn+1)+" de "+matchTotal()+" · "):"")
-  +"🎤 "+esc(currentPlayer.avatar)+" "+esc(currentPlayer.name)+" canta: "+esc(currentSong.title)
-  +' <span class="score" id="score">⭐ 0</span></h1>'
+ resetJudgeGate("sing");
+ /* El vídeo karaoke sale lo primero y entero, sin subir la pantalla hasta
+    él: primero el vídeo, debajo quién canta y los puntos, y el juez al
+    lado (TV) o debajo (móvil), sin tapar el vídeo ni pedir scroll. */
+ render('<div class="singpage">'
   +'<div class="singwrap"><div class="video">'
   +'<iframe id="ytFrame" src="'+src+'" referrerpolicy="strict-origin-when-cross-origin" '
   +'allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>'
@@ -725,10 +886,16 @@ function sing(){
   +'<p class="sub" id="levelText">Deja sonar la música 2 segundos sin cantar y luego canta cerca del micro.</p>'
   +'<p class="big" id="verdict">¡Canta con ganas! 🎶</p>'
   +'<p class="note" id="micNote"></p>'
-  +btn("🏁 Terminar turno","b-pink","finish",true)
-  +btn("▶ Abrir en YouTube","","openYt",true)
-  +btn(inMatchTurn?"✖ Salir sin puntuar":"✖ Cancelar","b-dark","cancel",true)
-  +"</div></div>");
+  +'<div class="singbtns">'
+  +btn("🏁 Terminar","b-pink","finish")
+  +btn("▶ YouTube","","openYt")
+  +btn(inMatchTurn?"✖ Salir":"✖ Cancelar","b-dark","cancel")
+  +"</div></div></div>"
+  +'<div class="singhead"><span class="who">'
+  +(inMatchTurn?("🎮 Canción "+(S.match.turn+1)+" de "+matchTotal()+" · "):"")
+  +"🎤 "+esc(currentPlayer.avatar)+" "+esc(currentPlayer.name)+" canta: "+esc(currentSong.title)
+  +'</span><span class="score" id="score">⭐ 0</span></div>'
+  +"</div>");
   var yf=document.getElementById("ytFrame");
  if(yf){yf.addEventListener("load",ytListen);
   [600,1500,3000].forEach(function(ms){setTimeout(ytListen,ms);});}
@@ -761,10 +928,14 @@ function micUi(level,score,voiced,info){
   bg.style.width=Math.max(0,Math.min(100,info.bgLevel))+"%";
  document.getElementById("score").textContent="⭐ "+Math.floor(score);
  var jm=document.getElementById("judgeMsg");
- if(jm&&info&&info.msg)jm.textContent=info.msg;
- document.getElementById("levelText").textContent=
-  voiced?("🎤 Voz entonada"+(info&&info.note?": "+info.note:"")+" · nivel de voz "+Math.round(level)+"%")
-        :"… el juez espera tu voz cerca del micro (la música sola no puntúa)";
+ if(jm&&info){
+  var jt=judgeMessage("sing",info.msg||"",info.state||"",info.note||"");
+  if(jt)jm.textContent=jt;
+ }
+ var lt=document.getElementById("levelText");
+ var ltText=voiced?"🎤 Se te oye entonar cerca del micro"
+  :"… el juez espera tu voz cerca del micro (la música sola no puntúa)";
+ if(lt&&lt.textContent!==ltText)lt.textContent=ltText;
  document.getElementById("verdict").textContent=
   score>6000?"🔥 ¡Estrella total!":score>3500?"🌟 ¡Muy bien!":
   score>1500?"🎶 ¡Sigue así!":"¡Canta con ganas! 🎶";
@@ -934,10 +1105,12 @@ function deviceChoice(){
   +'<button class="choice c2" data-act="chooseTv" data-focus>📺 Esta es la TV'
   +'<span class="s">Pone la canción, el sonómetro y el ranking</span></button>'
   +'<button class="choice c1" data-act="choosePhone">📱 Este es el móvil'
-  +'<span class="s">Cantar en el móvil o hacer de micrófono de la TV</span></button>');
+  +'<span class="s">Cantar en el móvil o hacer de micrófono de la TV</span></button>'
+  +btn("🔄 Actualizar aplicación y canciones ("+APP_VERSION+")","b-green","updateApp",true));
  on("chooseTv",function(){
   deviceMode="tv";startRemoteListener();home();syncSongs(false);});
  on("choosePhone",phoneChoice);
+ on("updateApp",updateApp);
 }
 function phoneChoice(){
  screen="phoneChoice";stopMic();stopPhoneMic();
@@ -947,11 +1120,13 @@ function phoneChoice(){
   +'<span class="s">Cantar aquí, en el móvil, con partidas y ranking</span></button>'
   +'<button class="choice c3" data-act="phoneMicro">🎙️ Micro de la TV'
   +'<span class="s">El móvil escucha y el sonómetro y los puntos salen en la TV, a la vez que la canción</span></button>'
+  +btn("🔄 Actualizar aplicación y canciones ("+APP_VERSION+")","b-green","updateApp",true)
   +btn("← Volver","","deviceChoice",true));
  on("phoneKaraoke",function(){
   deviceMode="phone-karaoke";home();syncSongs(false);});
  on("phoneMicro",function(){phoneMicScreen("");});
  on("deviceChoice",deviceChoice);
+ on("updateApp",updateApp);
 }
 
 /* ---------- mensajería en tiempo real móvil <-> TV (MQTT por WebSocket) ----------
@@ -1196,6 +1371,7 @@ function phoneMicScreen(codeFromQr){
   +btn("🔗 Conectar con la TV","b-blue","connect",true)
   +'<p id="phoneStatus" class="warn">Sin conectar todavía.</p>'
   +'<div id="phoneMicBox"></div>'
+  +btn("🔄 Actualizar aplicación y canciones ("+APP_VERSION+")","b-green","updateApp",true)
   +btn("← Volver","","back",true));
  on("connect",function(){
   var c=document.getElementById("micCode").value.trim().toUpperCase();
@@ -1205,6 +1381,7 @@ function phoneMicScreen(codeFromQr){
   phoneMicConnect();
  });
  on("back",function(){stopPhoneMic();phoneChoice();});
+ on("updateApp",updateApp);
  if(phoneMic.code.length>=4)phoneMicConnect();
 }
 function phoneMicConnect(){
@@ -1270,7 +1447,7 @@ function startPhoneMic(){
   phoneMic.stream=stream;phoneMic.running=true;
   phoneMic.session=Math.random().toString(36).slice(2,10);
   phoneMic.score=0;phoneMic.voicedMs=0;phoneMic.totalMs=0;
-  phoneMic.judge.reset();
+  phoneMic.judge.reset();resetJudgeGate("phone");
   try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(w){
    phoneMic.wake=w;}).catch(function(){});}catch(e){}
   var box=document.getElementById("phoneMicBox");
@@ -1334,7 +1511,10 @@ function phoneMicUi(level,voiced,info){
  if(bg&&info&&typeof info.bgLevel==="number")
   bg.style.width=Math.max(0,Math.min(100,info.bgLevel))+"%";
  var jm=document.getElementById("phoneJudge");
- if(jm&&info&&info.msg)jm.textContent=info.msg;
+ if(jm&&info){
+  var jt=judgeMessage("phone",info.msg||"",info.state||"",info.note||"");
+  if(jt)jm.textContent=jt;
+ }
  var sc=document.getElementById("phoneScore");
  if(sc)sc.textContent="⭐ "+Math.floor(phoneMic.score)
   +(voiced?"  🎤 ¡Entonando!"+(info&&info.note?" "+info.note:""):"");
@@ -1393,11 +1573,26 @@ window.__back=function(){
 
 loadState();
 /* Si viene del QR de la TV (?micro=CODIGO), directo a hacer de micrófono.
-   Si no, al abrir pregunta si es la TV o el móvil. */
+   Si no, al abrir pregunta si es la TV o el móvil. Y si acabamos de
+   actualizar con el botón, vuelve solo a donde estaba (TV, karaoke en el
+   móvil o micro con su código) y lo dice en cristiano. */
 var microParam="";
 try{microParam=(new URLSearchParams(location.search).get("micro")||"").toUpperCase();}catch(e){}
-if(microParam.length>=4)phoneMicScreen(microParam);
+var pending=S.pendingUpdate||null;
+if(pending){delete S.pendingUpdate;save();}
+if(pending&&pending.mode==="tv"){
+ deviceMode="tv";startRemoteListener();home();syncSongs(false);
+}else if(pending&&pending.mode==="phone-karaoke"){
+ deviceMode="phone-karaoke";home();syncSongs(false);
+}else if(pending&&pending.mode==="phone-mic"){
+ phoneMicScreen(pending.code||microParam||"");
+}else if(microParam.length>=4)phoneMicScreen(microParam);
 else deviceChoice();
+if(pending)setTimeout(function(){
+ toast("✅ Aplicación actualizada a la "+(pending.version||APP_VERSION)
+  +(pending.added>0?(" · 🎵 "+pending.added+" canción(es) nueva(s)"):"")
+  +(pending.micWasRunning?" · vuelve a activar el micrófono":""));
+},600);
 </script>
 </body>
 </html>
