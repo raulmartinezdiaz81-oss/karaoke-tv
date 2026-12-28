@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Karaoke</title>
+<!-- Karaoke web v6 · se actualiza sola desde GitHub (repo karaoke-tv) -->
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100%}
+body{font-family:system-ui,Roboto,Arial,sans-serif;color:#fff;
+ background:linear-gradient(135deg,#160a2e,#3b0764 55%,#831843);min-height:100vh}
+#app{padding:18px;max-width:1600px;margin:0 auto}
+h1{font-size:42px;margin:4px 0}h2{font-size:28px;margin:18px 0 8px;color:#ffd400}
+.sub{color:#fbcfe8;font-size:19px;margin:2px 0 12px}
+button{font:inherit;font-weight:700;color:#fff;border:2px solid rgba(255,255,255,.25);
+ border-radius:16px;padding:14px 22px;margin:6px;font-size:20px;cursor:pointer;min-height:56px;background:#475569}
+button:focus,.card:focus,input:focus{outline:5px solid #ffd400;outline-offset:2px}
+button:active{filter:brightness(1.25)}
+.b-pink{background:#db2777}.b-green{background:#059669}.b-blue{background:#2563eb}
+.b-amber{background:#d97706}.b-purple{background:#7c3aed}.b-dark{background:#334155}
+.b-on{background:#059669}.full{display:block;width:calc(100% - 12px);text-align:left}
+.row{display:flex;flex-wrap:wrap;align-items:center}
+.cols{display:flex;gap:26px;align-items:flex-start}
+.col-songs{flex:1.5;min-width:0}.col-side{flex:1;min-width:0}
+.card{display:flex;align-items:center;gap:16px;border:2px solid rgba(255,255,255,.25);
+ border-radius:16px;padding:12px 16px;margin:8px 0;cursor:pointer;width:100%;text-align:left}
+.card img{width:150px;height:84px;object-fit:cover;border-radius:10px;background:#000;flex:none}
+.card .t{font-size:24px;font-weight:700}.card .s{color:#ede9fe;font-size:16px;margin-top:4px}
+.c0{background:#7c3aed}.c1{background:#db2777}.c2{background:#2563eb}
+.c3{background:#059669}.c4{background:#d97706}.c5{background:#0891b2}
+.rank{font-size:23px;font-weight:700;margin:8px 0}
+input{font:inherit;font-size:22px;color:#fff;background:#2e1065;border:2px solid rgba(255,255,255,.25);
+ border-radius:16px;padding:16px 18px;margin:10px 0;width:100%}
+input::placeholder{color:#c4b5fd}
+.note{color:#c4b5fd;font-size:16px}.warn{color:#ffd400;font-weight:700;font-size:19px}
+.singwrap{display:flex;gap:22px;align-items:stretch}
+.video{flex:2.2;min-width:0}.video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000;display:block}
+.side{flex:1;min-width:0}
+.meter{height:36px;background:rgba(255,255,255,.15);border-radius:10px;overflow:hidden;margin:10px 0}
+.meter>div{height:100%;width:0;background:linear-gradient(90deg,#22c55e,#ffd400,#ef4444);transition:width .12s}
+.big{font-size:34px;font-weight:800}.score{color:#ffd400;font-size:32px;font-weight:800}
+.center{text-align:center}.center .row{justify-content:center}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#111827;
+ border:2px solid #ffd400;border-radius:14px;padding:14px 22px;font-size:19px;font-weight:700;
+ display:none;z-index:9;max-width:92vw;text-align:center}
+.ver{color:#c4b5fd;font-size:14px;margin-top:16px}
+@media (max-width:719px){
+ #app{padding:14px}h1{font-size:34px}h2{font-size:24px}
+ button{font-size:18px;width:calc(100% - 12px)}
+ .row button{width:calc(100% - 12px)}
+ .cols{flex-direction:column}.col-songs,.col-side{width:100%}
+ .card img{width:112px;height:63px}.card .t{font-size:20px}
+ .singwrap{flex-direction:column}.rank{font-size:20px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<script>
+"use strict";
+var LIST_URL="https://raw.githubusercontent.com/raulmartinezdiaz81-oss/karaoke-tv/main/canciones.json";
+var ORIGIN="https://es.raul.karaoketv";
+var AV=["🎤","🦁","🐼","🦊","🐸","🦄","🐯","🐵","🦉","🐺","🦋","⭐"];
+var MEDALS=["🥇","🥈","🥉"];
+var app=document.getElementById("app");
+var bridge=(typeof Android!=="undefined")?Android:null;
+
+/* ---------- estado ---------- */
+function defaultState(){return{songs:[{id:"8k0Vm-Z1l7I",title:"Estopa - Como Camarón (karaoke)"}],
+ players:[],turn:0,match:null};}
+var S=defaultState();
+function loadState(){
+ var raw=null;
+ try{raw=bridge?bridge.loadState():localStorage.getItem("karaoke-state");}catch(e){}
+ if(raw){try{var p=JSON.parse(raw);if(p&&p.songs&&p.players)S=p;}catch(e){}}
+ if(!S.songs||!S.songs.length)S.songs=defaultState().songs;
+ if(!S.players)S.players=[];if(typeof S.turn!=="number")S.turn=0;
+ validateMatch();
+}
+function save(){
+ var raw=JSON.stringify(S);
+ try{if(bridge)bridge.saveState(raw);else localStorage.setItem("karaoke-state",raw);}catch(e){}
+}
+function validateMatch(){
+ var m=S.match;if(!m)return;
+ if(!m.players||!m.players.length||m.scores.length!==m.players.length||
+    m.best.length!==m.players.length||m.turns.length!==m.players.length){S.match=null;return;}
+ for(var i=0;i<m.players.length;i++)if(m.players[i]<0||m.players[i]>=S.players.length){S.match=null;return;}
+ if(m.turn>=matchTotal()){m.active=false;m.finished=true;}
+}
+function matchTotal(){return S.match?S.match.players.length*Math.max(1,S.match.songsEach):0;}
+function matchPos(){return S.match&&S.match.players.length?S.match.turn%S.match.players.length:0;}
+function findSong(id){for(var i=0;i<S.songs.length;i++)if(S.songs[i].id===id)return S.songs[i];return null;}
+
+/* ---------- utilidades ---------- */
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){
+ return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var toastTimer=null;
+function toast(t){var el=document.getElementById("toast");el.textContent=t;el.style.display="block";
+ clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.style.display="none";},3400);}
+function btn(label,cls,fn,full){return '<button class="'+(cls||"")+(full?" full":"")+'" data-act="'+fn+'">'+label+"</button>";}
+var actions={};
+function on(name,fn){actions[name]=fn;}
+app.addEventListener("click",function(e){
+ var el=e.target.closest?e.target.closest("[data-act]"):null;if(!el)return;
+ var fn=actions[el.getAttribute("data-act")];if(fn)fn(el.getAttribute("data-arg"),el);
+});
+function render(html){actions={};app.innerHTML=html;window.scrollTo(0,0);
+ var f=app.querySelector("[data-focus]")||app.querySelector("button,.card,input");
+ if(f&&window.matchMedia&&matchMedia("(pointer:coarse)").matches===false)f.focus();}
+function songCard(s,i,act){
+ return '<button class="card c'+(i%6)+'" data-act="'+act+'" data-arg="'+esc(s.id)+'">'
+  +'<img src="https://i.ytimg.com/vi/'+esc(s.id)+'/hqdefault.jpg" alt="">'
+  +'<span><span class="t">'+esc(s.title)+'</span><div class="s">▶ Toca para cantar esta</div></span></button>';
+}
+function rankingLines(){
+ if(!S.players.length)return '<p class="sub">Añade jugadores para empezar la partida.</p>';
+ var sorted=S.players.slice().sort(function(a,b){return b.total-a.total;});
+ return sorted.map(function(p,i){
+  return '<div class="rank">'+(i<3?MEDALS[i]:(i+1)+".")+" "+esc(p.avatar)+" "+esc(p.name)+" — "+p.total+" pts</div>";
+ }).join("");
+}
+function nextPlayer(){return S.players.length?S.players[S.turn%S.players.length]:null;}
+
+/* ---------- sincronizar canciones desde GitHub ---------- */
+function syncSongs(manual){
+ fetch(LIST_URL+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();})
+ .then(function(data){
+  var list=(data&&data.canciones)||[],added=0,changed=false;
+  list.forEach(function(item){
+   if(!item||!item.id)return;
+   var found=findSong(item.id);
+   if(!found){S.songs.push({id:item.id,title:item.titulo||("Canción "+item.id)});added++;changed=true;}
+   else if(found.title.indexOf("Canción ")===0&&item.titulo){found.title=item.titulo;changed=true;}
+  });
+  if(changed)save();
+  if(screen==="home")home();
+  if(manual)toast(added>0?("🎵 "+added+" canción(es) nueva(s) en el almacén"):"Ya tienes todas las canciones");
+ }).catch(function(){if(manual)toast("Sin internet: sigues con tus canciones guardadas");});
+}
+
+/* ---------- pantallas ---------- */
+var screen="home",currentSong=null,currentPlayer=null,inMatchTurn=false,lastWasMatch=false;
+var lastScore=0,lastVoicePct=0,lastSecs=0;
+var setup={solo:false,random:true,songsEach:1,soloIdx:0,selected:{},returnToSetup:false};
+var avatarPick=0;
+
+function home(){
+ screen="home";stopMic();
+ var m=S.match,matchBtns=btn("🎮 Nueva partida","b-pink","newMatch");
+ if(m&&m.active)matchBtns+=btn("▶ Continuar partida ("+(m.turn+1)+" de "+matchTotal()+")","b-green","continueMatch");
+ else if(m&&m.finished)matchBtns+=btn("🏆 Ranking de la última partida","b-amber","matchRanking");
+ var nxt=nextPlayer();
+ var songsHtml=S.songs.map(function(s,i){return songCard(s,i,"freeSing");}).join("");
+ render('<h1>🎤 Karaoke TV</h1>'
+  +'<p class="sub">Partidas, sonómetro y ranking tipo Just Dance</p>'
+  +'<div class="row">'+matchBtns+'</div>'
+  +'<p class="sub">Cada partida empieza con puntos nuevos; el ranking general sigue sumando.</p>'
+  +'<div class="cols"><div class="col-songs">'
+  +'<h2>🎵 Almacén ('+S.songs.length+') — o toca una para cantar libre</h2>'+songsHtml
+  +'<p class="note">Mantén pulsada una canción para borrarla</p></div>'
+  +'<div class="col-side"><h2>🏆 Ranking general</h2>'+rankingLines()
+  +(nxt?'<p class="sub"><b>🎤 Siguiente turno: '+esc(nxt.avatar)+" "+esc(nxt.name)+"</b></p>":"")
+  +btn("🔄 Actualizar canciones","b-green","sync",true)
+  +btn("➕ Añadir canción (pegar enlace)","b-pink","addSong",true)
+  +btn("👤 Añadir jugador","b-blue","addPlayer",true)
+  +btn("🏆 Ranking general completo","b-amber","ranking",true)
+  +(S.players.length?btn("↺ Reiniciar ranking general","","resetRanking",true):"")
+  +'<p class="ver">Aplicación actualizada sola desde GitHub · las canciones que pases por WhatsApp aparecen aquí</p>'
+  +"</div></div>");
+ on("newMatch",openSetup);
+ on("continueMatch",nextMatchTurn);
+ on("matchRanking",matchRanking);
+ on("freeSing",function(id){var s=findSong(id);if(s)choosePlayer(s);});
+ on("sync",function(){syncSongs(true);});
+ on("addSong",addSong);
+ on("addPlayer",function(){setup.returnToSetup=false;addPlayer();});
+ on("ranking",ranking);
+ on("resetRanking",function(){S.players.forEach(function(p){p.total=0;p.best=0;p.turns=0;});S.turn=0;save();home();});
+ /* mantener pulsado = borrar canción */
+ app.querySelectorAll(".card").forEach(function(card){
+  var timer=null;
+  card.addEventListener("pointerdown",function(){timer=setTimeout(function(){
+   var id=card.getAttribute("data-arg");
+   S.songs=S.songs.filter(function(s){return s.id!==id;});save();
+   toast("Canción borrada del almacén");home();},800);});
+  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+   card.addEventListener(ev,function(){clearTimeout(timer);});});
+ });
+}
+
+function openSetup(){
+ setup={solo:false,random:true,songsEach:1,soloIdx:0,selected:{},returnToSetup:false};
+ S.players.forEach(function(p,i){setup.selected[i]=true;});
+ setupScreen();
+}
+function setupCount(){return setup.solo?(S.players.length?1:0):
+ Object.keys(setup.selected).filter(function(k){return setup.selected[k];}).length;}
+function setupScreen(){
+ screen="setup";stopMic();
+ var total=setupCount()*setup.songsEach;
+ var playersHtml=S.players.length?S.players.map(function(p,i){
+  var marked=setup.solo?setup.soloIdx===i:!!setup.selected[i];
+  return btn((marked?"✓ ":"")+esc(p.avatar)+"  "+esc(p.name)+"   ·   general "+p.total+" pts",
+   marked?"b-on":"", "pickPlayer",true).replace('data-act="pickPlayer"','data-act="pickPlayer" data-arg="'+i+'"');
+ }).join(""):'<p class="sub">Todavía no hay jugadores. Añade el primero.</p>';
+ render('<h1>🎮 Nueva partida</h1>'
+  +'<p class="sub">Puntos nuevos para esta partida. Al terminar veréis su ranking, y los puntos también sumarán al ranking general.</p>'
+  +(S.match&&S.match.active?'<p class="warn">Hay una partida guardada en curso: si empiezas esta, la sustituye.</p>':"")
+  +"<h2>1 · Modo de juego</h2><div class='row'>"
+  +btn((setup.solo?"✓ ":"")+"🎤 Un solo cantante",setup.solo?"b-on":"","modeSolo")
+  +btn((!setup.solo?"✓ ":"")+"🏆 Competitivo",!setup.solo?"b-on":"","modeComp")+"</div>"
+  +"<h2>2 · "+(setup.solo?"¿Quién canta?":"Jugadores de la partida (toca para marcar o quitar)")+"</h2>"
+  +playersHtml
+  +btn("👤 Añadir jugador","b-blue","addPlayerSetup",true)
+  +"<h2>3 · Canciones por cantante</h2><div class='row'>"
+  +[1,2,3,5].map(function(n){
+    return btn((setup.songsEach===n?"✓ ":"")+n+(n===1?" canción":" canciones"),
+     setup.songsEach===n?"b-on":"","count").replace('data-act="count"','data-act="count" data-arg="'+n+'"');
+   }).join("")+"</div>"
+  +'<p class="sub">'+(total>0?("La partida tendrá "+total+" canciones en total"+(setup.solo?".":" ("+setup.songsEach+" por jugador, turnos en orden).")):"Marca jugadores para ver el total de canciones.")+"</p>"
+  +"<h2>4 · Qué canciones salen</h2><div class='row'>"
+  +btn((setup.random?"✓ ":"")+"🎲 Aleatorias del almacén",setup.random?"b-on":"","pickRandom")
+  +btn((!setup.random?"✓ ":"")+"🎵 Elegir cada canción",!setup.random?"b-on":"","pickManual")+"</div>"
+  +'<p class="sub">'+(setup.random?("Salen al azar de las "+S.songs.length+" guardadas, sin repetir hasta agotar el almacén."):"En cada turno elegiréis la canción del almacén.")+"</p>"
+  +btn("▶ ¡Empezar la partida!","b-pink","startMatch",true)
+  +btn("← Volver","","home",true));
+ on("modeSolo",function(){setup.solo=true;setupScreen();});
+ on("modeComp",function(){setup.solo=false;
+  if(!setupCount())S.players.forEach(function(p,i){setup.selected[i]=true;});setupScreen();});
+ on("pickPlayer",function(arg){var i=+arg;
+  if(setup.solo)setup.soloIdx=i;else setup.selected[i]=!setup.selected[i];setupScreen();});
+ on("addPlayerSetup",function(){setup.returnToSetup=true;addPlayer();});
+ on("count",function(arg){setup.songsEach=+arg;setupScreen();});
+ on("pickRandom",function(){setup.random=true;setupScreen();});
+ on("pickManual",function(){setup.random=false;setupScreen();});
+ on("startMatch",startMatch);
+ on("home",home);
+}
+function randomQueue(count){
+ var out=[];if(!S.songs.length||count<=0)return out;
+ while(out.length<count){
+  var cycle=S.songs.slice();
+  for(var i=cycle.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=cycle[i];cycle[i]=cycle[j];cycle[j]=t;}
+  if(cycle.length>1&&out.length&&cycle[0].id===out[out.length-1]){var u=cycle[0];cycle[0]=cycle[1];cycle[1]=u;}
+  for(var k=0;k<cycle.length&&out.length<count;k++)out.push(cycle[k].id);
+ }
+ return out;
+}
+function startMatch(){
+ if(!S.songs.length){toast("No hay canciones en el almacén: actualiza o añade una");return;}
+ if(!S.players.length){toast("Añade primero un jugador");setup.returnToSetup=true;addPlayer();return;}
+ if(!setup.solo&&setupCount()<2){toast("En competitivo hacen falta al menos 2 jugadores marcados");return;}
+ var idxs=[];
+ if(setup.solo)idxs=[Math.max(0,Math.min(setup.soloIdx,S.players.length-1))];
+ else S.players.forEach(function(p,i){if(setup.selected[i])idxs.push(i);});
+ S.match={active:true,finished:false,solo:setup.solo,random:setup.random,
+  songsEach:setup.songsEach,turn:0,players:idxs,
+  scores:idxs.map(function(){return 0;}),best:idxs.map(function(){return 0;}),
+  turns:idxs.map(function(){return 0;}),queue:[]};
+ if(setup.random)S.match.queue=randomQueue(matchTotal());
+ inMatchTurn=false;lastWasMatch=false;save();nextMatchTurn();
+}
+function nextMatchTurn(){
+ var m=S.match;if(!m||!m.players.length){home();return;}
+ if(!S.songs.length){toast("No hay canciones en el almacén: actualiza o añade una");home();return;}
+ if(m.turn>=matchTotal()){m.active=false;m.finished=true;save();matchRanking();return;}
+ m.active=true;m.finished=false;inMatchTurn=false;
+ currentPlayer=S.players[m.players[matchPos()]];
+ if(m.random){
+  var s=m.turn<m.queue.length?findSong(m.queue[m.turn]):null;
+  if(!s){var q=randomQueue(1);s=q.length?findSong(q[0]):null;
+   if(s){while(m.queue.length<=m.turn)m.queue.push(s.id);m.queue[m.turn]=s.id;save();}}
+  currentSong=s;matchIntro();
+ }else matchPick();
+}
+function matchHeader(){
+ var m=S.match;
+ return '<h1>🎮 Partida '+(m.solo?"de un solo cantante":"competitiva")+" · canción "+(m.turn+1)+" de "+matchTotal()+"</h1>"
+  +'<p class="warn">🎤 Canta '+esc(currentPlayer.avatar)+" "+esc(currentPlayer.name)
+  +" · puntos de la partida: "+m.scores[matchPos()]+"</p>";
+}
+function matchOrder(){
+ var m=S.match,o=m.players.map(function(_,i){return i;});
+ return o.sort(function(a,b){return m.scores[b]-m.scores[a];});
+}
+function matchIntro(){
+ screen="matchIntro";stopMic();
+ if(!currentPlayer||!currentSong){nextMatchTurn();return;}
+ var m=S.match;
+ var standings=m.solo?"":'<h2>Así va la partida:</h2>'+matchOrder().map(function(pos){
+  var p=S.players[m.players[pos]];
+  return '<div class="rank">'+esc(p.avatar)+" "+esc(p.name)+" — "+m.scores[pos]+" pts</div>";}).join("");
+ render(matchHeader()
+  +'<button class="card c0" data-act="sing"><img src="https://i.ytimg.com/vi/'+esc(currentSong.id)+'/hqdefault.jpg" alt="">'
+  +'<span><span class="s">'+(m.random?"🎲 Canción aleatoria del almacén":"🎵 Canción elegida")+'</span>'
+  +'<div class="t">'+esc(currentSong.title)+"</div></span></button>"
+  +standings
+  +btn("🎤 ¡A cantar, "+esc(currentPlayer.name)+"!","b-pink","sing",true)
+  +(m.random?btn("🎲 Cambiar por otra aleatoria","b-blue","swapSong",true)
+            :btn("🎵 Elegir otra canción","b-blue","pickSong",true))
+  +'<div class="row">'+btn("🏠 Salir (partida guardada)","","home")
+  +btn("✖ Cancelar partida","b-dark","cancelMatch")+"</div>");
+ on("sing",function(){inMatchTurn=true;sing();});
+ on("swapSong",function(){
+  var pool=S.songs.filter(function(x){return x.id!==currentSong.id;});
+  if(!pool.length){toast("Solo hay una canción en el almacén");return;}
+  currentSong=pool[Math.floor(Math.random()*pool.length)];
+  while(m.queue.length<=m.turn)m.queue.push(currentSong.id);
+  m.queue[m.turn]=currentSong.id;save();matchIntro();});
+ on("pickSong",matchPick);
+ on("home",home);
+ on("cancelMatch",cancelMatch);
+}
+function matchPick(){
+ screen="matchPick";stopMic();
+ if(!currentPlayer){nextMatchTurn();return;}
+ render(matchHeader()+'<p class="sub">Elige la canción de este turno:</p>'
+  +S.songs.map(function(s,i){return songCard(s,i,"pick");}).join("")
+  +'<div class="row">'+btn("🏠 Salir (partida guardada)","","home")
+  +btn("✖ Cancelar partida","b-dark","cancelMatch")+"</div>");
+ on("pick",function(id){currentSong=findSong(id);matchIntro();});
+ on("home",home);
+ on("cancelMatch",cancelMatch);
+}
+function cancelMatch(){S.match=null;inMatchTurn=false;lastWasMatch=false;save();toast("Partida cancelada");home();}
+function matchRanking(){
+ screen="matchRanking";stopMic();
+ var m=S.match;if(!m){home();return;}
+ var cards=matchOrder().map(function(pos,i){
+  var p=S.players[m.players[pos]];
+  return '<div class="card '+(i===0?"c4":"c"+(i%6))+'" tabindex="0"><span>'
+   +'<span class="t">'+(i<3?MEDALS[i]:(i+1)+".")+" "+esc(p.avatar)+" "+esc(p.name)+"</span>"
+   +'<div class="s">'+m.scores[pos]+" pts · mejor canción "+m.best[pos]+" · "+m.turns[pos]+" cantadas</div>"
+   +"</span></div>";}).join("");
+ render('<h1>🏆 '+(m.finished?"Ranking de la partida":"Así va la partida")+"</h1>"
+  +'<p class="sub">'+(m.solo?"Un solo cantante":"Competitivo")+" · "+matchTotal()
+  +" canciones · puntos nuevos de esta partida</p>"+cards
+  +"<h2>🏆 Ranking general (suma de todas las partidas)</h2>"+rankingLines()
+  +'<div class="row">'
+  +(m.active?btn("▶ Seguir la partida","b-green","continueMatch"):"")
+  +btn("🎮 Nueva partida","b-pink","newMatch")
+  +btn("🏠 Inicio","","home")+"</div>");
+ on("continueMatch",nextMatchTurn);
+ on("newMatch",openSetup);
+ on("home",home);
+}
+function addSong(){
+ screen="addSong";stopMic();
+ render('<h1>➕ Añadir canción</h1>'
+  +'<p class="sub">Pega el enlace de YouTube (karaoke). Se guarda en este dispositivo. Las que me pases por WhatsApp aparecen solas al abrir.</p>'
+  +'<input id="link" placeholder="https://youtu.be/…  o  https://www.youtube.com/watch?v=…" data-focus>'
+  +'<input id="title" placeholder="Título (opcional, lo busco yo si lo dejas vacío)">'
+  +'<div class="row">'+btn("💾 Guardar en el almacén","b-green","saveSong")
+  +btn("← Volver","","home")+"</div>");
+ on("saveSong",function(){
+  var id=extractId(document.getElementById("link").value);
+  if(!id){toast("Ese enlace no parece de YouTube");return;}
+  if(findSong(id)){toast("Esa canción ya está guardada");home();return;}
+  var t=document.getElementById("title").value.trim();
+  var s={id:id,title:t||("Canción "+id)};S.songs.push(s);save();
+  if(!t)fetchTitle(s);
+  toast("Canción guardada 🎵");home();});
+ on("home",home);
+}
+function extractId(u){
+ if(!u)return null;u=u.trim();
+ var m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{6,20})/);
+ if(m)return m[1];
+ return /^[A-Za-z0-9_-]{11}$/.test(u)?u:null;
+}
+function fetchTitle(s){
+ fetch("https://www.youtube.com/oembed?url=https://youtu.be/"+s.id+"&format=json")
+ .then(function(r){return r.json();})
+ .then(function(d){if(d&&d.title){s.title=d.title;save();if(screen==="home")home();}})
+ .catch(function(){});
+}
+function addPlayer(){
+ screen="addPlayer";stopMic();
+ render('<h1>👤 Añadir jugador</h1>'
+  +'<input id="name" placeholder="Nombre del jugador" data-focus>'
+  +btn("Avatar: "+AV[avatarPick]+"  (toca para cambiar)","b-purple","avatar",true)
+  +'<div class="row">'+btn("💾 Añadir","b-green","savePlayer")
+  +btn("← Volver","","back")+"</div>");
+ on("avatar",function(){avatarPick=(avatarPick+1)%AV.length;
+  var n=document.getElementById("name").value;addPlayer();
+  document.getElementById("name").value=n;});
+ on("savePlayer",function(){
+  var n=document.getElementById("name").value.trim();
+  if(!n){toast("Pon un nombre");return;}
+  S.players.push({name:n,avatar:AV[avatarPick],total:0,best:0,turns:0});
+  avatarPick=(avatarPick+1)%AV.length;save();
+  if(setup.returnToSetup){setup.returnToSetup=false;
+   if(setup.solo)setup.soloIdx=S.players.length-1;else setup.selected[S.players.length-1]=true;
+   setupScreen();}else home();});
+ on("back",function(){
+  if(setup.returnToSetup){setup.returnToSetup=false;setupScreen();}else home();});
+}
+function choosePlayer(s){
+ inMatchTurn=false;lastWasMatch=false;
+ if(!S.players.length){toast("Añade primero un jugador");setup.returnToSetup=false;addPlayer();return;}
+ currentSong=s;screen="choose";stopMic();
+ var nxt=nextPlayer();
+ render('<h1>🎤 ¿Quién canta «'+esc(s.title)+'»?</h1>'
+  +'<p class="sub">Le toca por turnos a '+esc(nxt.avatar)+" "+esc(nxt.name)+", pero podéis elegir a otro.</p>"
+  +S.players.map(function(p,i){
+    return btn(esc(p.avatar)+"  "+esc(p.name)+"   ·   "+p.total+" pts","c"+(i%6),"pick",true)
+     .replace('data-act="pick"','data-act="pick" data-arg="'+i+'"');}).join("")
+  +btn("← Volver","","home",true));
+ on("pick",function(arg){currentPlayer=S.players[+arg];sing();});
+ on("home",home);
+}
+function ranking(){
+ screen="ranking";stopMic();
+ var sorted=S.players.slice().sort(function(a,b){return b.total-a.total;});
+ var cards=sorted.length?sorted.map(function(p,i){
+  return '<div class="card '+(i===0?"c4":"c"+(i%6))+'" tabindex="0"><span>'
+   +'<span class="t">'+(i<3?MEDALS[i]:(i+1)+".")+" "+esc(p.avatar)+" "+esc(p.name)+"</span>"
+   +'<div class="s">'+p.total+" pts · mejor turno "+p.best+" · "+p.turns+" turnos</div></span></div>";
+ }).join(""):'<p class="sub">Todavía no hay jugadores.</p>';
+ render('<h1>🏆 Ranking general</h1>'
+  +'<p class="sub">Suma los puntos de todas las partidas y turnos libres.</p>'+cards
+  +'<div class="row">'+btn("🎤 Seguir cantando","b-pink","home")
+  +(S.match?btn(S.match.finished?"🏆 Ranking de la partida":"🏆 Así va la partida","b-purple","matchRanking"):"")
+  +btn("↺ Reiniciar ranking general","","reset")+"</div>");
+ on("home",home);
+ on("matchRanking",matchRanking);
+ on("reset",function(){S.players.forEach(function(p){p.total=0;p.best=0;p.turns=0;});S.turn=0;save();ranking();});
+}
+
+/* ---------- cantar: vídeo + sonómetro ---------- */
+var mic={score:0,level:0,voicedMs:0,totalMs:0,start:0,running:false,stream:null,ctx:null,raf:0};
+function sing(){
+ screen="sing";
+ mic.score=0;mic.level=0;mic.voicedMs=0;mic.totalMs=0;mic.start=Date.now();
+ /* YouTube exige identificar la app con Referer (si no, Error 153):
+    la carcasa carga esta página con base https://es.raul.karaoketv y el
+    iframe lleva origin con ese mismo valor, nunca youtube.com. */
+ var src="https://www.youtube-nocookie.com/embed/"+currentSong.id
+  +"?autoplay=1&rel=0&playsinline=1&origin="+ORIGIN;
+ render('<h1>'+(inMatchTurn?("🎮 Canción "+(S.match.turn+1)+" de "+matchTotal()+" · "):"")
+  +"🎤 "+esc(currentPlayer.avatar)+" "+esc(currentPlayer.name)+" canta: "+esc(currentSong.title)
+  +' <span class="score" id="score">⭐ 0</span></h1>'
+  +'<div class="singwrap"><div class="video">'
+  +'<iframe src="'+src+'" referrerpolicy="strict-origin-when-cross-origin" '
+  +'allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>'
+  +'<div class="side"><h2>🔊 Sonómetro</h2>'
+  +'<div class="meter"><div id="meterFill"></div></div>'
+  +'<p class="sub" id="levelText">Escuchando tu voz…</p>'
+  +'<p class="big" id="verdict">¡Canta con ganas! 🎶</p>'
+  +'<p class="note">El karaoke Bluetooth se conecta a la TV o al móvil; la app escucha por el micrófono del dispositivo o del mando.</p>'
+  +btn("🏁 Terminar turno","b-pink","finish",true)
+  +btn("▶ Abrir en YouTube","","openYt",true)
+  +btn(inMatchTurn?"✖ Salir sin puntuar":"✖ Cancelar","b-dark","cancel",true)
+  +"</div></div>");
+ on("finish",finishTurn);
+ on("openYt",function(){
+  if(bridge&&bridge.openYouTube)bridge.openYouTube(currentSong.id);
+  else window.open("https://youtu.be/"+currentSong.id,"_blank");});
+ on("cancel",function(){stopMic();
+  if(inMatchTurn){inMatchTurn=false;nextMatchTurn();}else home();});
+ startMic();
+}
+function micUi(level,score,voiced){
+ var fill=document.getElementById("meterFill");if(!fill)return;
+ fill.style.width=Math.max(0,Math.min(100,level))+"%";
+ document.getElementById("score").textContent="⭐ "+Math.floor(score);
+ document.getElementById("levelText").textContent=
+  voiced?("🎤 ¡Te escucho! Nivel "+Math.round(level)+"%"):"… canta más cerca del micrófono";
+ document.getElementById("verdict").textContent=
+  score>6000?"🔥 ¡Estrella total!":score>3500?"🌟 ¡Muy bien!":
+  score>1500?"🎶 ¡Sigue así!":"¡Canta con ganas! 🎶";
+}
+/* La carcasa Android escucha con el micrófono y llama aquí. */
+window.__mic=function(level,score,voiced,voicedMs,totalMs){
+ mic.level=level;mic.score=score;mic.voicedMs=voicedMs;mic.totalMs=totalMs;
+ if(screen==="sing")micUi(level,score,voiced);
+};
+window.__micStatus=function(msg){
+ var el=document.getElementById("levelText");if(el)el.textContent=msg;
+};
+function startMic(){
+ mic.running=true;
+ if(bridge&&bridge.startMic){bridge.startMic();return;}
+ /* En navegador (sin carcasa): micrófono web, misma puntuación de fiesta. */
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+  window.__micStatus("No hay micrófono disponible: puntuarán los aplausos al terminar.");return;}
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+  if(!mic.running){stream.getTracks().forEach(function(t){t.stop();});return;}
+  mic.stream=stream;
+  mic.ctx=new (window.AudioContext||window.webkitAudioContext)();
+  var src=mic.ctx.createMediaStreamSource(stream);
+  var an=mic.ctx.createAnalyser();an.fftSize=2048;src.connect(an);
+  var buf=new Float32Array(an.fftSize),last=performance.now();
+  var tick=function(){
+   if(!mic.running)return;
+   an.getFloatTimeDomainData(buf);
+   var sum=0,cross=0;
+   for(var i=0;i<buf.length;i++){sum+=buf[i]*buf[i];
+    if(i>0&&((buf[i-1]<0&&buf[i]>=0)||(buf[i-1]>=0&&buf[i]<0)))cross++;}
+   var rms=Math.sqrt(sum/buf.length);
+   var db=20*Math.log10(rms+1e-9);
+   var level=Math.max(0,Math.min(100,(db+55)*2.2));
+   var pitch=cross*mic.ctx.sampleRate/(2*buf.length);
+   var now=performance.now(),dt=Math.max(1,now-last);last=now;mic.totalMs+=dt;
+   var voiced=rms>0.025&&pitch>60&&pitch<1200;
+   if(voiced){mic.voicedMs+=dt;
+    var sweet=1-Math.min(1,Math.abs(rms-0.22)/0.30);
+    mic.score+=dt*0.055*(0.45+0.55*sweet);}
+   mic.level=level;
+   if(screen==="sing")micUi(level,mic.score,voiced);
+   mic.raf=requestAnimationFrame(tick);
+  };
+  tick();
+ }).catch(function(){
+  window.__micStatus("Sin permiso de micrófono: puntuarán los aplausos al terminar.");});
+}
+function stopMic(){
+ mic.running=false;
+ if(bridge&&bridge.stopMic)try{bridge.stopMic();}catch(e){}
+ if(mic.raf)cancelAnimationFrame(mic.raf);
+ if(mic.stream){mic.stream.getTracks().forEach(function(t){t.stop();});mic.stream=null;}
+ if(mic.ctx){try{mic.ctx.close();}catch(e){}mic.ctx=null;}
+}
+function finishTurn(){
+ var score=Math.min(10000,Math.floor(mic.score));
+ var secs=Math.max(1,Math.round((Date.now()-mic.start)/1000));
+ var voicePct=mic.totalMs>0?Math.round(100*mic.voicedMs/mic.totalMs):0;
+ stopMic();
+ if(score<50){applause();return;}
+ applyScore(score,voicePct,secs);
+}
+function applause(){
+ screen="applause";
+ render('<h1>👏 Sin micrófono: que puntúe el público</h1>'
+  +'<p class="sub">¿Cómo ha cantado '+esc(currentPlayer.avatar)+" "+esc(currentPlayer.name)+"?</p>"
+  +'<div class="row">'
+  +[1,2,3,4,5].map(function(n){
+    var stars="";for(var j=0;j<n;j++)stars+="⭐";
+    return btn(stars,"c"+(n%6),"stars").replace('data-act="stars"','data-act="stars" data-arg="'+n+'"');
+   }).join("")+"</div>"
+  +btn("Sin puntos","","zero"));
+ on("stars",function(arg){applyScore((+arg)*1800,0,0);});
+ on("zero",function(){applyScore(0,0,0);});
+}
+function applyScore(score,voicePct,secs){
+ currentPlayer.total+=score;
+ currentPlayer.best=Math.max(currentPlayer.best,score);
+ currentPlayer.turns++;
+ var idx=S.players.indexOf(currentPlayer);
+ S.turn=(idx+1)%Math.max(1,S.players.length);
+ lastWasMatch=inMatchTurn;
+ if(inMatchTurn&&S.match){
+  var pos=matchPos(),m=S.match;
+  m.scores[pos]+=score;m.best[pos]=Math.max(m.best[pos],score);m.turns[pos]++;
+  m.turn++;inMatchTurn=false;
+  if(m.turn>=matchTotal()){m.active=false;m.finished=true;}
+ }
+ save();
+ lastScore=score;lastVoicePct=voicePct;lastSecs=secs;
+ result();
+}
+function result(){
+ screen="result";stopMic();
+ var score=lastScore;
+ var stars=score>=8000?"⭐⭐⭐⭐⭐":score>=6000?"⭐⭐⭐⭐":score>=4000?"⭐⭐⭐":score>=2000?"⭐⭐":"⭐";
+ var verdict=score>=8000?"🔥 ¡Actuación de estrella!":score>=6000?"🌟 ¡Muy bien cantado!":
+  score>=4000?"🎶 ¡Buen turno!":score>=2000?"👏 ¡A seguir practicando!":"😄 ¡Lo importante es reírse!";
+ var extra=lastVoicePct>0?("<br>Voz presente el "+lastVoicePct+"% del tiempo · "+lastSecs+" segundos"):"";
+ if(lastWasMatch&&S.match){
+  var pos=S.match.players.indexOf(S.players.indexOf(currentPlayer));
+  extra+="<br>🎮 Partida: "+(pos>=0?S.match.scores[pos]:0)+" pts · canción "+S.match.turn
+   +" de "+matchTotal()+(S.match.finished?" · ¡partida terminada!":"")
+   +"<br>🏆 General: "+currentPlayer.total+" pts";
+ }
+ var buttons="";
+ if(lastWasMatch&&S.match&&S.match.finished){
+  buttons=btn("🏆 Ranking de la partida","b-amber","matchRanking")
+   +btn("🎮 Nueva partida","b-pink","newMatch")+btn("🏠 Inicio","","home");
+ }else if(lastWasMatch&&S.match&&S.match.active){
+  var nxt=S.players[S.match.players[matchPos()]];
+  buttons=btn("▶ Siguiente: "+esc(nxt.avatar)+" "+esc(nxt.name),"b-pink","next")
+   +btn("🏆 Así va la partida","b-amber","matchRanking")
+   +btn("🏠 Inicio (guardada)","","home");
+ }else{
+  var n2=nextPlayer();
+  buttons=btn("🎤 Siguiente: "+esc(n2.avatar)+" "+esc(n2.name),"b-pink","again")
+   +btn("🎵 Elegir canción","b-blue","home")
+   +btn("🏆 Ranking general","b-amber","ranking");
+ }
+ render('<div class="center"><h1>'+esc(currentPlayer.avatar)+" "+esc(currentPlayer.name)+"</h1>"
+  +'<p class="score">'+stars+"  "+score+" puntos</p>"
+  +'<p class="sub">'+verdict+extra+"</p>"
+  +'<div class="row">'+buttons+"</div></div>");
+ on("matchRanking",matchRanking);
+ on("newMatch",openSetup);
+ on("home",home);
+ on("next",nextMatchTurn);
+ on("again",function(){choosePlayer(currentSong);});
+ on("ranking",ranking);
+}
+
+/* ---------- mando de la TV: flechas mueven el foco amarillo ---------- */
+document.addEventListener("keydown",function(e){
+ var dirs={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
+ if(e.key==="Enter"&&document.activeElement&&document.activeElement.classList.contains("card")){
+  document.activeElement.click();return;}
+ var d=dirs[e.key];if(!d)return;
+ var els=Array.prototype.slice.call(
+  app.querySelectorAll("button,input,.card[tabindex]")).filter(function(el){
+   return el.offsetParent!==null;});
+ if(!els.length)return;
+ var cur=document.activeElement;
+ if(els.indexOf(cur)<0){els[0].focus();e.preventDefault();return;}
+ var r=cur.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ var best=null,bestScore=1e18;
+ els.forEach(function(el){
+  if(el===cur)return;
+  var q=el.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2;
+  var dx=x-cx,dy=y-cy;
+  if(d[0]!==0&&dx*d[0]<=4)return;
+  if(d[1]!==0&&dy*d[1]<=4)return;
+  var along=Math.abs(d[0]?dx:dy),across=Math.abs(d[0]?dy:dx);
+  var score=along+across*2.2;
+  if(score<bestScore){bestScore=score;best=el;}
+ });
+ if(best){best.focus();best.scrollIntoView({block:"nearest"});e.preventDefault();}
+});
+/* Botón atrás del mando/móvil: lo llama la carcasa. true = ya lo he hecho yo. */
+window.__back=function(){
+ if(screen==="sing"){stopMic();
+  if(inMatchTurn){inMatchTurn=false;nextMatchTurn();}else home();return true;}
+ if(screen==="addPlayer"&&setup.returnToSetup){setup.returnToSetup=false;setupScreen();return true;}
+ if(screen!=="home"){home();return true;}
+ return false;
+};
+
+loadState();
+home();
+syncSongs(false);
+</script>
+</body>
+</html>
