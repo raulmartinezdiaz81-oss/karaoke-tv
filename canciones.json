@@ -2,107 +2,174 @@
   "canciones": [
     {
       "id": "8k0Vm-Z1l7I",
-      "titulo": "Estopa - Como Camarón (karaoke)"
+      "titulo": "Estopa - Como Camarón (karaoke)",
+      "apartados": [
+        "pop"
+      ]
     },
     {
       "id": "R32tR0AnPq0",
-      "titulo": "Sergio Dalma - Bailar Pegados (karaoke)"
+      "titulo": "Sergio Dalma - Bailar Pegados (karaoke)",
+      "apartados": [
+        "clasicos"
+      ]
     },
     {
       "id": "VmyxJilvHuc",
-      "titulo": "Fito y Fitipaldis - Soldadito Marinero (karaoke)"
+      "titulo": "Fito y Fitipaldis - Soldadito Marinero (karaoke)",
+      "apartados": [
+        "clasicos"
+      ]
     },
     {
       "id": "LfLY91j9WwU",
-      "titulo": "Leiva - Como si fueras a morir mañana (karaoke)"
+      "titulo": "Leiva - Como si fueras a morir mañana (karaoke)",
+      "apartados": [
+        "pop"
+      ]
     },
     {
       "id": "Qf6Hi8TuvCA",
-      "titulo": "Efecto Pasillo - Pan y Mantequilla (Karaoke)"
+      "titulo": "Efecto Pasillo - Pan y Mantequilla (Karaoke)",
+      "apartados": [
+        "pop"
+      ]
     },
     {
       "id": "BTViivdQ0_o",
       "sinSubtitulos": true,
-      "titulo": "Veintiuno y Love of Lesbian - La vida moderna (con letra)"
+      "titulo": "Veintiuno y Love of Lesbian - La vida moderna (con letra)",
+      "apartados": [
+        "pop"
+      ]
     },
     {
       "id": "gNDkajxGgzk",
       "sinSubtitulos": true,
-      "titulo": "Los Sencillos - Bonito es (con letra)"
+      "titulo": "Los Sencillos - Bonito es (con letra)",
+      "apartados": [
+        "pop"
+      ]
     },
     {
       "id": "tOnXsgR1dR0",
       "sinSubtitulos": true,
-      "titulo": "Pignoise y Melendi - Estoy enfermo (con letra)"
+      "titulo": "Pignoise y Melendi - Estoy enfermo (con letra)",
+      "apartados": [
+        "pop"
+      ]
     },
     {
       "id": "FDaE9SgBtB4",
       "reemplaza": "AJhQ9xkx1bc",
       "sinSubtitulos": true,
-      "titulo": "Shakira - Waka Waka (Esto es África) (karaoke)"
+      "titulo": "Shakira - Waka Waka (Esto es África) (karaoke)",
+      "apartados": [
+        "rumba",
+        "familia"
+      ]
     },
     {
       "id": "zOI19ixtcqE",
       "reemplaza": "3W8CKKF_jjA",
       "sinSubtitulos": true,
-      "titulo": "Paula Rojo - Si me voy (Cups) (con letra)"
+      "titulo": "Paula Rojo - Si me voy (Cups) (con letra)",
+      "apartados": [
+        "pop"
+      ]
     },
     {
       "id": "0AUcMip7M_Q",
       "sinSubtitulos": true,
-      "titulo": "Muchachito Bombo Infierno - Siempre que quiera (con letra)"
+      "titulo": "Muchachito Bombo Infierno - Siempre que quiera (con letra)",
+      "apartados": [
+        "rumba"
+      ]
     },
     {
       "id": "e7LjugT4fvM",
       "sinSubtitulos": true,
-      "titulo": "Carlos Baute y Marta Sánchez - Colgando en tus manos (karaoke dúo)"
+      "titulo": "Carlos Baute y Marta Sánchez - Colgando en tus manos (karaoke dúo)",
+      "apartados": [
+        "duetos"
+      ]
     },
     {
       "id": "K1GZONO55bw",
       "reemplaza": "2jRN-XRsVwk",
       "sinSubtitulos": true,
-      "titulo": "Eminem y Rihanna - Love the Way You Lie (karaoke)"
+      "titulo": "Eminem y Rihanna - Love the Way You Lie (karaoke)",
+      "apartados": [
+        "duetos",
+        "ingles"
+      ]
     },
     {
       "id": "MUAjTGceHAM",
       "sinSubtitulos": true,
-      "titulo": "Nino Bravo - Un beso y una flor (karaoke)"
+      "titulo": "Nino Bravo - Un beso y una flor (karaoke)",
+      "apartados": [
+        "clasicos"
+      ]
     },
     {
       "id": "jw1B_A3fk-4",
       "reemplaza": "4-W6srpo3y4",
       "sinSubtitulos": true,
-      "titulo": "Thiago Navarro Music - Bonito, Bonito (con letra)"
+      "titulo": "Thiago Navarro Music - Bonito, Bonito (con letra)",
+      "apartados": [
+        "rumba",
+        "familia"
+      ]
     },
     {
       "id": "DdyjQD0xqLU",
       "sinSubtitulos": true,
-      "titulo": "Antonio Molina - Soy minero (con letra)"
+      "titulo": "Antonio Molina - Soy minero (con letra)",
+      "apartados": [
+        "clasicos"
+      ]
     },
     {
       "id": "AuEOMuYZtx0",
       "sinSubtitulos": true,
-      "titulo": "Aladdín y Jasmín - Un mundo ideal (karaoke)"
+      "titulo": "Aladdín y Jasmín - Un mundo ideal (karaoke)",
+      "apartados": [
+        "duetos",
+        "familia"
+      ]
     },
     {
       "id": "NGlRWhmQb7Q",
       "sinSubtitulos": true,
-      "titulo": "Camela - Cuando zarpa el amor (karaoke)"
+      "titulo": "Camela - Cuando zarpa el amor (karaoke)",
+      "apartados": [
+        "rumba"
+      ]
     },
     {
       "id": "glmfrOf2-HU",
       "sinSubtitulos": true,
-      "titulo": "Camela - Háblale de mí (karaoke)"
+      "titulo": "Camela - Háblale de mí (karaoke)",
+      "apartados": [
+        "rumba"
+      ]
     },
     {
       "id": "BvntAsiRFyA",
       "sinSubtitulos": true,
-      "titulo": "Camela - Ya se acabó el tener dueño (karaoke)"
+      "titulo": "Camela - Ya se acabó el tener dueño (karaoke)",
+      "apartados": [
+        "rumba"
+      ]
     },
     {
       "id": "7c3fhhtMEhs",
       "sinSubtitulos": true,
-      "titulo": "Limahl - Never Ending Story (La historia interminable) (karaoke)"
+      "titulo": "Limahl - Never Ending Story (La historia interminable) (karaoke)",
+      "apartados": [
+        "ingles"
+      ]
     }
   ]
 }

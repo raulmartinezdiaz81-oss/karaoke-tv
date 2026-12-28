@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Karaoke</title>
-<!-- Karaoke web v27 · los botones agrupados de la pantalla principal son desplegables: «Rankings e historial» y «Reiniciar ranking / añadir canción» despliegan sus opciones ahí mismo, debajo del botón, sin ir a otra pantalla, y se pueden plegar con mando o dedo · v26 · «Añadir jugador», «Usar el móvil» (micro de la TV / conectar el móvil) y «Cambiar de aparato (TV / móvil)» también como botones principales separados de la pantalla principal, junto a los agrupados; cambiar de aparato lleva a elegir dónde estás sin perder canciones, jugadores, puntos ni emparejamiento, y se puede volver sin cambiar nada · v25 · pantalla principal más limpia: a la derecha un botón «🏆 Rankings e historial» abre el ranking general completo, el de partidas y el historial; otro botón junta «Reiniciar ranking general» (sigue pidiendo doble validación) y «Añadir canción»; y «Reiniciar la aplicación y traer lo nuevo» queda aparte como estaba · v24 · móvil con letra grande del sistema: escala de letra fijada dentro de la app, el diseño de móvil tumbado solo entra en horizontal (en vertical las tarjetas de elegir van una debajo de otra aunque el alto útil sea pequeño) y ningún texto se sale de su tarjeta; cantando en el propio móvil el juez local ya oye la voz (la función propia performance() pisaba window.performance y el micrófono web moría al arrancar; renombrada), arranca el audio en el toque, reanuda si el navegador lo deja suspendido, usa umbrales para voz y música en el mismo aparato y, si el micrófono está bloqueado, lo dice en cristiano con botón para permitirlo y reintentar; la TV queda como estaba · v23 · diseño móvil web reacondicionado solo para el móvil (vertical y horizontal, barras del navegador y zona segura): tarjetas y botones compactos y enteros, vídeo a todo el ancho al cantar, panel del juez que llena sin huecos y nada cortado ni saliéndose; la TV, el juez, las canciones, los rankings, las partidas y el historial quedan como estaban · v22 · «Bonito, Bonito» con vídeo que sí se reproduce dentro (el anterior lo tenía bloqueado; se sustituye solo en el almacén, sin duplicar) y las canciones se piden por las tres vías de GitHub y se juntan, para que una copia vieja de caché no deje fuera las nuevas ni los cambios · v21 · sin cantar, cero: la calibración solo cuenta con la música sonando de verdad, la música de fondo no da puntos ni la primera estrella, y la primera estrella solo llega cantando con voz entonada cerca del micro · v20 · ranking de partidas separado del general: los puntos de partidas con más gente van solo al ranking de partidas y los de cantar suelto solo al general, sin mezclarse; historial de partidas guardado entre visitas con fecha, jugadores, canciones, puntos y ganador, y detalle al tocar cada partida · v19 · estrellas según lo que hagas: índice del juez 0-100 (afinación 50 + constancia 40 + aguante 10), de 1 a 5 estrellas con bandas estrechas, en directo en el panel y explicado al final en cristiano; parar pronto pone tope; dueto y detalle del ranking guardan las mismas estrellas · v18 · reiniciar el ranking general pide doble validación en cristiano (dos pantallas de confirmación, «No» marcado por defecto, mando y dedo) para que no se borre por un toque sin querer · Waka Waka cambiado a karaoke de verdad que marca la palabra (KaraokeMedia, en español, sustituye al vídeo con letra sin duplicar) · v17: panel del juez sin salirse: botones Terminar/YouTube/Cancelar en tres columnas que encogen dentro de la tarjeta, completos en TV y móvil · «Si me voy» de Paula Rojo cambiado al lyric vídeo que sí se incrusta (la copia bloqueada por UMG se sustituye sola en el almacén, sin duplicar) · actualización que sí salta: prueba GitHub Pages, raw y la API de GitHub con marca única, descarta copias viejas de caché y no se cae si fallan las canciones · pantalla de cantar reacondicionada y chula en TV: vídeo protagonista entero, panel del juez en tarjeta ordenada sin texto gigante, botones completos abajo y quién canta/puntos claros · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
+<!-- Karaoke web v28 · almacén organizado por apartados de tipo de música: buscador arriba, tarjetas grandes Todas / Pop español / Rumba y fiesta / Clásicos / Duetos / Familia / En inglés con cuántas canciones tiene cada uno, al tocar un apartado salen solo sus canciones con foto y marca de karaoke que marca la palabra o letra fija, botón de volver a los apartados y una canción puede estar en dos; elegir canción en partidas y dueto también por apartados; las canciones nuevas pueden llevar «apartados» en canciones.json y si no lo llevan salen en Todas y se clasifican por lo que se pueda · v27 · los botones agrupados de la pantalla principal son desplegables: «Rankings e historial» y «Reiniciar ranking / añadir canción» despliegan sus opciones ahí mismo, debajo del botón, sin ir a otra pantalla, y se pueden plegar con mando o dedo · v26 · «Añadir jugador», «Usar el móvil» (micro de la TV / conectar el móvil) y «Cambiar de aparato (TV / móvil)» también como botones principales separados de la pantalla principal, junto a los agrupados; cambiar de aparato lleva a elegir dónde estás sin perder canciones, jugadores, puntos ni emparejamiento, y se puede volver sin cambiar nada · v25 · pantalla principal más limpia: a la derecha un botón «🏆 Rankings e historial» abre el ranking general completo, el de partidas y el historial; otro botón junta «Reiniciar ranking general» (sigue pidiendo doble validación) y «Añadir canción»; y «Reiniciar la aplicación y traer lo nuevo» queda aparte como estaba · v24 · móvil con letra grande del sistema: escala de letra fijada dentro de la app, el diseño de móvil tumbado solo entra en horizontal (en vertical las tarjetas de elegir van una debajo de otra aunque el alto útil sea pequeño) y ningún texto se sale de su tarjeta; cantando en el propio móvil el juez local ya oye la voz (la función propia performance() pisaba window.performance y el micrófono web moría al arrancar; renombrada), arranca el audio en el toque, reanuda si el navegador lo deja suspendido, usa umbrales para voz y música en el mismo aparato y, si el micrófono está bloqueado, lo dice en cristiano con botón para permitirlo y reintentar; la TV queda como estaba · v23 · diseño móvil web reacondicionado solo para el móvil (vertical y horizontal, barras del navegador y zona segura): tarjetas y botones compactos y enteros, vídeo a todo el ancho al cantar, panel del juez que llena sin huecos y nada cortado ni saliéndose; la TV, el juez, las canciones, los rankings, las partidas y el historial quedan como estaban · v22 · «Bonito, Bonito» con vídeo que sí se reproduce dentro (el anterior lo tenía bloqueado; se sustituye solo en el almacén, sin duplicar) y las canciones se piden por las tres vías de GitHub y se juntan, para que una copia vieja de caché no deje fuera las nuevas ni los cambios · v21 · sin cantar, cero: la calibración solo cuenta con la música sonando de verdad, la música de fondo no da puntos ni la primera estrella, y la primera estrella solo llega cantando con voz entonada cerca del micro · v20 · ranking de partidas separado del general: los puntos de partidas con más gente van solo al ranking de partidas y los de cantar suelto solo al general, sin mezclarse; historial de partidas guardado entre visitas con fecha, jugadores, canciones, puntos y ganador, y detalle al tocar cada partida · v19 · estrellas según lo que hagas: índice del juez 0-100 (afinación 50 + constancia 40 + aguante 10), de 1 a 5 estrellas con bandas estrechas, en directo en el panel y explicado al final en cristiano; parar pronto pone tope; dueto y detalle del ranking guardan las mismas estrellas · v18 · reiniciar el ranking general pide doble validación en cristiano (dos pantallas de confirmación, «No» marcado por defecto, mando y dedo) para que no se borre por un toque sin querer · Waka Waka cambiado a karaoke de verdad que marca la palabra (KaraokeMedia, en español, sustituye al vídeo con letra sin duplicar) · v17: panel del juez sin salirse: botones Terminar/YouTube/Cancelar en tres columnas que encogen dentro de la tarjeta, completos en TV y móvil · «Si me voy» de Paula Rojo cambiado al lyric vídeo que sí se incrusta (la copia bloqueada por UMG se sustituye sola en el almacén, sin duplicar) · actualización que sí salta: prueba GitHub Pages, raw y la API de GitHub con marca única, descarta copias viejas de caché y no se cae si fallan las canciones · pantalla de cantar reacondicionada y chula en TV: vídeo protagonista entero, panel del juez en tarjeta ordenada sin texto gigante, botones completos abajo y quién canta/puntos claros · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 /* Letra grande del sistema: la escala se fija dentro de la app (como en
@@ -41,6 +41,14 @@ button:active{filter:brightness(1.25)}
 .c0{background:#7c3aed}.c1{background:#db2777}.c2{background:#2563eb}
 .c3{background:#059669}.c4{background:#d97706}.c5{background:#0891b2}
 .rank{font-size:23px;font-weight:700;margin:8px 0}
+/* Almacén por apartados: buscador arriba y tarjetas grandes por tipo */
+.searchbox{margin:8px 0 4px}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;margin:10px 0}
+.catcard{display:block;width:100%;margin:0;text-align:left;padding:18px;border-radius:18px;min-height:104px}
+.catcard .ct{display:block;font-size:25px;font-weight:900;line-height:1.15}
+.catcard .cs{display:block;font-size:16px;font-weight:400;color:#ede9fe;margin-top:6px}
+.songmark{display:inline-block;margin-top:7px;padding:3px 10px;border-radius:999px;
+ background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.4);font-size:14px;font-weight:800}
 button.rankbtn{display:block;width:calc(100% - 12px);text-align:left;background:rgba(255,255,255,.08);font-size:23px}
 button.rankbtn .s{display:block;font-size:16px;font-weight:400;color:#ede9fe;margin-top:2px}
 .histrow{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);
@@ -204,6 +212,10 @@ input::placeholder{color:#c4b5fd}
   width:calc(100vw - 24px);max-width:calc(100vw - 24px)}
  /* Cantar en vertical: vídeo a todo el ancho y entero, juez debajo
     llenando su tarjeta sin hueco vacío y botones tocables abajo. */
+ .catgrid{grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px}
+ .catcard{padding:14px;min-height:88px;border-radius:15px}
+ .catcard .ct{font-size:19px}.catcard .cs{font-size:13px}
+ .songmark{font-size:12px;padding:2px 8px}
  .singpage{height:calc(100dvh - 12px - max(12px,env(safe-area-inset-bottom)))}
  .video{margin:0 -12px;width:calc(100% + 24px)}
  .video iframe{width:100%;border-radius:0}
@@ -278,7 +290,7 @@ input::placeholder{color:#c4b5fd}
 <div id="toast"></div>
 <script>
 "use strict";
-var APP_VERSION="v27";
+var APP_VERSION="v28";
 var APP_URL="https://raw.githubusercontent.com/raulmartinezdiaz81-oss/karaoke-tv/main/index.html";
 var APP_PAGE_URL="https://raulmartinezdiaz81-oss.github.io/karaoke-tv/index.html";
 var APP_API_URL="https://api.github.com/repos/raulmartinezdiaz81-oss/karaoke-tv/contents/index.html?ref=main";
@@ -292,7 +304,7 @@ var app=document.getElementById("app");
 var bridge=(typeof Android!=="undefined")?Android:null;
 
 /* ---------- estado ---------- */
-function defaultState(){return{songs:[{id:"8k0Vm-Z1l7I",title:"Estopa - Como Camarón (karaoke)"}],
+function defaultState(){return{songs:[{id:"8k0Vm-Z1l7I",title:"Estopa - Como Camarón (karaoke)",apartados:["pop"]}],
  players:[],turn:0,match:null,matchHistory:[],micCode:""};}
 function newMicCode(){
  var abc="ABCDEFGHJKMNPQRSTUVWXYZ23456789",c="";
@@ -371,10 +383,136 @@ function render(html){actions={};app.innerHTML=html;window.scrollTo(0,0);
   f.focus();
   if(f.scrollIntoView)f.scrollIntoView({block:"nearest"});
  }}
+/* ---------- almacén por apartados de tipo de música ----------
+   Una canción puede estar en dos apartados. canciones.json puede
+   traer «apartados»:["pop","duetos"]; si una canción nueva no los
+   trae, sale en Todas y se clasifica por lo que se pueda del título
+   (y por la tabla de las conocidas), sin romperse. */
+var APARTADOS=[
+ {id:"todas",name:"Todas",icon:"🎵",cls:"c2"},
+ {id:"pop",name:"Pop español",icon:"🎸",cls:"c0"},
+ {id:"rumba",name:"Rumba y fiesta",icon:"💃",cls:"c1"},
+ {id:"clasicos",name:"Clásicos",icon:"📻",cls:"c4"},
+ {id:"duetos",name:"Duetos",icon:"🎤🎤",cls:"c5"},
+ {id:"familia",name:"Familia",icon:"👨‍👩‍👧",cls:"c3"},
+ {id:"ingles",name:"En inglés",icon:"🇬🇧",cls:"c2"}];
+var APARTADO_IDS=APARTADOS.map(function(a){return a.id;});
+var KNOWN_APARTADOS={
+ "8k0Vm-Z1l7I":["pop"],"R32tR0AnPq0":["clasicos"],"VmyxJilvHuc":["clasicos"],
+ "LfLY91j9WwU":["pop"],"Qf6Hi8TuvCA":["pop"],"BTViivdQ0_o":["pop"],
+ "gNDkajxGgzk":["pop"],"tOnXsgR1dR0":["pop"],"FDaE9SgBtB4":["rumba","familia"],
+ "zOI19ixtcqE":["pop"],"0AUcMip7M_Q":["rumba"],"e7LjugT4fvM":["duetos"],
+ "K1GZONO55bw":["duetos","ingles"],"MUAjTGceHAM":["clasicos"],
+ "jw1B_A3fk-4":["rumba","familia"],"DdyjQD0xqLU":["clasicos"],
+ "AuEOMuYZtx0":["duetos","familia"],"NGlRWhmQb7Q":["rumba"],
+ "glmfrOf2-HU":["rumba"],"BvntAsiRFyA":["rumba"],"7c3fhhtMEhs":["ingles"]};
+function normText(t){return String(t||"").toLowerCase()
+ .normalize?String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+ :String(t||"").toLowerCase();}
+function cleanApartados(list){
+ if(!Array.isArray(list))return null;
+ var out=[];
+ list.forEach(function(x){x=String(x||"").toLowerCase().trim();
+  if(APARTADO_IDS.indexOf(x)>=0&&x!=="todas"&&out.indexOf(x)<0)out.push(x);});
+ return out.length?out:null;
+}
+function inferApartados(s){
+ var t=normText(s&&s.title),out=[];
+ function add(x){if(out.indexOf(x)<0)out.push(x);}
+ if(/camela|muchachito|shakira|waka|bonito, bonito|rumba/.test(t)){add("rumba");}
+ if(/waka|bonito, bonito|un mundo ideal|aladdin|disney/.test(t)){add("familia");}
+ if(/dueto|duo|colgando en tus manos|love the way you lie|un mundo ideal/.test(t)){add("duetos");}
+ if(/eminem|rihanna|never ending|limahl|love the way/.test(t)){add("ingles");}
+ if(/nino bravo|antonio molina|sergio dalma|fito/.test(t)){add("clasicos");}
+ if(/estopa|leiva|efecto pasillo|veintiuno|love of lesbian|los sencillos|pignoise|paula rojo/.test(t)){add("pop");}
+ return out;
+}
+function songApartados(s){
+ var own=cleanApartados(s&&s.apartados);
+ if(own)return own;
+ if(s&&KNOWN_APARTADOS[s.id])return KNOWN_APARTADOS[s.id].slice();
+ return inferApartados(s);
+}
+function songsInApartado(id){
+ if(id==="todas")return S.songs.slice();
+ return S.songs.filter(function(s){return songApartados(s).indexOf(id)>=0;});
+}
+function songMark(s){
+ var t=normText(s&&s.title);
+ if(t.indexOf("karaoke")>=0)return "🎤 Karaoke · marca la palabra";
+ if(t.indexOf("con letra")>=0||t.indexOf("letra)")>=0)return "📝 Con letra fija";
+ return "🎵 Canción";
+}
 function songCard(s,i,act){
  return '<button class="card c'+(i%6)+'" data-act="'+act+'" data-arg="'+esc(s.id)+'">'
   +'<img src="https://i.ytimg.com/vi/'+esc(s.id)+'/hqdefault.jpg" alt="">'
-  +'<span><span class="t">'+esc(s.title)+'</span><div class="s">▶ Toca para cantar esta</div></span></button>';
+  +'<span><span class="t">'+esc(s.title)+'</span>'
+  +'<div><span class="songmark">'+songMark(s)+'</span></div>'
+  +'<div class="s">▶ Toca para cantar esta</div></span></button>';
+}
+/* Buscador + apartados. El estado (apartado abierto y búsqueda) vive
+   fuera para que buscar no pierda el foco ni el texto escrito. */
+var warehouseCat=null,warehouseQuery="";
+function warehouseContentHtml(act){
+ var q=normText(warehouseQuery.trim());
+ if(q){
+  var found=S.songs.filter(function(s){return normText(s.title).indexOf(q)>=0;});
+  return '<h2>🔎 '+(found.length?found.length+" canción(es) para «"+esc(warehouseQuery.trim())+"»"
+    :"Nada para «"+esc(warehouseQuery.trim())+"»")+'</h2>'
+   +(found.length?found.map(function(s,i){return songCard(s,i,act);}).join("")
+     :'<p class="sub">Prueba con otro nombre o vuelve a los apartados.</p>')
+   +btn("← Volver a los apartados","b-blue","warehouseBack",true);
+ }
+ if(warehouseCat){
+  var ap=null;APARTADOS.forEach(function(a){if(a.id===warehouseCat)ap=a;});
+  var list=songsInApartado(warehouseCat);
+  return btn("← Volver a los apartados","b-blue","warehouseBack",true)
+   +'<h2>'+(ap?ap.icon+" "+esc(ap.name):"Canciones")+' ('+list.length+')</h2>'
+   +(list.length?list.map(function(s,i){return songCard(s,i,act);}).join("")
+     :'<p class="sub">Todavía no hay canciones en este apartado.</p>')
+   +btn("← Volver a los apartados","b-blue","warehouseBack",true);
+ }
+ return '<div class="catgrid">'+APARTADOS.map(function(a){
+   var n=songsInApartado(a.id).length;
+   return '<button class="catcard '+a.cls+'" data-act="warehouseCat" data-arg="'+a.id+'">'
+    +'<span class="ct">'+a.icon+" "+esc(a.name)+'</span>'
+    +'<span class="cs">'+n+(n===1?" canción":" canciones")+' · toca para abrir</span></button>';
+  }).join("")+"</div>";
+}
+function warehouseHtml(act){
+ return '<input id="warehouseSearch" class="searchbox" type="search" '
+  +'placeholder="🔎 Buscar una canción…" value="'+esc(warehouseQuery)+'" '
+  +'aria-label="Buscar una canción">'
+  +'<div id="warehouseContent">'+warehouseContentHtml(act)+"</div>";
+}
+function bindWarehouse(act,rerender,allowDelete){
+ on("warehouseCat",function(id){warehouseCat=id;warehouseQuery="";rerender();
+  var b=app.querySelector('[data-act="warehouseBack"]');
+  if(b){b.focus();b.scrollIntoView({block:"nearest"});}});
+ on("warehouseBack",function(){var was=warehouseCat;warehouseCat=null;warehouseQuery="";rerender();
+  var b=was?app.querySelector('[data-act="warehouseCat"][data-arg="'+was+'"]')
+           :app.querySelector('[data-act="warehouseCat"]');
+  if(b){b.focus();b.scrollIntoView({block:"nearest"});}});
+ var input=document.getElementById("warehouseSearch");
+ if(input)input.addEventListener("input",function(){
+  warehouseQuery=input.value;
+  var box=document.getElementById("warehouseContent");
+  if(box){box.innerHTML=warehouseContentHtml(act);bindSongLongPress(allowDelete);}
+ });
+ bindSongLongPress(allowDelete);
+}
+function bindSongLongPress(allowDelete){
+ if(!allowDelete)return;
+ app.querySelectorAll("#warehouseContent .card").forEach(function(card){
+  if(card.__longPress)return;card.__longPress=true;
+  var timer=null;
+  card.addEventListener("pointerdown",function(){timer=setTimeout(function(){
+   var id=card.getAttribute("data-arg");
+   S.songs=S.songs.filter(function(s){return s.id!==id;});save();
+   toast("Canción borrada del almacén");home();},800);});
+  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+   card.addEventListener(ev,function(){clearTimeout(timer);});});
+ });
 }
 function rankingLines(){
  if(!S.players.length)return '<p class="sub">Añade jugadores para empezar la partida.</p>';
@@ -813,8 +951,12 @@ function mergeSongs(data){
    else if(old&&found){S.songs.splice(S.songs.indexOf(old),1);changed=true;}}
   if(!found){var ns={id:item.id,title:item.titulo||("Canción "+item.id)};
    if(item.sinSubtitulos)ns.sinSubtitulos=true;
+   var nap=cleanApartados(item.apartados);if(nap)ns.apartados=nap;
    S.songs.push(ns);added++;changed=true;}
   else{if(item.titulo&&found.title!==item.titulo){found.title=item.titulo;changed=true;}
+   var fap=cleanApartados(item.apartados);
+   if(fap&&JSON.stringify(cleanApartados(found.apartados)||[])!==JSON.stringify(fap)){
+    found.apartados=fap;changed=true;}
    if(!!found.sinSubtitulos!==!!item.sinSubtitulos){
     if(item.sinSubtitulos)found.sinSubtitulos=true;else delete found.sinSubtitulos;
     changed=true;}}
@@ -984,14 +1126,14 @@ function home(){
  if(m&&m.active)matchBtns+=btn("▶ Continuar partida ("+(m.turn+1)+" de "+matchTotal()+")","b-green","continueMatch");
  else if(m&&m.finished)matchBtns+=btn("🏆 Ranking de la última partida","b-amber","matchRanking");
  var nxt=nextPlayer();
- var songsHtml=S.songs.map(function(s,i){return songCard(s,i,"freeSing");}).join("");
+ var songsHtml=warehouseHtml("freeSing");
  render('<h1>🎤 Karaoke TV</h1>'
   +'<p class="sub">Partidas, sonómetro y ranking tipo Just Dance</p>'
   +'<div class="row">'+matchBtns
   +btn("🎤🎤 Dueto (un móvil de juez)","b-purple","duetHome")+'</div>'
   +'<p class="sub">Dos rankings separados, sin mezclarse: el <b>general</b> es solo cantar suelto y el de <b>partidas</b> solo suma los puntos de las partidas.</p>'
   +'<div class="cols"><div class="col-songs">'
-  +'<h2>🎵 Almacén ('+S.songs.length+') — o toca una para cantar libre</h2>'+songsHtml
+  +'<h2>🎵 Almacén ('+S.songs.length+') por apartados — toca uno o busca</h2>'+songsHtml
   +'<p class="note">Mantén pulsada una canción para borrarla</p></div>'
   +'<div class="col-side"><h2>🏆 Ranking general (cantar suelto)</h2>'+rankingLines()
   +(nxt?'<p class="sub"><b>🎤 Siguiente turno: '+esc(nxt.avatar)+" "+esc(nxt.name)+"</b></p>":"")
@@ -1035,16 +1177,8 @@ function home(){
  on("resetRanking",function(){confirmResetRanking("tools",1);});
  on("addSong",function(){addSong("tools");});
  on("playerDetail",function(arg){playerDetail(+arg,false);});
- /* mantener pulsado = borrar canción */
- app.querySelectorAll(".card").forEach(function(card){
-  var timer=null;
-  card.addEventListener("pointerdown",function(){timer=setTimeout(function(){
-   var id=card.getAttribute("data-arg");
-   S.songs=S.songs.filter(function(s){return s.id!==id;});save();
-   toast("Canción borrada del almacén");home();},800);});
-  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
-   card.addEventListener(ev,function(){clearTimeout(timer);});});
- });
+ /* buscador/apartados + mantener pulsado = borrar canción */
+ bindWarehouse("freeSing",home,true);
 }
 
 function openSetup(){
@@ -1194,11 +1328,12 @@ function matchIntro(){
 function matchPick(){
  screen="matchPick";stopMic();
  if(!currentPlayer){nextMatchTurn();return;}
- render(matchHeader()+'<p class="sub">Elige la canción de este turno:</p>'
-  +S.songs.map(function(s,i){return songCard(s,i,"pick");}).join("")
+ render(matchHeader()+'<p class="sub">Elige la canción de este turno, por apartados o buscando:</p>'
+  +warehouseHtml("pick")
   +'<div class="row">'+btn("🏠 Salir (partida guardada)","","home")
   +btn("✖ Cancelar partida","b-dark","cancelMatch")+"</div>");
  on("pick",function(id){currentSong=findSong(id);matchIntro();});
+ bindWarehouse("pick",matchPick,false);
  on("home",home);
  on("cancelMatch",cancelMatch);
 }
@@ -1246,7 +1381,9 @@ function addSong(from){
   if(!id){toast("Ese enlace no parece de YouTube");return;}
   if(findSong(id)){toast("Esa canción ya está guardada");backTo();return;}
   var t=document.getElementById("title").value.trim();
-  var s={id:id,title:t||("Canción "+id)};S.songs.push(s);save();
+  var s={id:id,title:t||("Canción "+id)};
+  var sap=inferApartados(s);if(sap.length)s.apartados=sap;
+  S.songs.push(s);save();
   if(!t)fetchTitle(s);
   toast("Canción guardada 🎵");backTo();});
  on("home",backTo);
@@ -1260,7 +1397,9 @@ function extractId(u){
 function fetchTitle(s){
  fetch("https://www.youtube.com/oembed?url=https://youtu.be/"+s.id+"&format=json")
  .then(function(r){return r.json();})
- .then(function(d){if(d&&d.title){s.title=d.title;save();if(screen==="home")home();}})
+ .then(function(d){if(d&&d.title){s.title=d.title;
+   var ap=inferApartados(s);if(ap.length)s.apartados=ap;
+   save();if(screen==="home")home();}})
  .catch(function(){});
 }
 function addPlayer(){
@@ -1293,10 +1432,11 @@ function duetPickSong(){
  render('<h1>🎤🎤 Dueto</h1>'
   +'<p class="sub">Cantan dos juntos y <b>solo un móvil hace de micro/juez</b> para los dos. '
   +'Los puntos que dé el juez se reparten entre ambos, mitad para cada uno.</p>'
-  +'<h2>Elige la canción del dueto:</h2>'
-  +S.songs.map(function(s,i){return songCard(s,i,"duetSong");}).join("")
+  +'<h2>Elige la canción del dueto, por apartados o buscando:</h2>'
+  +warehouseHtml("duetSong")
   +btn("← Volver","","home",true));
  on("duetSong",function(id){var s=findSong(id);if(s)duetPickPlayers(s);});
+ bindWarehouse("duetSong",duetPickSong,false);
  on("home",home);
 }
 function duetPickPlayers(song){
