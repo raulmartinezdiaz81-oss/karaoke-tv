@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Karaoke</title>
-<!-- Karaoke web v20 · ranking de partidas separado del general: los puntos de partidas con más gente van solo al ranking de partidas y los de cantar suelto solo al general, sin mezclarse; historial de partidas guardado entre visitas con fecha, jugadores, canciones, puntos y ganador, y detalle al tocar cada partida · v19 · estrellas según lo que hagas: índice del juez 0-100 (afinación 50 + constancia 40 + aguante 10), de 1 a 5 estrellas con bandas estrechas, en directo en el panel y explicado al final en cristiano; parar pronto pone tope; dueto y detalle del ranking guardan las mismas estrellas · v18 · reiniciar el ranking general pide doble validación en cristiano (dos pantallas de confirmación, «No» marcado por defecto, mando y dedo) para que no se borre por un toque sin querer · Waka Waka cambiado a karaoke de verdad que marca la palabra (KaraokeMedia, en español, sustituye al vídeo con letra sin duplicar) · v17: panel del juez sin salirse: botones Terminar/YouTube/Cancelar en tres columnas que encogen dentro de la tarjeta, completos en TV y móvil · «Si me voy» de Paula Rojo cambiado al lyric vídeo que sí se incrusta (la copia bloqueada por UMG se sustituye sola en el almacén, sin duplicar) · actualización que sí salta: prueba GitHub Pages, raw y la API de GitHub con marca única, descarta copias viejas de caché y no se cae si fallan las canciones · pantalla de cantar reacondicionada y chula en TV: vídeo protagonista entero, panel del juez en tarjeta ordenada sin texto gigante, botones completos abajo y quién canta/puntos claros · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
+<!-- Karaoke web v21 · sin cantar, cero: la calibración solo cuenta con la música sonando de verdad, la música de fondo no da puntos ni la primera estrella, y la primera estrella solo llega cantando con voz entonada cerca del micro · v20 · ranking de partidas separado del general: los puntos de partidas con más gente van solo al ranking de partidas y los de cantar suelto solo al general, sin mezclarse; historial de partidas guardado entre visitas con fecha, jugadores, canciones, puntos y ganador, y detalle al tocar cada partida · v19 · estrellas según lo que hagas: índice del juez 0-100 (afinación 50 + constancia 40 + aguante 10), de 1 a 5 estrellas con bandas estrechas, en directo en el panel y explicado al final en cristiano; parar pronto pone tope; dueto y detalle del ranking guardan las mismas estrellas · v18 · reiniciar el ranking general pide doble validación en cristiano (dos pantallas de confirmación, «No» marcado por defecto, mando y dedo) para que no se borre por un toque sin querer · Waka Waka cambiado a karaoke de verdad que marca la palabra (KaraokeMedia, en español, sustituye al vídeo con letra sin duplicar) · v17: panel del juez sin salirse: botones Terminar/YouTube/Cancelar en tres columnas que encogen dentro de la tarjeta, completos en TV y móvil · «Si me voy» de Paula Rojo cambiado al lyric vídeo que sí se incrusta (la copia bloqueada por UMG se sustituye sola en el almacén, sin duplicar) · actualización que sí salta: prueba GitHub Pages, raw y la API de GitHub con marca única, descarta copias viejas de caché y no se cae si fallan las canciones · pantalla de cantar reacondicionada y chula en TV: vídeo protagonista entero, panel del juez en tarjeta ordenada sin texto gigante, botones completos abajo y quién canta/puntos claros · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;min-height:100%}
@@ -159,7 +159,7 @@ input::placeholder{color:#c4b5fd}
 <div id="toast"></div>
 <script>
 "use strict";
-var APP_VERSION="v20";
+var APP_VERSION="v21";
 var APP_URL="https://raw.githubusercontent.com/raulmartinezdiaz81-oss/karaoke-tv/main/index.html";
 var APP_PAGE_URL="https://raulmartinezdiaz81-oss.github.io/karaoke-tv/index.html";
 var APP_API_URL="https://api.github.com/repos/raulmartinezdiaz81-oss/karaoke-tv/contents/index.html?ref=main";
@@ -492,7 +492,7 @@ function performance(score,voicePct,secs,voicedSecs,naturalEnd,applauseStars){
  if(!voicedSecs||voicedSecs<=0)voicedSecs=secs*voicePct/100;
  if(voicePct<=0||voicedSecs<3){
   /* Sin datos de voz (turnos viejos): bandas estrechas por puntos. */
-  var st=score>=6500?5:score>=5000?4:score>=3500?3:score>=1800?2:1;
+  var st=score>=6500?5:score>=5000?4:score>=3500?3:score>=1800?2:score>=800?1:0;
   return{stars:st,index:null,tune:null,constancy:null,endurance:null,cap:5};
  }
  var rate=score/Math.max(1,voicedSecs); /* puntos por segundo cantando */
@@ -510,6 +510,9 @@ function performance(score,voicePct,secs,voicedSecs,naturalEnd,applauseStars){
  if(voicedSecs<20)cap=Math.min(cap,2);
  else if(voicedSecs<45&&!naturalEnd)cap=Math.min(cap,3);
  if(stars>cap)stars=cap;
+ /* La primera estrella se gana cantando: unos pocos puntos sueltos o
+    unos segundos de ruido no dan ninguna. Sin cantar, cero estrellas. */
+ if(score<250||voicedSecs<6||index<20)stars=0;
  return{stars:stars,index:index,tune:tune,constancy:constancy,
   endurance:endurance,cap:cap,rate:Math.round(rate)};
 }
@@ -1253,13 +1256,13 @@ function detectPitch(buf,sampleRate){
  return{freq:sr/(chosen+shift),clarity:Math.max(0,Math.min(1,r1))};
 }
 function createJudge(){
- var J={bg:0.018,bgInit:false,calibMs:0,calibDone:false,
+ var J={bg:0.018,bgInit:false,calibMs:0,calibAudibleMs:0,calibDone:false,
   lastPitch:0,stableMs:0,lastMidi:-1,pendingMidi:-1,pendingMs:0,changes:0,
-  candidateMs:0,singing:false,msg:"",msgAt:0,praiseIdx:0,bgBands:null,
+  candidateMs:0,candidateMidi:-1,singing:false,msg:"",msgAt:0,praiseIdx:0,bgBands:null,
   reset:function(){
-   J.bg=0.018;J.bgInit=false;J.calibMs=0;J.calibDone=false;J.lastPitch=0;
+   J.bg=0.018;J.bgInit=false;J.calibMs=0;J.calibAudibleMs=0;J.calibDone=false;J.lastPitch=0;
    J.stableMs=0;J.lastMidi=-1;J.pendingMidi=-1;J.pendingMs=0;J.changes=0;
-   J.candidateMs=0;J.singing=false;J.msg="";J.msgAt=0;J.bgBands=null;
+   J.candidateMs=0;J.candidateMidi=-1;J.singing=false;J.msg="";J.msgAt=0;J.bgBands=null;
   },
   bands:function(freqDb,sampleRate){
    /* 24 bandas logarítmicas 80-8000 Hz: perfil del fondo musical. */
@@ -1315,12 +1318,17 @@ function createJudge(){
    }
    if(!J.calibDone){
     J.calibMs+=dt;
-    if(!J.bgInit){J.bg=Math.max(0.004,Math.min(0.10,rms));J.bgInit=true;}
+    /* La calibración solo cuenta con la música sonando de verdad: si al
+       arrancar hay silencio o una intro flojita, esperar a oír la música.
+       Si no, el fondo quedaba en casi nada y al entrar la música fuerte
+       parecía voz y regalaba puntos sin cantar. */
+    if(rms>=0.015)J.calibAudibleMs+=dt;
+    if(!J.bgInit){J.bg=Math.max(0.006,Math.min(0.18,rms));J.bgInit=true;}
     else if(rms<J.bg)J.bg=J.bg*0.80+rms*0.20;      /* baja rápido al fondo real */
-    else J.bg=J.bg*0.965+rms*0.035;                /* sube despacio: si canta, no lo aprende */
-    J.bg=Math.max(0.004,Math.min(0.10,J.bg));
-    J.learnBands(bands,0.25);
-    if(J.calibMs>=1800)J.calibDone=true;
+    else J.bg=J.bg*0.94+rms*0.06;                  /* sube despacio: si canta, no lo aprende */
+    J.bg=Math.max(0.006,Math.min(0.18,J.bg));
+    if(rms>=0.015)J.learnBands(bands,0.25);
+    if(J.calibAudibleMs>=1800||J.calibMs>=8000)J.calibDone=true;
     out.state="calibrating";out.ratio=rms/Math.max(J.bg,1e-6);
     out.msg=J.setMsg("⚖️ Juez aprendiendo la música de fondo… 2 segundos sin cantar",now,true);
     return out;
@@ -1340,26 +1348,31 @@ function createJudge(){
    var saturated=clip/buf.length>0.02||rms>0.42;
    /* Voz de verdad: cerca del micro (muy por encima del fondo musical),
       tono claro en rango de voz y armónicos por encima del fondo. */
-   var voiceLike=pd.freq>=70&&pd.freq<=600&&pd.clarity>=0.50&&
-    ratio>=1.90&&rms>=0.035&&(excess>=1.6||ratio>=2.9);
+   var midiNow=pd.freq>0?Math.round(69+12*Math.log(pd.freq/440)/Math.LN2):-1;
+   var voiceLike=pd.freq>=70&&pd.freq<=600&&pd.clarity>=0.62&&
+    ratio>=2.30&&rms>=0.045&&(excess>=2.0||ratio>=3.4);
    if(voiceLike){
-    J.candidateMs+=dt;
-    if(J.candidateMs>=150)J.singing=true;
+    /* Para empezar a puntuar hay que sostener una nota de voz cerca del
+       micro un rato seguido: un golpe de música no basta. */
+    if(J.candidateMidi>=0&&Math.abs(midiNow-J.candidateMidi)<=1)
+     J.candidateMs+=dt;
+    else{J.candidateMidi=midiNow;J.candidateMs=dt;}
+    if(J.candidateMs>=500)J.singing=true;
    }else{
-    J.candidateMs=0;
-    if(ratio<1.55||pd.clarity<0.42)J.singing=false;
+    J.candidateMs=0;J.candidateMidi=-1;
+    if(ratio<1.90||pd.clarity<0.52)J.singing=false;
    }
    /* Fondo adaptativo: aprende la música cuando no hay voz cantando;
       si parece voz cercana, casi no aprende para no comerse al cantante. */
    if(!J.singing){
-    var alpha=rms>J.bg?((voiceLike||ratio>1.8)?dt/6000:dt/1100):dt/650;
+    var alpha=rms>J.bg?((voiceLike||ratio>1.8)?dt/2600:dt/900):dt/650;
     J.bg+=(rms-J.bg)*Math.min(0.25,alpha);
-    J.bg=Math.max(0.004,Math.min(0.10,J.bg));
-    J.learnBands(bands,(voiceLike||ratio>1.8)?0.008:0.06);
+    J.bg=Math.max(0.006,Math.min(0.18,J.bg));
+    J.learnBands(bands,(voiceLike||ratio>1.8)?0.02:0.06);
    }
    /* Entonación: nota estable y cambios de nota sostenidos. */
    var midi=pd.freq>0?Math.round(69+12*Math.log(pd.freq/440)/Math.LN2):-1;
-   if(J.singing&&pd.freq>0){
+   if(J.singing&&voiceLike&&pd.freq>0){
     if(J.lastPitch>0&&Math.abs(pd.freq-J.lastPitch)/J.lastPitch<0.05)
      J.stableMs+=dt;
     else J.stableMs=0;
@@ -1372,7 +1385,7 @@ function createJudge(){
     }else{J.pendingMidi=midi;J.pendingMs=0;}
    }else{J.stableMs=0;if(!voiceLike)J.lastPitch=0;}
    out.changes=J.changes;
-   if(J.singing){
+   if(J.singing&&voiceLike){
     var clarityQ=Math.max(0,Math.min(1,(pd.clarity-0.5)/0.45));
     var levelQ=1-Math.min(1,Math.abs(rms-0.17)/0.24);
     var stableQ=Math.min(1,J.stableMs/750);
@@ -1380,7 +1393,7 @@ function createJudge(){
     var quality=0.38*clarityQ+0.24*stableQ+0.20*levelQ+0.18*excessQ;
     if(saturated)quality*=0.45;
     out.quality=quality;out.voiced=true;out.singing=true;
-    out.scoreDelta+=dt*0.055*(0.35+0.90*quality);
+    out.scoreDelta+=dt*0.055*(0.10+0.95*quality);
     out.state=saturated?"saturated":(quality>0.62?"great":quality>0.38?"good":"singing");
     var praise=["¡Muy bien! 🎉","¡Eso es entonar! 🎤","¡Nota sostenida, artista! ⭐",
      "¡Tono clarísimo! 🌟","¡Sigue así! 🎶"];
@@ -1653,6 +1666,8 @@ window.__mic=function(level,score,voiced,voicedMs,totalMs,note,msg,state,bgLevel
   return;
  }
  mic.level=level;
+ if(!voiced){mic.bridgeBase=score-mic.score;
+  mic.bridgeVoicedBase=voicedMs-mic.voicedMs;}
  mic.score=Math.max(mic.score,score-mic.bridgeBase);
  mic.voicedMs=Math.max(mic.voicedMs,voicedMs-mic.bridgeVoicedBase);
  mic.totalMs=totalMs;
@@ -2034,6 +2049,8 @@ function startRemoteListener(){
    if(!remote.active){remoteTakeOver();return;}
    if(msg.turn!==remote.turnId)return; /* métricas de otro turno: fuera */
    mic.level=msg.level||0;
+   if(!msg.voiced){remote.baseScore=mic.score-(msg.score||0);
+    remote.baseVoiced=mic.voicedMs-(msg.voicedMs||0);}
    mic.score=remote.baseScore+(msg.score||0);
    mic.voicedMs=remote.baseVoiced+(msg.voicedMs||0);
    mic.totalMs=remote.baseTotal+(msg.totalMs||0);
