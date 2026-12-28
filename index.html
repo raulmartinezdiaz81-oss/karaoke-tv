@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Karaoke</title>
-<!-- Karaoke web v11 · sin subtítulos duplicados en «La vida moderna» (la letra ya va en el vídeo) · botón Actualizar = aplicación completa + canciones desde GitHub (repo karaoke-tv) · vídeo primero entero · juez: solo voz entonada, mensajes solo cuando afina o desentona · dueto: un solo móvil de juez y puntos repartidos entre los dos -->
+<!-- Karaoke web v12 · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings (canciones cantadas, puntos y estrellas de cada una, mejor canción y total; historial guardado en el aparato, sin inventar lo anterior) · sin subtítulos duplicados en «La vida moderna» (la letra ya va en el vídeo) · botón Actualizar = aplicación completa + canciones desde GitHub (repo karaoke-tv) · vídeo primero entero · juez: solo voz entonada, mensajes solo cuando afina o desentona · dueto: un solo móvil de juez y puntos repartidos entre los dos -->
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;min-height:100%}
@@ -31,6 +31,14 @@ button:active{filter:brightness(1.25)}
 .c0{background:#7c3aed}.c1{background:#db2777}.c2{background:#2563eb}
 .c3{background:#059669}.c4{background:#d97706}.c5{background:#0891b2}
 .rank{font-size:23px;font-weight:700;margin:8px 0}
+button.rankbtn{display:block;width:calc(100% - 12px);text-align:left;background:rgba(255,255,255,.08);font-size:23px}
+button.rankbtn .s{display:block;font-size:16px;font-weight:400;color:#ede9fe;margin-top:2px}
+.histrow{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);
+ border:2px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 14px;margin:8px 0}
+.histrow img{width:112px;height:63px;object-fit:cover;border-radius:8px;background:#000;flex:none}
+.histrow .t{font-size:21px;font-weight:700}.histrow .s{color:#ede9fe;font-size:16px;margin-top:3px}
+.histrow .pts{margin-left:auto;text-align:right;font-size:24px;font-weight:900;color:#ffd400;flex:none}
+@media (max-width:719px){.histrow img{width:84px;height:47px}.histrow .t{font-size:18px}.histrow .pts{font-size:20px}}
 input{font:inherit;font-size:22px;color:#fff;background:#2e1065;border:2px solid rgba(255,255,255,.25);
  border-radius:16px;padding:16px 18px;margin:10px 0;width:100%}
 input::placeholder{color:#c4b5fd}
@@ -117,7 +125,7 @@ input::placeholder{color:#c4b5fd}
 <div id="toast"></div>
 <script>
 "use strict";
-var APP_VERSION="v11";
+var APP_VERSION="v12";
 var APP_URL="https://raw.githubusercontent.com/raulmartinezdiaz81-oss/karaoke-tv/main/index.html";
 var LIST_URL="https://raw.githubusercontent.com/raulmartinezdiaz81-oss/karaoke-tv/main/canciones.json";
 var ORIGIN="https://es.raul.karaoketv";
@@ -150,6 +158,7 @@ function save(){
 }
 function validateMatch(){
  var m=S.match;if(!m)return;
+ if(!m.id)m.id="m"+Date.now(); /* partida de antes: id para su historial nuevo */
  if(!m.players||!m.players.length||m.scores.length!==m.players.length||
     m.best.length!==m.players.length||m.turns.length!==m.players.length){S.match=null;return;}
  for(var i=0;i<m.players.length;i++)if(m.players[i]<0||m.players[i]>=S.players.length){S.match=null;return;}
@@ -187,10 +196,108 @@ function songCard(s,i,act){
 }
 function rankingLines(){
  if(!S.players.length)return '<p class="sub">Añade jugadores para empezar la partida.</p>';
- var sorted=S.players.slice().sort(function(a,b){return b.total-a.total;});
- return sorted.map(function(p,i){
-  return '<div class="rank">'+(i<3?MEDALS[i]:(i+1)+".")+" "+esc(p.avatar)+" "+esc(p.name)+" — "+p.total+" pts</div>";
+ var order=S.players.map(function(p,i){return i;})
+  .sort(function(a,b){return S.players[b].total-S.players[a].total;});
+ return order.map(function(idx,i){
+  var p=S.players[idx];
+  return '<button class="rankbtn" data-act="playerDetail" data-arg="'+idx+'">'
+   +(i<3?MEDALS[i]:(i+1)+".")+" "+esc(p.avatar)+" "+esc(p.name)+" — "+p.total+" pts"
+   +'<span class="s">Toca para ver sus canciones y puntos</span></button>';
  }).join("");
+}
+
+/* ---------- historial por jugador ----------
+   Cada canción cantada queda guardada en el aparato (jugador, canción,
+   puntos que sumó, estrellas, si fue dueto o partida). Lo cantado antes
+   de esta versión no quedó guardado canción a canción y NO se inventa:
+   el detalle lo dice en cristiano. */
+function starsFor(score){
+ return score>=8000?5:score>=6000?4:score>=4000?3:score>=2000?2:1;
+}
+function starsText(n){var t="";for(var i=0;i<n;i++)t+="⭐";return t;}
+function recordHistory(player,score,judgeScore,extra){
+ if(!player||!currentSong)return;
+ if(!player.history)player.history=[];
+ var e={songId:currentSong.id,title:currentSong.title,score:score,
+  stars:starsFor(judgeScore),when:Date.now()};
+ if(extra)for(var k in extra)e[k]=extra[k];
+ player.history.push(e);
+ if(player.history.length>200)player.history=player.history.slice(-200);
+}
+function playerEntries(p,matchId){
+ var h=(p&&p.history)||[];
+ if(matchId)return h.filter(function(e){return e.matchId===matchId;});
+ var since=p.resetAt||0;
+ return h.filter(function(e){return !since||e.when>since;});
+}
+function bestEntry(entries){
+ var best=null;
+ entries.forEach(function(e){if(!best||e.score>best.score)best=e;});
+ return best;
+}
+function fmtWhen(ts){
+ if(!ts)return "";
+ var d=new Date(ts);
+ function pad(n){return (n<10?"0":"")+n;}
+ return pad(d.getDate())+"/"+pad(d.getMonth()+1)+" "+pad(d.getHours())+":"+pad(d.getMinutes());
+}
+function historyHtml(entries){
+ if(!entries.length)return '<p class="sub">Todavía no hay canciones guardadas aquí.</p>';
+ return entries.slice().reverse().map(function(e){
+  var bits=[starsText(e.stars||starsFor(e.score))];
+  if(e.duetWith)bits.push("🎤🎤 dueto con "+esc(e.duetWith)+" (puntos repartidos)");
+  bits.push(e.matchId?"🎮 en partida":"🎵 turno libre");
+  if(e.voicePct>0)bits.push("voz el "+e.voicePct+"%"+(e.secs?" · "+e.secs+" s":""));
+  if(e.when)bits.push(fmtWhen(e.when));
+  return '<div class="histrow">'
+   +'<img src="https://i.ytimg.com/vi/'+esc(e.songId)+'/hqdefault.jpg" alt="">'
+   +'<span><span class="t">'+esc(e.title)+'</span>'
+   +'<div class="s">'+bits.join(" · ")+"</div></span>"
+   +'<span class="pts">'+e.score+" pts</span></div>";
+ }).join("");
+}
+function playerDetail(idx,fromMatch){
+ screen="playerDetail";stopMic();
+ var p=S.players[idx];if(!p){home();return;}
+ var m=S.match;
+ var pos=(fromMatch&&m)?m.players.indexOf(idx):-1;
+ var inMatch=pos>=0;
+ var entries=inMatch?playerEntries(p,m.id||"__sin-id__"):playerEntries(p,null);
+ var total=inMatch?m.scores[pos]:p.total;
+ var sung=inMatch?m.turns[pos]:p.turns;
+ var bestPts=inMatch?m.best[pos]:p.best;
+ var best=bestEntry(entries);
+ var missing=Math.max(0,sung-entries.length);
+ var bestHtml=best
+  ?'<p class="big">🌟 Su mejor canción: «'+esc(best.title)+'» — '+best.score+" pts "
+    +starsText(best.stars||starsFor(best.score))+"</p>"
+  :(bestPts>0?'<p class="big">🌟 Su mejor turno: '+bestPts+" pts</p>"
+             +'<p class="sub">De antes de esta versión no quedó guardado qué canción fue.</p>':"");
+ render('<h1>'+esc(p.avatar)+" "+esc(p.name)+"</h1>"
+  +'<p class="sub">'+(inMatch?"🎮 Detalle en esta partida":"🏆 Detalle en el ranking general")+"</p>"
+  +'<p class="big">🏆 Total: '+total+" pts · 🎤 "+sung
+  +(sung===1?" canción cantada":" canciones cantadas")+"</p>"
+  +bestHtml
+  +(missing>0?'<p class="warn">Hay '+missing
+    +(missing===1?" turno":" turnos")
+    +" que no están en esta lista: de antes de esta versión no quedaron guardados canción a canción, y no se inventan.</p>":"")
+  +"<h2>🎵 Sus canciones</h2>"+historyHtml(entries)
+  +'<div class="row">'
+  +(inMatch?btn("← Volver al ranking de la partida","b-amber","backMatch")
+           :btn("← Volver al ranking general","b-amber","backRanking"))
+  +(inMatch?btn("🏆 Ver su detalle general","b-purple","seeGeneral")
+           :(m&&m.players.indexOf(idx)>=0
+             ?btn("🎮 Ver su detalle en la partida","b-purple","seeMatch"):""))
+  +btn("🏠 Inicio","","home")+"</div>");
+ on("backMatch",matchRanking);
+ on("backRanking",ranking);
+ on("seeGeneral",function(){playerDetail(idx,false);});
+ on("seeMatch",function(){playerDetail(idx,true);});
+ on("home",home);
+}
+function resetGeneral(){
+ S.players.forEach(function(p){p.total=0;p.best=0;p.turns=0;p.resetAt=Date.now();});
+ S.turn=0;save();
 }
 function nextPlayer(){return S.players.length?S.players[S.turn%S.players.length]:null;}
 
@@ -249,7 +356,7 @@ function updateApp(){
  if(updatingApp)return;
  updatingApp=true;
  save(); /* estado a salvo antes de tocar nada */
- toast("🔄 Buscando actualización completa…");
+ toast("🔄 Reiniciando la aplicación y trayendo lo nuevo…");
  var stamp="?t="+Date.now();
  Promise.all([
   fetch(APP_URL+stamp,{cache:"no-store"}).then(function(r){
@@ -263,10 +370,12 @@ function updateApp(){
   var isNewer=versionNum(newVer)>versionNum(APP_VERSION);
   var changedSameVer=!isNewer&&versionNum(newVer)===versionNum(APP_VERSION)&&
    !!S.appHash&&S.appHash!==hash;
-  if(isNewer||changedSameVer){
-   /* Funciones nuevas: se aplica la página nueva aquí mismo. */
+  /* Reinicio sin salir: se aplica lo traído de GitHub aquí mismo, haya
+     versión nueva o sea la misma (reiniciar de verdad, no solo avisar). */
+  {
    S.appHash=hash;
    S.pendingUpdate={version:newVer||APP_VERSION,added:added,
+    updated:!!(isNewer||changedSameVer),
     mode:deviceMode||"",screen:screen,
     micWasRunning:!!(typeof phoneMic!=="undefined"&&phoneMic.running),
     code:(typeof phoneMic!=="undefined"&&phoneMic.code)||""};
@@ -277,15 +386,9 @@ function updateApp(){
    document.open();document.write(html);document.close();
    return;
   }
-  S.appHash=hash;save();
-  updatingApp=false;
-  if(screen==="home")home();
-  toast(added>0
-   ?("✅ Aplicación al día ("+APP_VERSION+") · 🎵 "+added+" canción(es) nueva(s)")
-   :("✅ Ya estás en la última versión ("+APP_VERSION+"), con todas las canciones"));
  }).catch(function(){
   updatingApp=false;
-  toast("Sin internet: no se pudo actualizar. Sigues con la "+APP_VERSION+" y tus canciones guardadas");
+  toast("Sin internet: no se pudo reiniciar trayendo lo nuevo. Sigues con la "+APP_VERSION+" y todo lo guardado");
  });
 }
 window.__karaokeUpdate={updateApp:updateApp,version:APP_VERSION,
@@ -321,14 +424,14 @@ function home(){
   +'<p class="note">Mantén pulsada una canción para borrarla</p></div>'
   +'<div class="col-side"><h2>🏆 Ranking general</h2>'+rankingLines()
   +(nxt?'<p class="sub"><b>🎤 Siguiente turno: '+esc(nxt.avatar)+" "+esc(nxt.name)+"</b></p>":"")
-  +btn("🔄 Actualizar aplicación y canciones","b-green","sync",true)
+  +btn("🔄 Reiniciar la aplicación y traer lo nuevo","b-green","sync",true)
   +btn("➕ Añadir canción (pegar enlace)","b-pink","addSong",true)
   +btn("👤 Añadir jugador","b-blue","addPlayer",true)
   +(deviceMode==="tv"?btn("📱 Usar el móvil como micrófono"+(remoteMicOn()?"  ✅ conectado":""),"b-purple","micSetup",true):"")
   +btn("🏆 Ranking general completo","b-amber","ranking",true)
   +btn("🔀 Cambiar de aparato (TV / móvil)","","deviceChoice",true)
   +(S.players.length?btn("↺ Reiniciar ranking general","","resetRanking",true):"")
-  +'<p class="ver">Versión '+APP_VERSION+' · con «Actualizar» se pone al día por completo (funciones y canciones), sin salir ni descargar nada</p>'
+  +'<p class="ver">Versión '+APP_VERSION+' · con «Reiniciar la aplicación y traer lo nuevo» se reinicia por dentro, sin salir, y trae funciones y canciones nuevas</p>'
   +"</div></div>");
  on("newMatch",openSetup);
  on("duetHome",function(){duetPickSong();});
@@ -341,7 +444,8 @@ function home(){
  on("addSong",addSong);
  on("addPlayer",function(){setup.returnToSetup=false;addPlayer();});
  on("ranking",ranking);
- on("resetRanking",function(){S.players.forEach(function(p){p.total=0;p.best=0;p.turns=0;});S.turn=0;save();home();});
+ on("playerDetail",function(arg){playerDetail(+arg,false);});
+ on("resetRanking",function(){resetGeneral();home();});
  /* mantener pulsado = borrar canción */
  app.querySelectorAll(".card").forEach(function(card){
   var timer=null;
@@ -434,7 +538,7 @@ function startMatch(){
  var idxs=[];
  if(setup.solo)idxs=[Math.max(0,Math.min(setup.soloIdx,S.players.length-1))];
  else S.players.forEach(function(p,i){if(setup.selected[i])idxs.push(i);});
- S.match={active:true,finished:false,solo:setup.solo,duet:!!setup.duet,random:setup.random,
+ S.match={id:"m"+Date.now(),active:true,finished:false,solo:setup.solo,duet:!!setup.duet,random:setup.random,
   songsEach:setup.songsEach,turn:0,players:idxs,
   scores:idxs.map(function(){return 0;}),best:idxs.map(function(){return 0;}),
   turns:idxs.map(function(){return 0;}),queue:[]};
@@ -514,10 +618,11 @@ function matchRanking(){
  var m=S.match;if(!m){home();return;}
  var cards=matchOrder().map(function(pos,i){
   var p=S.players[m.players[pos]];
-  return '<div class="card '+(i===0?"c4":"c"+(i%6))+'" tabindex="0"><span>'
+  return '<button class="card '+(i===0?"c4":"c"+(i%6))+'" data-act="matchPlayerDetail" data-arg="'+m.players[pos]+'"><span>'
    +'<span class="t">'+(i<3?MEDALS[i]:(i+1)+".")+" "+esc(p.avatar)+" "+esc(p.name)+"</span>"
-   +'<div class="s">'+m.scores[pos]+" pts · mejor canción "+m.best[pos]+" · "+m.turns[pos]+" cantadas</div>"
-   +"</span></div>";}).join("");
+   +'<div class="s">'+m.scores[pos]+" pts · mejor canción "+m.best[pos]+" · "+m.turns[pos]
+   +' cantadas · toca para ver sus canciones</div>'
+   +"</span></button>";}).join("");
  render('<h1>🏆 '+(m.finished?"Ranking de la partida":"Así va la partida")+"</h1>"
   +'<p class="sub">'+(m.solo?"Un solo cantante":m.duet?"🎤🎤 Dueto: un solo móvil de juez, puntos repartidos":"Competitivo")+" · "+matchTotal()
   +" canciones · puntos nuevos de esta partida</p>"+cards
@@ -529,6 +634,8 @@ function matchRanking(){
  on("continueMatch",nextMatchTurn);
  on("newMatch",openSetup);
  on("home",home);
+ on("matchPlayerDetail",function(arg){playerDetail(+arg,true);});
+ on("playerDetail",function(arg){playerDetail(+arg,false);});
 }
 function addSong(){
  screen="addSong";stopMic();
@@ -573,7 +680,7 @@ function addPlayer(){
  on("savePlayer",function(){
   var n=document.getElementById("name").value.trim();
   if(!n){toast("Pon un nombre");return;}
-  S.players.push({name:n,avatar:AV[avatarPick],total:0,best:0,turns:0});
+  S.players.push({name:n,avatar:AV[avatarPick],total:0,best:0,turns:0,history:[]});
   avatarPick=(avatarPick+1)%AV.length;save();
   if(setup.returnToSetup){setup.returnToSetup=false;
    if(setup.solo)setup.soloIdx=S.players.length-1;else setup.selected[S.players.length-1]=true;
@@ -646,20 +753,24 @@ function choosePlayer(s){
 }
 function ranking(){
  screen="ranking";stopMic();
- var sorted=S.players.slice().sort(function(a,b){return b.total-a.total;});
- var cards=sorted.length?sorted.map(function(p,i){
-  return '<div class="card '+(i===0?"c4":"c"+(i%6))+'" tabindex="0"><span>'
+ var order=S.players.map(function(p,i){return i;})
+  .sort(function(a,b){return S.players[b].total-S.players[a].total;});
+ var cards=order.length?order.map(function(idx,i){
+  var p=S.players[idx];
+  return '<button class="card '+(i===0?"c4":"c"+(i%6))+'" data-act="playerDetail" data-arg="'+idx+'"><span>'
    +'<span class="t">'+(i<3?MEDALS[i]:(i+1)+".")+" "+esc(p.avatar)+" "+esc(p.name)+"</span>"
-   +'<div class="s">'+p.total+" pts · mejor turno "+p.best+" · "+p.turns+" turnos</div></span></div>";
+   +'<div class="s">'+p.total+" pts · mejor turno "+p.best+" · "+p.turns
+   +' turnos · toca para ver sus canciones</div></span></button>';
  }).join(""):'<p class="sub">Todavía no hay jugadores.</p>';
  render('<h1>🏆 Ranking general</h1>'
-  +'<p class="sub">Suma los puntos de todas las partidas y turnos libres.</p>'+cards
+  +'<p class="sub">Suma los puntos de todas las partidas y turnos libres. Toca un jugador para ver qué canciones ha cantado y los puntos de cada una.</p>'+cards
   +'<div class="row">'+btn("🎤 Seguir cantando","b-pink","home")
   +(S.match?btn(S.match.finished?"🏆 Ranking de la partida":"🏆 Así va la partida","b-purple","matchRanking"):"")
   +btn("↺ Reiniciar ranking general","","reset")+"</div>");
  on("home",home);
  on("matchRanking",matchRanking);
- on("reset",function(){S.players.forEach(function(p){p.total=0;p.best=0;p.turns=0;});S.turn=0;save();ranking();});
+ on("playerDetail",function(arg){playerDetail(+arg,false);});
+ on("reset",function(){resetGeneral();ranking();});
 }
 
 
@@ -1179,6 +1290,9 @@ function applyScore(score,voicePct,secs){
   lastSplit=duet.map(function(p,i){return{player:p,score:shares[i]};});
   duet.forEach(function(p,i){
    p.total+=shares[i];p.best=Math.max(p.best,shares[i]);p.turns++;
+   recordHistory(p,shares[i],score,{duetWith:duet[1-i].name,
+    matchId:(inMatchTurn&&S.match&&S.match.id)||null,
+    voicePct:voicePct,secs:secs});
    if(inMatchTurn&&S.match){
     var pos=S.match.players.indexOf(currentDuet[i]);
     if(pos>=0){S.match.scores[pos]+=shares[i];
@@ -1189,6 +1303,9 @@ function applyScore(score,voicePct,secs){
   currentPlayer.total+=score;
   currentPlayer.best=Math.max(currentPlayer.best,score);
   currentPlayer.turns++;
+  recordHistory(currentPlayer,score,score,{
+   matchId:(inMatchTurn&&S.match&&S.match.id)||null,
+   voicePct:voicePct,secs:secs});
   if(inMatchTurn&&S.match){
    var pos2=matchPos(),m2=S.match;
    m2.scores[pos2]+=score;m2.best[pos2]=Math.max(m2.best[pos2],score);m2.turns[pos2]++;
@@ -1208,7 +1325,7 @@ function applyScore(score,voicePct,secs){
 function result(){
  screen="result";stopMic();
  var score=lastScore;
- var stars=score>=8000?"⭐⭐⭐⭐⭐":score>=6000?"⭐⭐⭐⭐":score>=4000?"⭐⭐⭐":score>=2000?"⭐⭐":"⭐";
+ var stars=starsText(starsFor(score));
  var verdict=score>=8000?"🔥 ¡Actuación de estrella!":score>=6000?"🌟 ¡Muy bien cantado!":
   score>=4000?"🎶 ¡Buen turno!":score>=2000?"👏 ¡A seguir practicando!":"😄 ¡Lo importante es reírse!";
  var extra=lastVoicePct>0?("<br>Voz presente el "+lastVoicePct+"% del tiempo · "+lastSecs+" segundos"):"";
@@ -1273,7 +1390,7 @@ function deviceChoice(){
   +'<span class="s">Pone la canción, el sonómetro y el ranking</span></button>'
   +'<button class="choice c1" data-act="choosePhone">📱 Este es el móvil'
   +'<span class="s">Cantar en el móvil o hacer de micrófono de la TV</span></button>'
-  +btn("🔄 Actualizar aplicación y canciones ("+APP_VERSION+")","b-green","updateApp",true));
+  +btn("🔄 Reiniciar la aplicación y traer lo nuevo ("+APP_VERSION+")","b-green","updateApp",true));
  on("chooseTv",function(){
   deviceMode="tv";startRemoteListener();home();syncSongs(false);});
  on("choosePhone",phoneChoice);
@@ -1287,7 +1404,7 @@ function phoneChoice(){
   +'<span class="s">Cantar aquí, en el móvil, con partidas y ranking</span></button>'
   +'<button class="choice c3" data-act="phoneMicro">🎙️ Micro de la TV'
   +'<span class="s">El móvil escucha y el sonómetro y los puntos salen en la TV, a la vez que la canción</span></button>'
-  +btn("🔄 Actualizar aplicación y canciones ("+APP_VERSION+")","b-green","updateApp",true)
+  +btn("🔄 Reiniciar la aplicación y traer lo nuevo ("+APP_VERSION+")","b-green","updateApp",true)
   +btn("← Volver","","deviceChoice",true));
  on("phoneKaraoke",function(){
   deviceMode="phone-karaoke";home();syncSongs(false);});
@@ -1538,7 +1655,7 @@ function phoneMicScreen(codeFromQr){
   +btn("🔗 Conectar con la TV","b-blue","connect",true)
   +'<p id="phoneStatus" class="warn">Sin conectar todavía.</p>'
   +'<div id="phoneMicBox"></div>'
-  +btn("🔄 Actualizar aplicación y canciones ("+APP_VERSION+")","b-green","updateApp",true)
+  +btn("🔄 Reiniciar la aplicación y traer lo nuevo ("+APP_VERSION+")","b-green","updateApp",true)
   +btn("← Volver","","back",true));
  on("connect",function(){
   var c=document.getElementById("micCode").value.trim().toUpperCase();
@@ -1756,7 +1873,8 @@ if(pending&&pending.mode==="tv"){
 }else if(microParam.length>=4)phoneMicScreen(microParam);
 else deviceChoice();
 if(pending)setTimeout(function(){
- toast("✅ Aplicación actualizada a la "+(pending.version||APP_VERSION)
+ toast((pending.updated?"✅ Aplicación actualizada a la ":"🔄 Aplicación reiniciada (ya estaba al día, ")
+  +(pending.version||APP_VERSION)+(pending.updated?"":")")
   +(pending.added>0?(" · 🎵 "+pending.added+" canción(es) nueva(s)"):"")
   +(pending.micWasRunning?" · vuelve a activar el micrófono":""));
 },600);
