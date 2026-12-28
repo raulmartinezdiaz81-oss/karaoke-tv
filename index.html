@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Karaoke</title>
-<!-- Karaoke web v6 · se actualiza sola desde GitHub (repo karaoke-tv) -->
+<!-- Karaoke web v7 · se actualiza sola desde GitHub (repo karaoke-tv) · móvil como micrófono de la TV -->
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;min-height:100%}
@@ -46,6 +46,13 @@ input::placeholder{color:#c4b5fd}
  border:2px solid #ffd400;border-radius:14px;padding:14px 22px;font-size:19px;font-weight:700;
  display:none;z-index:9;max-width:92vw;text-align:center}
 .ver{color:#c4b5fd;font-size:14px;margin-top:16px}
+.choice{display:block;width:calc(100% - 12px);text-align:left;font-size:30px;padding:28px 26px;margin:14px 6px;border-radius:22px}
+.choice .s{display:block;font-size:19px;font-weight:400;color:#ede9fe;margin-top:8px}
+.code{font-size:64px;font-weight:900;letter-spacing:10px;color:#ffd400;margin:10px 0}
+.qr{background:#fff;border-radius:16px;padding:12px;display:inline-block;margin:10px 0}
+.qr img{display:block;width:260px;height:260px}
+.url{font-size:20px;font-weight:700;word-break:break-all;color:#fbcfe8}
+.ok{color:#4ade80;font-weight:800;font-size:22px}
 @media (max-width:719px){
  #app{padding:14px}h1{font-size:34px}h2{font-size:24px}
  button{font-size:18px;width:calc(100% - 12px)}
@@ -70,7 +77,12 @@ var bridge=(typeof Android!=="undefined")?Android:null;
 
 /* ---------- estado ---------- */
 function defaultState(){return{songs:[{id:"8k0Vm-Z1l7I",title:"Estopa - Como Camarón (karaoke)"}],
- players:[],turn:0,match:null};}
+ players:[],turn:0,match:null,micCode:""};}
+function newMicCode(){
+ var abc="ABCDEFGHJKMNPQRSTUVWXYZ23456789",c="";
+ for(var i=0;i<6;i++)c+=abc.charAt(Math.floor(Math.random()*abc.length));
+ return c;
+}
 var S=defaultState();
 function loadState(){
  var raw=null;
@@ -78,6 +90,7 @@ function loadState(){
  if(raw){try{var p=JSON.parse(raw);if(p&&p.songs&&p.players)S=p;}catch(e){}}
  if(!S.songs||!S.songs.length)S.songs=defaultState().songs;
  if(!S.players)S.players=[];if(typeof S.turn!=="number")S.turn=0;
+ if(!S.micCode||S.micCode.length<4){S.micCode=newMicCode();save();}
  validateMatch();
 }
 function save(){
@@ -167,7 +180,9 @@ function home(){
   +btn("🔄 Actualizar canciones","b-green","sync",true)
   +btn("➕ Añadir canción (pegar enlace)","b-pink","addSong",true)
   +btn("👤 Añadir jugador","b-blue","addPlayer",true)
+  +(deviceMode==="tv"?btn("📱 Usar el móvil como micrófono"+(remoteMicOn()?"  ✅ conectado":""),"b-purple","micSetup",true):"")
   +btn("🏆 Ranking general completo","b-amber","ranking",true)
+  +btn("🔀 Cambiar de aparato (TV / móvil)","","deviceChoice",true)
   +(S.players.length?btn("↺ Reiniciar ranking general","","resetRanking",true):"")
   +'<p class="ver">Aplicación actualizada sola desde GitHub · las canciones que pases por WhatsApp aparecen aquí</p>'
   +"</div></div>");
@@ -176,6 +191,8 @@ function home(){
  on("matchRanking",matchRanking);
  on("freeSing",function(id){var s=findSong(id);if(s)choosePlayer(s);});
  on("sync",function(){syncSongs(true);});
+ on("micSetup",micSetup);
+ on("deviceChoice",deviceChoice);
  on("addSong",addSong);
  on("addPlayer",function(){setup.returnToSetup=false;addPlayer();});
  on("ranking",ranking);
@@ -451,7 +468,7 @@ function sing(){
   +'<div class="meter"><div id="meterFill"></div></div>'
   +'<p class="sub" id="levelText">Escuchando tu voz…</p>'
   +'<p class="big" id="verdict">¡Canta con ganas! 🎶</p>'
-  +'<p class="note">El karaoke Bluetooth se conecta a la TV o al móvil; la app escucha por el micrófono del dispositivo o del mando.</p>'
+  +'<p class="note" id="micNote"></p>'
   +btn("🏁 Terminar turno","b-pink","finish",true)
   +btn("▶ Abrir en YouTube","","openYt",true)
   +btn(inMatchTurn?"✖ Salir sin puntuar":"✖ Cancelar","b-dark","cancel",true)
@@ -460,10 +477,23 @@ function sing(){
  on("openYt",function(){
   if(bridge&&bridge.openYouTube)bridge.openYouTube(currentSong.id);
   else window.open("https://youtu.be/"+currentSong.id,"_blank");});
- on("cancel",function(){stopMic();
+ on("cancel",function(){stopMic();remoteStop();
   if(inMatchTurn){inMatchTurn=false;nextMatchTurn();}else home();});
- startMic();
+ /* Si el móvil está conectado como micrófono, el sonómetro y la puntuación
+    vienen de él, sincronizados con esta canción. Si no, micrófono local. */
+ if(deviceMode==="tv"&&remoteMicOn()){
+  remote.baseScore=0;remote.baseVoiced=0;remote.baseTotal=0;
+  remoteStartTurn();
+  micNote("📱 Micrófono del móvil conectado: canta hacia el móvil, los puntos llegan aquí a la vez que la canción.");
+ }else{
+  remote.active=false;
+  micNote(deviceMode==="tv"
+   ?"Escuchando por el micrófono de la TV o del mando. Si conectas el móvil como micrófono (botón en el inicio), el sonómetro pasará a escuchar desde él."
+   :"La app escucha por el micrófono de este dispositivo.");
+  startMic();
+ }
 }
+function micNote(t){var el=document.getElementById("micNote");if(el)el.textContent=t;}
 function micUi(level,score,voiced){
  var fill=document.getElementById("meterFill");if(!fill)return;
  fill.style.width=Math.max(0,Math.min(100,level))+"%";
@@ -529,7 +559,7 @@ function finishTurn(){
  var score=Math.min(10000,Math.floor(mic.score));
  var secs=Math.max(1,Math.round((Date.now()-mic.start)/1000));
  var voicePct=mic.totalMs>0?Math.round(100*mic.voicedMs/mic.totalMs):0;
- stopMic();
+ stopMic();remoteStop();
  if(score<50){applause();return;}
  applyScore(score,voicePct,secs);
 }
@@ -603,6 +633,425 @@ function result(){
  on("ranking",ranking);
 }
 
+/* ---------- TV o móvil: al abrir pregunta, y cada uno hace su función ----------
+   TV: pone la canción, el sonómetro y el ranking.
+   Móvil: a elegir, karaoke (cantar en el móvil) o micro (micrófono de la TV).
+   Como micro, el móvil escucha con su micrófono y manda a la TV solo el
+   nivel y los puntos (nunca la voz), sincronizados con la canción: la TV
+   avisa al empezar cada turno y el móvil pone su contador a cero. */
+var PAGE_URL="https://raulmartinezdiaz81-oss.github.io/karaoke-tv/";
+var deviceMode=null; /* tv | phone-karaoke | phone-mic */
+var BROKERS=["wss://broker.emqx.io:8084/mqtt",
+             "wss://broker.hivemq.com:8884/mqtt",
+             "wss://test.mosquitto.org:8081/mqtt"];
+
+function deviceChoice(){
+ screen="device";stopMic();stopPhoneMic();
+ render('<h1>🎤 Karaoke</h1>'
+  +'<p class="sub">¿Dónde estás?</p>'
+  +'<button class="choice c2" data-act="chooseTv" data-focus>📺 Esta es la TV'
+  +'<span class="s">Pone la canción, el sonómetro y el ranking</span></button>'
+  +'<button class="choice c1" data-act="choosePhone">📱 Este es el móvil'
+  +'<span class="s">Cantar en el móvil o hacer de micrófono de la TV</span></button>');
+ on("chooseTv",function(){
+  deviceMode="tv";startRemoteListener();home();syncSongs(false);});
+ on("choosePhone",phoneChoice);
+}
+function phoneChoice(){
+ screen="phoneChoice";stopMic();stopPhoneMic();
+ render('<h1>📱 Móvil</h1>'
+  +'<p class="sub">¿Qué quieres hacer con el móvil?</p>'
+  +'<button class="choice c1" data-act="phoneKaraoke" data-focus>🎤 Karaoke'
+  +'<span class="s">Cantar aquí, en el móvil, con partidas y ranking</span></button>'
+  +'<button class="choice c3" data-act="phoneMicro">🎙️ Micro de la TV'
+  +'<span class="s">El móvil escucha y el sonómetro y los puntos salen en la TV, a la vez que la canción</span></button>'
+  +btn("← Volver","","deviceChoice",true));
+ on("phoneKaraoke",function(){
+  deviceMode="phone-karaoke";home();syncSongs(false);});
+ on("phoneMicro",function(){phoneMicScreen("");});
+ on("deviceChoice",deviceChoice);
+}
+
+/* ---------- mensajería en tiempo real móvil <-> TV (MQTT por WebSocket) ----------
+   Solo viajan números (nivel y puntos) y avisos de turno, nunca la voz. */
+function utf8Bytes(s){
+ if(window.TextEncoder)return new TextEncoder().encode(s);
+ var u=unescape(encodeURIComponent(s)),out=new Uint8Array(u.length);
+ for(var i=0;i<u.length;i++)out[i]=u.charCodeAt(i);
+ return out;
+}
+function utf8Text(b){
+ if(window.TextDecoder)return new TextDecoder().decode(b);
+ var s="";for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);
+ return decodeURIComponent(escape(s));
+}
+function mqttStr(s){var b=utf8Bytes(s),out=new Uint8Array(b.length+2);
+ out[0]=(b.length>>8)&255;out[1]=b.length&255;out.set(b,2);return out;}
+function mqttPacket(type,body){
+ var len=body.length,head=[type];
+ do{var d=len%128;len=Math.floor(len/128);if(len>0)d|=128;head.push(d);}while(len>0);
+ var out=new Uint8Array(head.length+body.length);
+ out.set(head,0);out.set(body,head.length);return out;
+}
+function joinBytes(parts){
+ var n=0,i;for(i=0;i<parts.length;i++)n+=parts[i].length;
+ var out=new Uint8Array(n),o=0;
+ for(i=0;i<parts.length;i++){out.set(parts[i],o);o+=parts[i].length;}
+ return out;
+}
+function Mqtt(onMsg,onStatus){
+ this.onMsg=onMsg;this.onStatus=onStatus||function(){};
+ this.ws=null;this.buf=new Uint8Array(0);
+ this.connected=false;this.brokerIdx=0;this.closed=false;
+ this.subs=[];this.outbox=[];this.pingTimer=null;this.reTimer=null;
+ this.wasConnected=false;this.pktId=1;
+}
+Mqtt.prototype.connect=function(){
+ if(this.closed)return;
+ var self=this;
+ try{this.ws=new WebSocket(BROKERS[this.brokerIdx],"mqtt");}
+ catch(e){this.scheduleReconnect(true);return;}
+ this.ws.binaryType="arraybuffer";
+ this.wasConnected=false;
+ this.ws.onopen=function(){
+  var id="karaoke-"+Math.random().toString(36).slice(2,10);
+  var body=joinBytes([mqttStr("MQTT"),new Uint8Array([4,2,0,60]),mqttStr(id)]);
+  self.ws.send(mqttPacket(0x10,body));
+ };
+ this.ws.onmessage=function(ev){self.feed(new Uint8Array(ev.data));};
+ this.ws.onerror=function(){try{self.ws.close();}catch(e){}};
+ this.ws.onclose=function(){
+  var was=self.wasConnected;
+  self.connected=false;self.wasConnected=false;
+  try{self.onStatus(false);}catch(e){}
+  if(self.pingTimer){clearInterval(self.pingTimer);self.pingTimer=null;}
+  self.scheduleReconnect(!was);
+ };
+};
+Mqtt.prototype.scheduleReconnect=function(rotate){
+ if(this.closed||this.reTimer)return;
+ if(rotate)this.brokerIdx=(this.brokerIdx+1)%BROKERS.length;
+ var self=this;
+ this.reTimer=setTimeout(function(){self.reTimer=null;self.connect();},2500);
+};
+Mqtt.prototype.feed=function(data){
+ var buf=new Uint8Array(this.buf.length+data.length);
+ buf.set(this.buf,0);buf.set(data,this.buf.length);this.buf=buf;
+ while(this.buf.length>=2){
+  var i=1,mult=1,len=0,d;
+  do{if(i>=this.buf.length)return;d=this.buf[i++];len+=(d&127)*mult;mult*=128;}while(d&128);
+  if(this.buf.length<i+len)return;
+  var pkt=this.buf.slice(0,i+len);
+  this.buf=this.buf.slice(i+len);
+  var type=pkt[0]>>4,body=pkt.slice(i);
+  if(type===2){ /* CONNACK */
+   this.connected=true;this.wasConnected=true;
+   try{this.onStatus(true);}catch(e){}
+   var self=this;
+   this.subs.forEach(function(t){self.sendSubscribe(t);});
+   var queued=this.outbox;this.outbox=[];
+   queued.forEach(function(q){self.publish(q[0],q[1]);});
+   if(this.pingTimer)clearInterval(this.pingTimer);
+   this.pingTimer=setInterval(function(){
+    if(self.connected)try{self.ws.send(new Uint8Array([0xC0,0]));}catch(e){}
+   },30000);
+  }else if(type===3&&body.length>=2){ /* PUBLISH */
+   var tl=(body[0]<<8)|body[1];
+   if(body.length>=2+tl){
+    var topic=utf8Text(body.slice(2,2+tl));
+    var payload=utf8Text(body.slice(2+tl));
+    try{this.onMsg(topic,payload);}catch(e){}
+   }
+  }
+ }
+};
+Mqtt.prototype.sendSubscribe=function(topic){
+ if(!this.connected)return;
+ var id=this.pktId=(this.pktId%60000)+1;
+ var body=joinBytes([new Uint8Array([(id>>8)&255,id&255]),mqttStr(topic),new Uint8Array([0])]);
+ try{this.ws.send(mqttPacket(0x82,body));}catch(e){}
+};
+Mqtt.prototype.subscribe=function(topic){
+ if(this.subs.indexOf(topic)<0)this.subs.push(topic);
+ this.sendSubscribe(topic);
+};
+Mqtt.prototype.publish=function(topic,payload,queue){
+ if(!this.connected){
+  if(queue&&this.outbox.length<20)this.outbox.push([topic,payload]);
+  return;
+ }
+ var body=joinBytes([mqttStr(topic),utf8Bytes(payload)]);
+ try{this.ws.send(mqttPacket(0x30,body));}catch(e){}
+};
+Mqtt.prototype.close=function(){
+ this.closed=true;
+ if(this.reTimer){clearTimeout(this.reTimer);this.reTimer=null;}
+ if(this.pingTimer){clearInterval(this.pingTimer);this.pingTimer=null;}
+ if(this.ws)try{this.ws.close();}catch(e){}
+ this.connected=false;
+};
+
+/* ---------- TV: escuchar el micrófono del móvil ---------- */
+var remote={client:null,lastSeen:0,micOn:false,session:"",active:false,
+ turnId:0,baseScore:0,baseVoiced:0,baseTotal:0,heartbeat:null};
+function micTopic(){return "karaoke-raul/"+S.micCode+"/mic";}
+function ctrlTopic(){return "karaoke-raul/"+S.micCode+"/ctrl";}
+function remoteFresh(){return Date.now()-remote.lastSeen<5000;}
+function remoteMicOn(){return remote.micOn&&remoteFresh();}
+function startRemoteListener(){
+ if(remote.client)return;
+ remote.client=new Mqtt(function(topic,payload){
+  var msg;try{msg=JSON.parse(payload);}catch(e){return;}
+  remote.lastSeen=Date.now();
+  if(msg.t==="hello"){
+   /* Responder al móvil para que vea la TV conectada al momento. */
+   if(remote.client)remote.client.publish(ctrlTopic(),JSON.stringify({t:"tv"}));
+   var wasOn=remoteMicOn();
+   remote.micOn=!!msg.micOn;
+   if(msg.micOn&&msg.session&&msg.session!==remote.session){
+    remote.session=msg.session;
+    if(screen==="sing")remoteTakeOver();
+    else if(!wasOn)toast("📱 Móvil conectado como micrófono");
+   }
+   if(screen==="micSetup")micSetupStatus();
+   if(screen==="home"&&remote.micOn&&!wasOn)home();
+  }else if(msg.t==="m"){
+   if(screen!=="sing")return;
+   if(!remote.active){remoteTakeOver();return;}
+   if(msg.turn!==remote.turnId)return; /* métricas de otro turno: fuera */
+   mic.level=msg.level||0;
+   mic.score=remote.baseScore+(msg.score||0);
+   mic.voicedMs=remote.baseVoiced+(msg.voicedMs||0);
+   mic.totalMs=remote.baseTotal+(msg.totalMs||0);
+   micUi(mic.level,mic.score,!!msg.voiced);
+  }
+ },function(){
+  /* Al conectar, avisar a la TV (latido) para que el móvil la vea enseguida. */
+  if(remote.client)remote.client.publish(ctrlTopic(),JSON.stringify({t:"tv"}));
+  if(screen==="micSetup")micSetupStatus();
+ });
+ remote.client.subscribe(micTopic());
+ remote.client.connect();
+ if(remote.heartbeat)clearInterval(remote.heartbeat);
+ remote.heartbeat=setInterval(function(){
+  if(remote.client)remote.client.publish(ctrlTopic(),JSON.stringify({t:"tv"}));
+  if(screen==="micSetup")micSetupStatus();
+ },4000);
+}
+/* El móvil pasa a ser el micrófono en mitad de la canción, sin perder puntos. */
+function remoteTakeOver(){
+ if(screen!=="sing")return;
+ stopMic(); /* para el micrófono local de la TV */
+ remote.baseScore=mic.score;remote.baseVoiced=mic.voicedMs;remote.baseTotal=mic.totalMs;
+ remoteStartTurn();
+ micNote("📱 Micrófono del móvil conectado: canta hacia el móvil, los puntos llegan aquí a la vez que la canción.");
+ toast("📱 Sonómetro desde el móvil");
+}
+function remoteStartTurn(){
+ remote.active=true;
+ remote.turnId=Date.now();
+ if(remote.client)remote.client.publish(ctrlTopic(),JSON.stringify({
+  t:"start",turn:remote.turnId,
+  song:currentSong?currentSong.title:"",
+  player:currentPlayer?currentPlayer.name:""}),true);
+}
+function remoteStop(){
+ if(remote.active&&remote.client)
+  remote.client.publish(ctrlTopic(),JSON.stringify({t:"stop",turn:remote.turnId}),true);
+ remote.active=false;
+}
+function micSetup(){
+ screen="micSetup";stopMic();startRemoteListener();
+ var url=PAGE_URL+"?micro="+S.micCode;
+ var qr="https://api.qrserver.com/v1/create-qr-code/?size=260x260&data="+encodeURIComponent(url);
+ render('<h1>📱 Móvil como micrófono</h1>'
+  +'<p class="sub">En el móvil, escanea este código con la cámara. O abre la aplicación y elige '
+  +'<b>Móvil → 🎙️ Micro de la TV</b> e introduce este código:</p>'
+  +'<div class="center"><div class="code">'+esc(S.micCode)+'</div>'
+  +'<div class="qr"><img src="'+qr+'" alt="Código QR" onerror="this.parentNode.style.display=\'none\'"></div>'
+  +'<p class="url">'+esc(url)+'</p>'
+  +'<p id="micStatus"></p></div>'
+  +'<p class="note">El móvil escucha con su micrófono y manda aquí solo el nivel y los puntos, '
+  +'sincronizados con la canción. Tu voz no se graba ni viaja. Deja el móvil cerca de quien canta '
+  +'y la pantalla encendida.</p>'
+  +'<div class="row">'+btn("← Volver","b-pink","home")
+  +btn("🔁 Código nuevo","","newCode")+"</div>");
+ on("home",home);
+ on("newCode",function(){
+  S.micCode=newMicCode();save();
+  if(remote.client){remote.client.close();remote.client=null;}
+  remote.lastSeen=0;remote.micOn=false;remote.session="";
+  micSetup();});
+ micSetupStatus();
+}
+function micSetupStatus(){
+ var el=document.getElementById("micStatus");if(!el)return;
+ if(remoteMicOn())el.innerHTML='<span class="ok">✅ Móvil conectado y escuchando. Ya podéis cantar.</span>';
+ else if(remoteFresh())el.innerHTML='<span class="warn">📱 Móvil conectado: falta que active el micrófono.</span>';
+ else el.innerHTML='<span class="warn">⏳ Esperando al móvil…</span>';
+}
+
+/* ---------- móvil: hacer de micrófono de la TV ---------- */
+var phoneMic={client:null,code:"",stream:null,ctx:null,raf:0,running:false,
+ score:0,level:0,voicedMs:0,totalMs:0,lastSent:0,lastHello:0,lastTv:0,
+ singing:false,turn:0,song:"",player:"",session:"",wake:null};
+function phoneMicScreen(codeFromQr){
+ deviceMode="phone-mic";screen="phoneMic";stopMic();
+ var saved="";
+ try{saved=localStorage.getItem("karaoke-phone-code")||"";}catch(e){}
+ phoneMic.code=(codeFromQr||saved||"").toUpperCase();
+ render('<h1>🎙️ Micro de la TV</h1>'
+  +'<p class="sub">Este móvil escucha y el sonómetro y los puntos salen en la TV, '
+  +'a la vez que la canción. Tu voz no se graba ni viaja: solo el nivel y los puntos.</p>'
+  +'<p class="sub">Código que sale en la TV:</p>'
+  +'<input id="micCode" placeholder="ABC123" maxlength="8" value="'+esc(phoneMic.code)+'" '
+  +'style="text-transform:uppercase;text-align:center;font-size:34px;letter-spacing:6px">'
+  +btn("🔗 Conectar con la TV","b-blue","connect",true)
+  +'<p id="phoneStatus" class="warn">Sin conectar todavía.</p>'
+  +'<div id="phoneMicBox"></div>'
+  +btn("← Volver","","back",true));
+ on("connect",function(){
+  var c=document.getElementById("micCode").value.trim().toUpperCase();
+  if(c.length<4){toast("Introduce el código que sale en la TV");return;}
+  phoneMic.code=c;
+  try{localStorage.setItem("karaoke-phone-code",c);}catch(e){}
+  phoneMicConnect();
+ });
+ on("back",function(){stopPhoneMic();phoneChoice();});
+ if(phoneMic.code.length>=4)phoneMicConnect();
+}
+function phoneMicConnect(){
+ if(phoneMic.client)phoneMic.client.close();
+ phoneMic.lastTv=0;
+ phoneMic.client=new Mqtt(function(topic,payload){
+  var msg;try{msg=JSON.parse(payload);}catch(e){return;}
+  phoneMic.lastTv=Date.now();
+  if(msg.t==="start"){
+   phoneMic.singing=true;phoneMic.turn=msg.turn||0;
+   phoneMic.song=msg.song||"";phoneMic.player=msg.player||"";
+   phoneMic.score=0;phoneMic.voicedMs=0;phoneMic.totalMs=0;
+   phoneMicUi();
+  }else if(msg.t==="stop"){
+   phoneMic.singing=false;phoneMicUi();
+  }
+  phoneMicStatus();
+ },function(){phoneMicStatus();phoneMicHello();});
+ phoneMic.client.subscribe("karaoke-raul/"+phoneMic.code+"/ctrl");
+ phoneMic.client.connect();
+ phoneMicStatus();
+ phoneMicHello();
+ if(phoneMic.helloTimer)clearInterval(phoneMic.helloTimer);
+ phoneMic.helloTimer=setInterval(function(){
+  phoneMicHello();phoneMicStatus();
+ },3000);
+ var box=document.getElementById("phoneMicBox");
+ if(box&&!phoneMic.running){
+  box.innerHTML=btn("🎤 Activar el micrófono","b-pink","startPhoneMic",true)
+   +'<p class="note">Al activarlo, el navegador te pedirá permiso de micrófono. '
+   +'Deja esta pantalla abierta y el móvil cerca de quien canta.</p>';
+  on("startPhoneMic",startPhoneMic);
+ }
+}
+function phoneMicHello(){
+ if(!phoneMic.client||!phoneMic.code)return;
+ phoneMic.client.publish("karaoke-raul/"+phoneMic.code+"/mic",JSON.stringify({
+  t:"hello",micOn:phoneMic.running,session:phoneMic.session}));
+}
+function phoneMicStatus(){
+ var el=document.getElementById("phoneStatus");if(!el)return;
+ if(!phoneMic.client||!phoneMic.client.connected)
+  el.innerHTML='<span class="warn">⏳ Conectando… comprueba que el móvil tiene internet.</span>';
+ else if(Date.now()-phoneMic.lastTv<9000)
+  el.innerHTML='<span class="ok">✅ TV conectada (código '+esc(phoneMic.code)+').</span>';
+ else
+  el.innerHTML='<span class="warn">⏳ Buscando la TV con el código '+esc(phoneMic.code)
+   +'… abre la aplicación en la TV y elige «Esta es la TV».</span>';
+}
+function startPhoneMic(){
+ if(phoneMic.running)return;
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+  toast("Este navegador no deja usar el micrófono. Abre el enlace del QR en Chrome.");
+  return;
+ }
+ navigator.mediaDevices.getUserMedia({audio:{
+   echoCancellation:true,noiseSuppression:false,autoGainControl:false}})
+ .then(function(stream){
+  phoneMic.stream=stream;phoneMic.running=true;
+  phoneMic.session=Math.random().toString(36).slice(2,10);
+  phoneMic.score=0;phoneMic.voicedMs=0;phoneMic.totalMs=0;
+  try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(w){
+   phoneMic.wake=w;}).catch(function(){});}catch(e){}
+  var box=document.getElementById("phoneMicBox");
+  if(box){
+   box.innerHTML='<h2>🔊 Sonómetro (también sale en la TV)</h2>'
+    +'<div class="meter"><div id="phoneMeter"></div></div>'
+    +'<p class="score" id="phoneScore">⭐ 0</p>'
+    +'<p class="big" id="phoneSong">Esperando a que empiece la canción en la TV…</p>'
+    +btn("⏹ Parar el micrófono","b-dark","stopPhoneMicBtn",true);
+   on("stopPhoneMicBtn",function(){stopPhoneMic();phoneMicScreen(phoneMic.code);});
+  }
+  phoneMic.ctx=new (window.AudioContext||window.webkitAudioContext)();
+  var src=phoneMic.ctx.createMediaStreamSource(stream);
+  var an=phoneMic.ctx.createAnalyser();an.fftSize=2048;src.connect(an);
+  var buf=new Float32Array(an.fftSize),last=performance.now();
+  var tick=function(){
+   if(!phoneMic.running)return;
+   an.getFloatTimeDomainData(buf);
+   var sum=0,cross=0,i;
+   for(i=0;i<buf.length;i++){sum+=buf[i]*buf[i];
+    if(i>0&&((buf[i-1]<0&&buf[i]>=0)||(buf[i-1]>=0&&buf[i]<0)))cross++;}
+   var rms=Math.sqrt(sum/buf.length);
+   var db=20*Math.log10(rms+1e-9);
+   var level=Math.max(0,Math.min(100,(db+55)*2.2));
+   var pitch=cross*phoneMic.ctx.sampleRate/(2*buf.length);
+   var now=performance.now(),dt=Math.max(1,now-last);last=now;
+   var voiced=rms>0.025&&pitch>60&&pitch<1200;
+   if(phoneMic.singing){
+    phoneMic.totalMs+=dt;
+    if(voiced){phoneMic.voicedMs+=dt;
+     var sweet=1-Math.min(1,Math.abs(rms-0.22)/0.30);
+     phoneMic.score+=dt*0.055*(0.45+0.55*sweet);}
+   }
+   phoneMic.level=level;
+   phoneMicUi(level,voiced);
+   if(now-phoneMic.lastSent>=100){
+    phoneMic.lastSent=now;
+    if(phoneMic.client)phoneMic.client.publish(
+     "karaoke-raul/"+phoneMic.code+"/mic",JSON.stringify({
+      t:"m",turn:phoneMic.turn,session:phoneMic.session,
+      level:Math.round(level),score:Math.floor(phoneMic.score),
+      voiced:voiced,voicedMs:Math.round(phoneMic.voicedMs),
+      totalMs:Math.round(phoneMic.totalMs)}));
+   }
+   phoneMic.raf=requestAnimationFrame(tick);
+  };
+  tick();
+  phoneMicHello();
+ }).catch(function(){
+  toast("Sin permiso de micrófono: actívalo para que la TV te escuche.");
+ });
+}
+function phoneMicUi(level,voiced){
+ var fill=document.getElementById("phoneMeter");
+ if(fill)fill.style.width=Math.max(0,Math.min(100,level||phoneMic.level))+"%";
+ var sc=document.getElementById("phoneScore");
+ if(sc)sc.textContent="⭐ "+Math.floor(phoneMic.score)
+  +(voiced?"  🎤 ¡Te escucho!":"");
+ var sg=document.getElementById("phoneSong");
+ if(sg)sg.textContent=phoneMic.singing
+  ?("🎤 Canta "+(phoneMic.player||"")+(phoneMic.song?": "+phoneMic.song:""))
+  :"Esperando a que empiece la canción en la TV…";
+}
+function stopPhoneMic(){
+ var wasRunning=phoneMic.running;
+ phoneMic.running=false;phoneMic.singing=false;
+ if(phoneMic.raf)cancelAnimationFrame(phoneMic.raf);
+ if(phoneMic.stream){phoneMic.stream.getTracks().forEach(function(t){t.stop();});phoneMic.stream=null;}
+ if(phoneMic.ctx){try{phoneMic.ctx.close();}catch(e){}phoneMic.ctx=null;}
+ if(phoneMic.wake){try{phoneMic.wake.release();}catch(e){}phoneMic.wake=null;}
+ if(wasRunning)phoneMicHello();
+}
+
 /* ---------- mando de la TV: flechas mueven el foco amarillo ---------- */
 document.addEventListener("keydown",function(e){
  var dirs={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
@@ -631,16 +1080,23 @@ document.addEventListener("keydown",function(e){
 });
 /* Botón atrás del mando/móvil: lo llama la carcasa. true = ya lo he hecho yo. */
 window.__back=function(){
- if(screen==="sing"){stopMic();
+ if(screen==="sing"){stopMic();remoteStop();
   if(inMatchTurn){inMatchTurn=false;nextMatchTurn();}else home();return true;}
+ if(screen==="device")return false;
+ if(screen==="phoneChoice"){deviceChoice();return true;}
+ if(screen==="phoneMic"){stopPhoneMic();phoneChoice();return true;}
  if(screen==="addPlayer"&&setup.returnToSetup){setup.returnToSetup=false;setupScreen();return true;}
  if(screen!=="home"){home();return true;}
  return false;
 };
 
 loadState();
-home();
-syncSongs(false);
+/* Si viene del QR de la TV (?micro=CODIGO), directo a hacer de micrófono.
+   Si no, al abrir pregunta si es la TV o el móvil. */
+var microParam="";
+try{microParam=(new URLSearchParams(location.search).get("micro")||"").toUpperCase();}catch(e){}
+if(microParam.length>=4)phoneMicScreen(microParam);
+else deviceChoice();
 </script>
 </body>
 </html>
