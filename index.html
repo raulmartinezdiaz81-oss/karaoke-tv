@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Karaoke</title>
-<!-- Karaoke web v18 · reiniciar el ranking general pide doble validación en cristiano (dos pantallas de confirmación, «No» marcado por defecto, mando y dedo) para que no se borre por un toque sin querer · Waka Waka cambiado a karaoke de verdad que marca la palabra (KaraokeMedia, en español, sustituye al vídeo con letra sin duplicar) · v17: panel del juez sin salirse: botones Terminar/YouTube/Cancelar en tres columnas que encogen dentro de la tarjeta, completos en TV y móvil · «Si me voy» de Paula Rojo cambiado al lyric vídeo que sí se incrusta (la copia bloqueada por UMG se sustituye sola en el almacén, sin duplicar) · actualización que sí salta: prueba GitHub Pages, raw y la API de GitHub con marca única, descarta copias viejas de caché y no se cae si fallan las canciones · pantalla de cantar reacondicionada y chula en TV: vídeo protagonista entero, panel del juez en tarjeta ordenada sin texto gigante, botones completos abajo y quién canta/puntos claros · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
+<!-- Karaoke web v19 · estrellas según lo que hagas: índice del juez 0-100 (afinación 50 + constancia 40 + aguante 10), de 1 a 5 estrellas con bandas estrechas, en directo en el panel y explicado al final en cristiano; parar pronto pone tope; dueto y detalle del ranking guardan las mismas estrellas · v18 · reiniciar el ranking general pide doble validación en cristiano (dos pantallas de confirmación, «No» marcado por defecto, mando y dedo) para que no se borre por un toque sin querer · Waka Waka cambiado a karaoke de verdad que marca la palabra (KaraokeMedia, en español, sustituye al vídeo con letra sin duplicar) · v17: panel del juez sin salirse: botones Terminar/YouTube/Cancelar en tres columnas que encogen dentro de la tarjeta, completos en TV y móvil · «Si me voy» de Paula Rojo cambiado al lyric vídeo que sí se incrusta (la copia bloqueada por UMG se sustituye sola en el almacén, sin duplicar) · actualización que sí salta: prueba GitHub Pages, raw y la API de GitHub con marca única, descarta copias viejas de caché y no se cae si fallan las canciones · pantalla de cantar reacondicionada y chula en TV: vídeo protagonista entero, panel del juez en tarjeta ordenada sin texto gigante, botones completos abajo y quién canta/puntos claros · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;min-height:100%}
@@ -85,6 +85,8 @@ input::placeholder{color:#c4b5fd}
 .judgemsg{background:rgba(0,0,0,.30);border:1px solid rgba(255,212,0,.45);
  border-radius:14px;padding:10px 12px}
 .side .big{color:#fbcfe8}
+.starslive{font-size:30px;line-height:1.1;letter-spacing:3px;margin:2px 0;color:#ffd400;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.starslive .sl{font-size:14px;letter-spacing:0;color:#ede9fe;font-weight:700}
 .singbtns button{border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.30)}
 @media (min-width:1600px){#app{max-width:1860px}}
 .singhead{background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.22);
@@ -110,6 +112,7 @@ input::placeholder{color:#c4b5fd}
  .duetbox .dt{font-size:14px}.duetbox .dr{font-size:15px;margin-top:1px}
  .duetbox .note{display:none}
  .side .sub,.side .big,.side .note{display:none}
+ .starslive{font-size:21px;margin:1px 0}.starslive .sl{display:none}
  .singbtns{padding-top:5px;gap:6px}
  .singbtns button{font-size:13px;min-height:40px;padding:5px 2px}
  .singhead{min-height:28px;margin:5px 0 0}
@@ -156,7 +159,7 @@ input::placeholder{color:#c4b5fd}
 <div id="toast"></div>
 <script>
 "use strict";
-var APP_VERSION="v18";
+var APP_VERSION="v19";
 var APP_URL="https://raw.githubusercontent.com/raulmartinezdiaz81-oss/karaoke-tv/main/index.html";
 var APP_PAGE_URL="https://raulmartinezdiaz81-oss.github.io/karaoke-tv/index.html";
 var APP_API_URL="https://api.github.com/repos/raulmartinezdiaz81-oss/karaoke-tv/contents/index.html?ref=main";
@@ -268,15 +271,72 @@ function rankingLines(){
    puntos que sumó, estrellas, si fue dueto o partida). Lo cantado antes
    de esta versión no quedó guardado canción a canción y NO se inventa:
    el detalle lo dice en cristiano. */
-function starsFor(score){
- return score>=8000?5:score>=6000?4:score>=4000?3:score>=2000?2:1;
+/* Estrellas según lo que hagas, no solo por los puntos totales: antes
+   salía casi siempre 3 porque la banda de 3 era anchísima (4.000-5.999)
+   y casi toda actuación caía ahí. Ahora el juez da un índice 0-100:
+   afinación 50 (puntos por segundo cantando: entonar claro y sostener
+   la nota da más por segundo que cantar flojo o desafinar), constancia
+   40 (qué parte del tiempo se te oyó cantar) y aguante 10 (aguantar la
+   canción; parar muy pronto pone tope a las estrellas). */
+function clamp01(x){return Math.max(0,Math.min(1,x));}
+function performance(score,voicePct,secs,voicedSecs,naturalEnd,applauseStars){
+ if(applauseStars!==null&&applauseStars!==undefined)
+  return{stars:Math.max(0,Math.min(5,applauseStars)),index:null,applause:true};
+ if(!score||score<=0)return{stars:0,index:0,tune:0,constancy:0,endurance:0,cap:0};
+ voicePct=Math.max(0,Math.min(100,voicePct||0));
+ secs=Math.max(0,secs||0);
+ if(!voicedSecs||voicedSecs<=0)voicedSecs=secs*voicePct/100;
+ if(voicePct<=0||voicedSecs<3){
+  /* Sin datos de voz (turnos viejos): bandas estrechas por puntos. */
+  var st=score>=6500?5:score>=5000?4:score>=3500?3:score>=1800?2:1;
+  return{stars:st,index:null,tune:null,constancy:null,endurance:null,cap:5};
+ }
+ var rate=score/Math.max(1,voicedSecs); /* puntos por segundo cantando */
+ var tune=Math.round(50*clamp01((rate-25)/(68-25)));
+ var constancy=Math.round(40*clamp01(voicePct/62));
+ var endurance=naturalEnd?10:Math.round(10*clamp01(secs/150));
+ var index=tune+constancy+endurance;
+ var stars=index>=87?5:index>=71?4:index>=54?3:index>=36?2:1;
+ var cap=5;
+ if(!naturalEnd){
+  if(secs<45)cap=2;else if(secs<90)cap=3;else if(secs<120)cap=4;
+ }
+ if(voicePct<10)cap=Math.min(cap,1);
+ else if(voicePct<18)cap=Math.min(cap,2);
+ if(voicedSecs<20)cap=Math.min(cap,2);
+ else if(voicedSecs<45&&!naturalEnd)cap=Math.min(cap,3);
+ if(stars>cap)stars=cap;
+ return{stars:stars,index:index,tune:tune,constancy:constancy,
+  endurance:endurance,cap:cap,rate:Math.round(rate)};
+}
+function starsFor(score,perf){
+ if(perf&&typeof perf==="object"&&perf.stars!==undefined)return perf.stars;
+ if(perf&&typeof perf==="object")
+  return performance(score,perf.voicePct,perf.secs,perf.voicedSecs,
+   perf.naturalEnd,perf.applauseStars).stars;
+ return performance(score,0,0,0,false,null).stars;
 }
 function starsText(n){var t="";for(var i=0;i<n;i++)t+="⭐";return t;}
+function starsRow(n){var t="";for(var i=0;i<5;i++)t+=(i<n?"⭐":"☆");return t;}
+function perfWhy(perf,voicePct,secs){
+ if(!perf)return "";
+ if(perf.applause)return "⭐ Estrellas del público, a aplausos.";
+ if(perf.index===null||perf.index===undefined)return "";
+ var bits=["⚖️ Índice del juez: "+perf.index+"/100",
+  "afinación "+perf.tune+"/50",
+  "constancia "+perf.constancy+"/40 (cantaste el "+voicePct+"% del tiempo)",
+  "aguante "+perf.endurance+"/10"];
+ var t=bits.join(" · ");
+ if(perf.cap&&perf.cap<5&&perf.stars>=perf.cap)
+  t+="<br>⏱ Paraste pronto ("+secs+" s): esta vez el tope era "+perf.cap
+   +(perf.cap===1?" estrella":" estrellas")+". Aguanta la canción para optar a más.";
+ return t;
+}
 function recordHistory(player,score,judgeScore,extra){
  if(!player||!currentSong)return;
  if(!player.history)player.history=[];
  var e={songId:currentSong.id,title:currentSong.title,score:score,
-  stars:starsFor(judgeScore),when:Date.now()};
+  stars:starsFor(judgeScore,extra),when:Date.now()};
  if(extra)for(var k in extra)e[k]=extra[k];
  player.history.push(e);
  if(player.history.length>200)player.history=player.history.slice(-200);
@@ -301,7 +361,8 @@ function fmtWhen(ts){
 function historyHtml(entries){
  if(!entries.length)return '<p class="sub">Todavía no hay canciones guardadas aquí.</p>';
  return entries.slice().reverse().map(function(e){
-  var bits=[starsText(e.stars||starsFor(e.score))];
+  var bits=[starsRow(e.stars!==undefined?e.stars:starsFor(e.score,e))];
+  if(e.perfIndex!==null&&e.perfIndex!==undefined)bits.push("índice del juez "+e.perfIndex+"/100");
   if(e.duetWith)bits.push("🎤🎤 dueto con "+esc(e.duetWith)+" (puntos repartidos)");
   bits.push(e.matchId?"🎮 en partida":"🎵 turno libre");
   if(e.voicePct>0)bits.push("voz el "+e.voicePct+"%"+(e.secs?" · "+e.secs+" s":""));
@@ -327,7 +388,7 @@ function playerDetail(idx,fromMatch){
  var missing=Math.max(0,sung-entries.length);
  var bestHtml=best
   ?'<p class="big">🌟 Su mejor canción: «'+esc(best.title)+'» — '+best.score+" pts "
-    +starsText(best.stars||starsFor(best.score))+"</p>"
+    +starsRow(best.stars!==undefined?best.stars:starsFor(best.score,best))+"</p>"
   :(bestPts>0?'<p class="big">🌟 Su mejor turno: '+bestPts+" pts</p>"
              +'<p class="sub">De antes de esta versión no quedó guardado qué canción fue.</p>':"");
  render('<h1>'+esc(p.avatar)+" "+esc(p.name)+"</h1>"
@@ -535,7 +596,7 @@ function duetPlayers(){
  return (a&&b&&currentDuet[0]!==currentDuet[1])?[a,b]:null;
 }
 function duetNames(){var d=duetPlayers();return d?d[0].avatar+" "+d[0].name+" + "+d[1].avatar+" "+d[1].name:"";}
-var lastScore=0,lastVoicePct=0,lastSecs=0;
+var lastScore=0,lastVoicePct=0,lastSecs=0,lastPerf=null;
 var setup={solo:false,duet:false,random:true,songsEach:1,soloIdx:0,selected:{},returnToSetup:false};
 var avatarPick=0;
 
@@ -1164,6 +1225,7 @@ function resetJudgeGate(key){delete judgeGates[key];}
    sonando; al terminar, el turno se cierra solo y se avisa al móvil. */
 var yt={state:null,startedAt:0,endedHandled:false,noCaptions:false};
 var turnFinished=false;
+var turnEndedNaturally=false;
 function scoringAllowed(){
  return screen==="sing"&&!turnFinished&&
   (yt.state===1||(yt.state===null&&Date.now()-yt.startedAt>1500));
@@ -1214,7 +1276,7 @@ function setYtState(st){
   remote.client.publish(ctrlTopic(),JSON.stringify(
    {t:"gate",playing:st===1,turn:remote.turnId}),true);
  if(st===0&&!yt.endedHandled){ /* canción terminada: para y cierra el turno */
-  yt.endedHandled=true;
+  yt.endedHandled=true;turnEndedNaturally=true;
   toast("🏁 Canción terminada: el juez para de puntuar");
   finishTurn();
  }else if((st===2||st===3)&&was!==st){
@@ -1228,7 +1290,7 @@ function setYtState(st){
 var mic={score:0,level:0,voicedMs:0,totalMs:0,start:0,running:false,stream:null,ctx:null,raf:0,
  judge:createJudge(),bridgeBase:0,bridgeVoicedBase:0};
 function sing(){
- screen="sing";turnFinished=false;
+ screen="sing";turnFinished=false;turnEndedNaturally=false;
  if(inMatchTurn&&S.match&&S.match.duet)currentDuet=S.match.players.slice(0,2);
  var duet=duetPlayers();
  if(duet)currentPlayer=duet[0];
@@ -1258,6 +1320,7 @@ function sing(){
   +'<p class="meterleg">Colores: tu voz · azul: música (no puntúa)</p>'
   +'<p class="judgemsg" id="judgeMsg">⚖️ El juez escucha tu entonación…</p>'
   +'<p class="sub" id="levelText">Deja sonar la música 2 segundos sin cantar y luego canta cerca del micro.</p>'
+  +'<p class="starslive" id="starsLive">☆☆☆☆☆ <span class="sl">estrellas según afines y aguantes</span></p>'
   +'<p class="big" id="verdict">¡Canta con ganas! 🎶</p>'
   +(duet?'<div class="duetbox"><div class="dt">🎤🎤 DUETO · un solo móvil de juez</div>'
     +'<div class="dr"><span>'+esc(duet[0].avatar)+" "+esc(duet[0].name)+'</span><span id="duetScore0">⭐ 0</span></div>'
@@ -1325,9 +1388,22 @@ function micUi(level,score,voiced,info){
  var ltText=voiced?"🎤 Se te oye entonar cerca del micro"
   :"… el juez espera tu voz cerca del micro (la música sola no puntúa)";
  if(lt&&lt.textContent!==ltText)lt.textContent=ltText;
+ /* Estrellas en directo: suben según afines, cantes constancia y
+    aguantes la canción. Al principio hay tope por llevar poco tiempo,
+    así que van subiendo si sigues cantando. */
+ var secsNow=Math.max(0,Math.round((Date.now()-mic.start)/1000));
+ var voicePctNow=mic.totalMs>0?Math.round(100*mic.voicedMs/mic.totalMs):0;
+ var perfNow=performance(Math.floor(score),voicePctNow,secsNow,
+  mic.voicedMs/1000,false,null);
+ var sl=document.getElementById("starsLive");
+ if(sl)sl.innerHTML=starsRow(perfNow.stars)
+  +' <span class="sl">'+(perfNow.index!==null&&perfNow.index!==undefined
+    ?"índice "+perfNow.index+"/100 · ":"")
+  +"estrellas según afines y aguantes</span>";
  document.getElementById("verdict").textContent=
-  score>6000?"🔥 ¡Estrella total!":score>3500?"🌟 ¡Muy bien!":
-  score>1500?"🎶 ¡Sigue así!":"¡Canta con ganas! 🎶";
+  perfNow.stars>=5?"🔥 ¡Estrella total!":perfNow.stars===4?"🌟 ¡Muy bien!":
+  perfNow.stars===3?"🎶 ¡Sigue así!":perfNow.stars===2?"👏 ¡A por otra estrella!":
+  "¡Canta con ganas! 🎶";
 }
 /* La carcasa Android escucha con el micrófono y llama aquí (kara7 ya trae
    el juez dentro; con kara6 el juez web cierra el grifo en pausa/fin). */
@@ -1401,9 +1477,11 @@ function finishTurn(){
  var score=Math.min(10000,Math.floor(mic.score));
  var secs=Math.max(1,Math.round((Date.now()-mic.start)/1000));
  var voicePct=mic.totalMs>0?Math.round(100*mic.voicedMs/mic.totalMs):0;
+ var voicedSecs=Math.round(mic.voicedMs/100)/10;
  stopMic();remoteStop();
  if(score<50){applause();return;}
- applyScore(score,voicePct,secs);
+ applyScore(score,voicePct,secs,{voicedSecs:voicedSecs,
+  naturalEnd:turnEndedNaturally});
 }
 function applause(){
  screen="applause";
@@ -1416,10 +1494,13 @@ function applause(){
     return btn(stars,"c"+(n%6),"stars").replace('data-act="stars"','data-act="stars" data-arg="'+n+'"');
    }).join("")+"</div>"
   +btn("Sin puntos","","zero"));
- on("stars",function(arg){applyScore((+arg)*1800,0,0);});
- on("zero",function(){applyScore(0,0,0);});
+ on("stars",function(arg){applyScore((+arg)*1800,0,0,{applauseStars:+arg});});
+ on("zero",function(){applyScore(0,0,0,{applauseStars:0});});
 }
-function applyScore(score,voicePct,secs){
+function applyScore(score,voicePct,secs,opts){
+ opts=opts||{};
+ var perf=performance(score,voicePct,secs,opts.voicedSecs,
+  opts.naturalEnd,opts.applauseStars);
  var duet=duetPlayers();
  lastSplit=null;
  if(duet){
@@ -1430,7 +1511,8 @@ function applyScore(score,voicePct,secs){
    p.total+=shares[i];p.best=Math.max(p.best,shares[i]);p.turns++;
    recordHistory(p,shares[i],score,{duetWith:duet[1-i].name,
     matchId:(inMatchTurn&&S.match&&S.match.id)||null,
-    voicePct:voicePct,secs:secs});
+    voicePct:voicePct,secs:secs,voicedSecs:opts.voicedSecs,
+    naturalEnd:!!opts.naturalEnd,stars:perf.stars,perfIndex:perf.index});
    if(inMatchTurn&&S.match){
     var pos=S.match.players.indexOf(currentDuet[i]);
     if(pos>=0){S.match.scores[pos]+=shares[i];
@@ -1443,7 +1525,8 @@ function applyScore(score,voicePct,secs){
   currentPlayer.turns++;
   recordHistory(currentPlayer,score,score,{
    matchId:(inMatchTurn&&S.match&&S.match.id)||null,
-   voicePct:voicePct,secs:secs});
+   voicePct:voicePct,secs:secs,voicedSecs:opts.voicedSecs,
+   naturalEnd:!!opts.naturalEnd,stars:perf.stars,perfIndex:perf.index});
   if(inMatchTurn&&S.match){
    var pos2=matchPos(),m2=S.match;
    m2.scores[pos2]+=score;m2.best[pos2]=Math.max(m2.best[pos2],score);m2.turns[pos2]++;
@@ -1457,16 +1540,22 @@ function applyScore(score,voicePct,secs){
   if(S.match.turn>=matchTotal()){S.match.active=false;S.match.finished=true;}
  }
  save();
- lastScore=score;lastVoicePct=voicePct;lastSecs=secs;
+ lastScore=score;lastVoicePct=voicePct;lastSecs=secs;lastPerf=perf;
  result();
 }
 function result(){
  screen="result";stopMic();
  var score=lastScore;
- var stars=starsText(starsFor(score));
- var verdict=score>=8000?"🔥 ¡Actuación de estrella!":score>=6000?"🌟 ¡Muy bien cantado!":
-  score>=4000?"🎶 ¡Buen turno!":score>=2000?"👏 ¡A seguir practicando!":"😄 ¡Lo importante es reírse!";
+ var duetRes=(lastSplit&&lastSplit.length===2)?lastSplit:null;
+ var perf=lastPerf||performance(score,lastVoicePct,lastSecs,0,false,null);
+ var stars=starsRow(perf.stars);
+ var verdict=perf.stars>=5?"🔥 ¡Actuación de estrella!":perf.stars===4?"🌟 ¡Muy bien cantado!":
+  perf.stars===3?"🎶 ¡Buen turno!":perf.stars===2?"👏 ¡A seguir practicando!":
+  perf.stars===1?"😄 ¡Lo importante es reírse!":"😄 Sin estrellas esta vez: ¡a la próxima!";
  var extra=lastVoicePct>0?("<br>Voz presente el "+lastVoicePct+"% del tiempo · "+lastSecs+" segundos"):"";
+ var why=perfWhy(perf,lastVoicePct,lastSecs);
+ if(why)extra+="<br>"+why;
+ if(duetRes)extra+="<br>🎤🎤 En dueto las estrellas son del dúo: las mismas para los dos, y los puntos se reparten.";
  if(lastWasMatch&&S.match){
   var pos=S.match.players.indexOf(S.players.indexOf(currentPlayer));
   extra+="<br>🎮 Partida: "+(pos>=0?S.match.scores[pos]:0)+" pts · canción "+S.match.turn
@@ -1489,12 +1578,11 @@ function result(){
    +btn("🎵 Elegir canción","b-blue","home")
    +btn("🏆 Ranking general","b-amber","ranking");
  }
- var duetRes=(lastSplit&&lastSplit.length===2)?lastSplit:null;
  render('<div class="center"><h1>'+(duetRes
    ?"🎤🎤 Dueto: "+esc(duetRes[0].player.avatar)+" "+esc(duetRes[0].player.name)
      +" + "+esc(duetRes[1].player.avatar)+" "+esc(duetRes[1].player.name)
    :esc(currentPlayer.avatar)+" "+esc(currentPlayer.name))+"</h1>"
-  +'<p class="score">'+stars+"  "+score+" puntos"+(duetRes?" del juez":"")+"</p>"
+  +'<p class="score">'+stars+" "+perf.stars+" de 5 · "+score+" puntos"+(duetRes?" del juez":"")+"</p>"
   +(duetRes?'<p class="big">Repartidos: '+esc(duetRes[0].player.name)+" ⭐ "+duetRes[0].score
     +" · "+esc(duetRes[1].player.name)+" ⭐ "+duetRes[1].score+"</p>":"")
   +'<p class="sub">'+verdict+extra+"</p>"
