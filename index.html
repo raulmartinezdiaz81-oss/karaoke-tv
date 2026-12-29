@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Karaoke</title>
-<!-- Karaoke web v36 · detalle del cantante más compacto y bonito: cabecera corta con avatar, nombre y botones Editar/Eliminar, resumen de puntos general/partidas/mejor canción en tarjetas y lista de canciones con filas compactas, para ver más de un vistazo en la TV sin perder el mando · v35 · elegir cantante con el mando sin saltos: bajar desde el modo de juego entra en los cantantes y en añadir jugador, el foco amarillo se queda en el botón pulsado al marcar, y cada cantante se puede editar (nombre y avatar, conservando puntos e historial) o eliminar con doble validación y «No» marcado por defecto; si está en una partida en curso no se elimina hasta terminarla o cancelarla · v34 · en la TV las listas largas se recorren enteras con el mando: las filas de canciones del detalle del jugador y del historial de partidas se pueden marcar en amarillo con flechas arriba/abajo y la pantalla se desplaza siguiendo el foco, con botón de volver arriba y abajo; si no hay nada más en esa dirección, la flecha desplaza la página · v33 · al tocar un jugador en cualquier ranking salen TODAS sus canciones guardadas juntas, marcadas turno libre, en partida o dueto, sin que falten por venir del otro ranking; las de antes de guardarse canción a canción se avisan en cristiano y no se inventan · v32 · juez más duro y más real: solo puntúa cantando de verdad, con voz cerca, entonada, cambiando de tono y de sílabas en frases; una nota fija, un tarareo plano, ruido, golpes, hablar sin entonar o la música sola puntúan nada o casi nada y no regalan estrellas; cantar normal sigue puntuando y dando estrellas · v31 · al terminar la canción el turno se cierra solo y sale la pantalla de fin con puntos y estrellas, sin quedarse en pantalla negra: además del aviso de fin de YouTube, un vigilante mira el progreso y el estado del reproductor y cierra una sola vez al llegar al final, sin cerrar si está en pausa o cargando · v30 · barra de progreso de la canción al cantar: lo que lleva, la barra y lo que queda («quedan 1:23») con la duración real que da el vídeo; si el vídeo no da duración, lo dice sin inventar · juez para iOS/Safari: la tablet/iPhone haciendo de micro (o cantando en el propio aparato) normaliza la ganancia de la voz floja que entrega Safari, sin cancelación de eco que la tape y con umbrales de claridad/voz cercana propios, para que cantando cerca puntúe y dé estrellas como en Android; la música sola sigue a 0 puntos y 0 estrellas también en iOS · v29 · el buscador de canciones sale de encima del almacén y va en la columna de la derecha de la pantalla principal, con los botones principales, sin estorbar a los apartados; en el móvil va arriba del todo, antes de las canciones, y sigue buscando igual · v28 · almacén organizado por apartados de tipo de música: buscador arriba, tarjetas grandes Todas / Pop español / Rumba y fiesta / Clásicos / Duetos / Familia / En inglés con cuántas canciones tiene cada uno, al tocar un apartado salen solo sus canciones con foto y marca de karaoke que marca la palabra o letra fija, botón de volver a los apartados y una canción puede estar en dos; elegir canción en partidas y dueto también por apartados; las canciones nuevas pueden llevar «apartados» en canciones.json y si no lo llevan salen en Todas y se clasifican por lo que se pueda · v27 · los botones agrupados de la pantalla principal son desplegables: «Rankings e historial» y «Reiniciar ranking / añadir canción» despliegan sus opciones ahí mismo, debajo del botón, sin ir a otra pantalla, y se pueden plegar con mando o dedo · v26 · «Añadir jugador», «Usar el móvil» (micro de la TV / conectar el móvil) y «Cambiar de aparato (TV / móvil)» también como botones principales separados de la pantalla principal, junto a los agrupados; cambiar de aparato lleva a elegir dónde estás sin perder canciones, jugadores, puntos ni emparejamiento, y se puede volver sin cambiar nada · v25 · pantalla principal más limpia: a la derecha un botón «🏆 Rankings e historial» abre el ranking general completo, el de partidas y el historial; otro botón junta «Reiniciar ranking general» (sigue pidiendo doble validación) y «Añadir canción»; y «Reiniciar la aplicación y traer lo nuevo» queda aparte como estaba · v24 · móvil con letra grande del sistema: escala de letra fijada dentro de la app, el diseño de móvil tumbado solo entra en horizontal (en vertical las tarjetas de elegir van una debajo de otra aunque el alto útil sea pequeño) y ningún texto se sale de su tarjeta; cantando en el propio móvil el juez local ya oye la voz (la función propia performance() pisaba window.performance y el micrófono web moría al arrancar; renombrada), arranca el audio en el toque, reanuda si el navegador lo deja suspendido, usa umbrales para voz y música en el mismo aparato y, si el micrófono está bloqueado, lo dice en cristiano con botón para permitirlo y reintentar; la TV queda como estaba · v23 · diseño móvil web reacondicionado solo para el móvil (vertical y horizontal, barras del navegador y zona segura): tarjetas y botones compactos y enteros, vídeo a todo el ancho al cantar, panel del juez que llena sin huecos y nada cortado ni saliéndose; la TV, el juez, las canciones, los rankings, las partidas y el historial quedan como estaban · v22 · «Bonito, Bonito» con vídeo que sí se reproduce dentro (el anterior lo tenía bloqueado; se sustituye solo en el almacén, sin duplicar) y las canciones se piden por las tres vías de GitHub y se juntan, para que una copia vieja de caché no deje fuera las nuevas ni los cambios · v21 · sin cantar, cero: la calibración solo cuenta con la música sonando de verdad, la música de fondo no da puntos ni la primera estrella, y la primera estrella solo llega cantando con voz entonada cerca del micro · v20 · ranking de partidas separado del general: los puntos de partidas con más gente van solo al ranking de partidas y los de cantar suelto solo al general, sin mezclarse; historial de partidas guardado entre visitas con fecha, jugadores, canciones, puntos y ganador, y detalle al tocar cada partida · v19 · estrellas según lo que hagas: índice del juez 0-100 (afinación 50 + constancia 40 + aguante 10), de 1 a 5 estrellas con bandas estrechas, en directo en el panel y explicado al final en cristiano; parar pronto pone tope; dueto y detalle del ranking guardan las mismas estrellas · v18 · reiniciar el ranking general pide doble validación en cristiano (dos pantallas de confirmación, «No» marcado por defecto, mando y dedo) para que no se borre por un toque sin querer · Waka Waka cambiado a karaoke de verdad que marca la palabra (KaraokeMedia, en español, sustituye al vídeo con letra sin duplicar) · v17: panel del juez sin salirse: botones Terminar/YouTube/Cancelar en tres columnas que encogen dentro de la tarjeta, completos en TV y móvil · «Si me voy» de Paula Rojo cambiado al lyric vídeo que sí se incrusta (la copia bloqueada por UMG se sustituye sola en el almacén, sin duplicar) · actualización que sí salta: prueba GitHub Pages, raw y la API de GitHub con marca única, descarta copias viejas de caché y no se cae si fallan las canciones · pantalla de cantar reacondicionada y chula en TV: vídeo protagonista entero, panel del juez en tarjeta ordenada sin texto gigante, botones completos abajo y quién canta/puntos claros · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
+<!-- Karaoke web v37 · en el detalle del cantante, las tarjetas «Ranking general» y «Ranking de partidas» se pueden pulsar (mando o dedo) para ver solo esas canciones con los puntos y estrellas de cada una; la tarjeta activa se marca en amarillo con ✓ y pulsándola otra vez, o con «Ver todas», vuelven todas juntas · v36 · detalle del cantante más compacto y bonito: cabecera corta con avatar, nombre y botones Editar/Eliminar, resumen de puntos general/partidas/mejor canción en tarjetas y lista de canciones con filas compactas, para ver más de un vistazo en la TV sin perder el mando · v35 · elegir cantante con el mando sin saltos: bajar desde el modo de juego entra en los cantantes y en añadir jugador, el foco amarillo se queda en el botón pulsado al marcar, y cada cantante se puede editar (nombre y avatar, conservando puntos e historial) o eliminar con doble validación y «No» marcado por defecto; si está en una partida en curso no se elimina hasta terminarla o cancelarla · v34 · en la TV las listas largas se recorren enteras con el mando: las filas de canciones del detalle del jugador y del historial de partidas se pueden marcar en amarillo con flechas arriba/abajo y la pantalla se desplaza siguiendo el foco, con botón de volver arriba y abajo; si no hay nada más en esa dirección, la flecha desplaza la página · v33 · al tocar un jugador en cualquier ranking salen TODAS sus canciones guardadas juntas, marcadas turno libre, en partida o dueto, sin que falten por venir del otro ranking; las de antes de guardarse canción a canción se avisan en cristiano y no se inventan · v32 · juez más duro y más real: solo puntúa cantando de verdad, con voz cerca, entonada, cambiando de tono y de sílabas en frases; una nota fija, un tarareo plano, ruido, golpes, hablar sin entonar o la música sola puntúan nada o casi nada y no regalan estrellas; cantar normal sigue puntuando y dando estrellas · v31 · al terminar la canción el turno se cierra solo y sale la pantalla de fin con puntos y estrellas, sin quedarse en pantalla negra: además del aviso de fin de YouTube, un vigilante mira el progreso y el estado del reproductor y cierra una sola vez al llegar al final, sin cerrar si está en pausa o cargando · v30 · barra de progreso de la canción al cantar: lo que lleva, la barra y lo que queda («quedan 1:23») con la duración real que da el vídeo; si el vídeo no da duración, lo dice sin inventar · juez para iOS/Safari: la tablet/iPhone haciendo de micro (o cantando en el propio aparato) normaliza la ganancia de la voz floja que entrega Safari, sin cancelación de eco que la tape y con umbrales de claridad/voz cercana propios, para que cantando cerca puntúe y dé estrellas como en Android; la música sola sigue a 0 puntos y 0 estrellas también en iOS · v29 · el buscador de canciones sale de encima del almacén y va en la columna de la derecha de la pantalla principal, con los botones principales, sin estorbar a los apartados; en el móvil va arriba del todo, antes de las canciones, y sigue buscando igual · v28 · almacén organizado por apartados de tipo de música: buscador arriba, tarjetas grandes Todas / Pop español / Rumba y fiesta / Clásicos / Duetos / Familia / En inglés con cuántas canciones tiene cada uno, al tocar un apartado salen solo sus canciones con foto y marca de karaoke que marca la palabra o letra fija, botón de volver a los apartados y una canción puede estar en dos; elegir canción en partidas y dueto también por apartados; las canciones nuevas pueden llevar «apartados» en canciones.json y si no lo llevan salen en Todas y se clasifican por lo que se pueda · v27 · los botones agrupados de la pantalla principal son desplegables: «Rankings e historial» y «Reiniciar ranking / añadir canción» despliegan sus opciones ahí mismo, debajo del botón, sin ir a otra pantalla, y se pueden plegar con mando o dedo · v26 · «Añadir jugador», «Usar el móvil» (micro de la TV / conectar el móvil) y «Cambiar de aparato (TV / móvil)» también como botones principales separados de la pantalla principal, junto a los agrupados; cambiar de aparato lleva a elegir dónde estás sin perder canciones, jugadores, puntos ni emparejamiento, y se puede volver sin cambiar nada · v25 · pantalla principal más limpia: a la derecha un botón «🏆 Rankings e historial» abre el ranking general completo, el de partidas y el historial; otro botón junta «Reiniciar ranking general» (sigue pidiendo doble validación) y «Añadir canción»; y «Reiniciar la aplicación y traer lo nuevo» queda aparte como estaba · v24 · móvil con letra grande del sistema: escala de letra fijada dentro de la app, el diseño de móvil tumbado solo entra en horizontal (en vertical las tarjetas de elegir van una debajo de otra aunque el alto útil sea pequeño) y ningún texto se sale de su tarjeta; cantando en el propio móvil el juez local ya oye la voz (la función propia performance() pisaba window.performance y el micrófono web moría al arrancar; renombrada), arranca el audio en el toque, reanuda si el navegador lo deja suspendido, usa umbrales para voz y música en el mismo aparato y, si el micrófono está bloqueado, lo dice en cristiano con botón para permitirlo y reintentar; la TV queda como estaba · v23 · diseño móvil web reacondicionado solo para el móvil (vertical y horizontal, barras del navegador y zona segura): tarjetas y botones compactos y enteros, vídeo a todo el ancho al cantar, panel del juez que llena sin huecos y nada cortado ni saliéndose; la TV, el juez, las canciones, los rankings, las partidas y el historial quedan como estaban · v22 · «Bonito, Bonito» con vídeo que sí se reproduce dentro (el anterior lo tenía bloqueado; se sustituye solo en el almacén, sin duplicar) y las canciones se piden por las tres vías de GitHub y se juntan, para que una copia vieja de caché no deje fuera las nuevas ni los cambios · v21 · sin cantar, cero: la calibración solo cuenta con la música sonando de verdad, la música de fondo no da puntos ni la primera estrella, y la primera estrella solo llega cantando con voz entonada cerca del micro · v20 · ranking de partidas separado del general: los puntos de partidas con más gente van solo al ranking de partidas y los de cantar suelto solo al general, sin mezclarse; historial de partidas guardado entre visitas con fecha, jugadores, canciones, puntos y ganador, y detalle al tocar cada partida · v19 · estrellas según lo que hagas: índice del juez 0-100 (afinación 50 + constancia 40 + aguante 10), de 1 a 5 estrellas con bandas estrechas, en directo en el panel y explicado al final en cristiano; parar pronto pone tope; dueto y detalle del ranking guardan las mismas estrellas · v18 · reiniciar el ranking general pide doble validación en cristiano (dos pantallas de confirmación, «No» marcado por defecto, mando y dedo) para que no se borre por un toque sin querer · Waka Waka cambiado a karaoke de verdad que marca la palabra (KaraokeMedia, en español, sustituye al vídeo con letra sin duplicar) · v17: panel del juez sin salirse: botones Terminar/YouTube/Cancelar en tres columnas que encogen dentro de la tarjeta, completos en TV y móvil · «Si me voy» de Paula Rojo cambiado al lyric vídeo que sí se incrusta (la copia bloqueada por UMG se sustituye sola en el almacén, sin duplicar) · actualización que sí salta: prueba GitHub Pages, raw y la API de GitHub con marca única, descarta copias viejas de caché y no se cae si fallan las canciones · pantalla de cantar reacondicionada y chula en TV: vídeo protagonista entero, panel del juez en tarjeta ordenada sin texto gigante, botones completos abajo y quién canta/puntos claros · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 /* Letra grande del sistema: la escala se fija dentro de la app (como en
@@ -103,6 +103,15 @@ button.rankbtn .s{display:block;font-size:16px;font-weight:400;color:#ede9fe;mar
 .pd-stat .det{font-size:15px;color:#ede9fe;line-height:1.3;margin-top:2px;overflow-wrap:break-word}
 .pd-stat.best{grid-column:span 2}
 .pd-stat.best .val{font-size:21px;color:#fff;line-height:1.25}
+/* Tarjetas de ranking pulsables: filtran la lista de canciones del
+   detalle (solo cantar suelto / solo partidas). La activa se marca en
+   amarillo con ✓ para que se vea qué se está viendo. */
+button.pd-filter{margin:0;width:100%;text-align:left;font:inherit;cursor:pointer}
+button.pd-filter .tap{display:block;font-size:13px;font-weight:800;color:#fbcfe8;margin-top:5px}
+button.pd-filter.on{border-color:#ffd400;background:rgba(255,212,0,.16);
+ box-shadow:inset 0 0 0 2px rgba(255,212,0,.55)}
+button.pd-filter.on .tap{color:#ffd400}
+.pd-songshead .pd-all{margin:0;padding:8px 14px;font-size:15px;min-height:42px;border-radius:12px}
 .pd-warn{background:rgba(217,119,6,.22);border:2px solid rgba(255,212,0,.55);
  border-radius:14px;padding:10px 14px;margin:10px 0 0;font-size:15px;line-height:1.4;color:#fde68a}
 .pd-songshead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:14px 0 2px}
@@ -381,7 +390,7 @@ input::placeholder{color:#c4b5fd}
 <div id="toast"></div>
 <script>
 "use strict";
-var APP_VERSION="v36";
+var APP_VERSION="v37";
 var APP_URL="https://raw.githubusercontent.com/raulmartinezdiaz81-oss/karaoke-tv/main/index.html";
 var APP_PAGE_URL="https://raulmartinezdiaz81-oss.github.io/karaoke-tv/index.html";
 var APP_API_URL="https://api.github.com/repos/raulmartinezdiaz81-oss/karaoke-tv/contents/index.html?ref=main";
@@ -971,8 +980,11 @@ function historyHtml(entries,p){
    +'<span class="pts">'+e.score+" pts</span></div>";
  }).join("");
 }
-function playerDetail(idx,fromMatch){
+var lastDetailFilter="all";
+function playerDetail(idx,fromMatch,filter){
  screen="playerDetail";stopMic();lastDetailFrom=fromMatch;
+ if(filter!=="general"&&filter!=="partidas")filter="all";
+ lastDetailFilter=filter;
  var p=S.players[idx];if(!p){home();return;}
  ensurePlayerMatchFields(p);
  var m=S.match;
@@ -985,6 +997,9 @@ function playerDetail(idx,fromMatch){
     partidas escondía las de turno libre, y parecía que faltaban.
     Cada canción va marcada 🎵 turno libre, 🎮 en partida o dueto. */
  var entries=(p.history||[]).slice();
+ var savedFree=entries.filter(function(e){return !e.matchId;});
+ var savedMatch=entries.filter(function(e){return !!e.matchId;});
+ var shown=filter==="general"?savedFree:filter==="partidas"?savedMatch:entries;
  var freeNow=playerEntries(p,null),matchNow=playerEntries(p,"__partidas__");
  var sungNow=(p.turns||0)+(p.matchTurns||0);
  var missing=Math.max(0,sungNow-freeNow.length-matchNow.length);
@@ -998,7 +1013,16 @@ function playerDetail(idx,fromMatch){
   :(bestPts>0?'<div class="pd-stat best"><div class="lab">🌟 Su mejor turno</div>'
              +'<div class="val">'+bestPts+' pts</div>'
              +'<div class="det">De antes de guardarse canción a canción no quedó qué canción fue.</div></div>':"");
- var headSub="🎵 Todas sus canciones guardadas juntas, marcadas turno libre o en partida";
+ var headSub=filter==="general"?"🏆 Viendo solo las de cantar suelto (ranking general)"
+  :filter==="partidas"?"🎮 Viendo solo las de partidas (ranking de partidas)"
+  :"🎵 Todas sus canciones guardadas juntas, marcadas turno libre o en partida";
+ var songsTitle=filter==="general"?"🏆 Cantando suelto ("+shown.length+")"
+  :filter==="partidas"?"🎮 En partidas ("+shown.length+")"
+  :"🎵 Sus canciones ("+entries.length+")";
+ var songsNote=filter==="all"
+  ?"Pulsa la tarjeta del ranking general o la de partidas para ver solo esas canciones. Con el mando: flechas arriba/abajo para recorrerlas todas; la pantalla baja y sube siguiendo lo marcado en amarillo."
+  :"Estas son solo las "+(filter==="general"?"de cantar suelto":"de partidas")
+   +", con los puntos y estrellas de cada una. Pulsa «Ver todas» o la misma tarjeta otra vez para verlas todas juntas.";
  var backBtn=(inMatch?btn("← Volver al ranking de la partida","b-amber","backMatch")
            :mode==="partidas"?btn("← Volver al ranking de partidas","b-amber","backPartidas")
            :btn("← Volver al ranking general","b-amber","backRanking"))
@@ -1014,12 +1038,18 @@ function playerDetail(idx,fromMatch){
   +btn("🗑️ Eliminar cantante","b-dark","deletePlayerDetail")
   +"</div></div>"
   +'<div class="pd-summary">'
-  +'<div class="pd-stat"><div class="lab">🏆 Ranking general (cantar suelto)</div>'
-  +'<div class="val">'+(p.total||0)+' pts</div>'
-  +'<div class="det">'+(p.turns||0)+((p.turns||0)===1?" canción":" canciones")+"</div></div>"
-  +'<div class="pd-stat"><div class="lab">🎮 Ranking de partidas</div>'
-  +'<div class="val">'+(p.matchTotal||0)+' pts</div>'
-  +'<div class="det">'+(p.matchTurns||0)+((p.matchTurns||0)===1?" canción":" canciones")+"</div></div>"
+  +'<button class="pd-stat pd-filter'+(filter==="general"?" on":"")
+  +'" data-act="filterGeneral" aria-pressed="'+(filter==="general")+'">'
+  +'<span class="lab">🏆 Ranking general (cantar suelto)</span>'
+  +'<span class="val" style="display:block">'+(p.total||0)+' pts</span>'
+  +'<span class="det" style="display:block">'+(p.turns||0)+((p.turns||0)===1?" canción":" canciones")+"</span>"
+  +'<span class="tap">'+(filter==="general"?"✓ Viendo solo estas · pulsa para ver todas":"Pulsa para ver solo estas canciones ▸")+"</span></button>"
+  +'<button class="pd-stat pd-filter'+(filter==="partidas"?" on":"")
+  +'" data-act="filterPartidas" aria-pressed="'+(filter==="partidas")+'">'
+  +'<span class="lab">🎮 Ranking de partidas</span>'
+  +'<span class="val" style="display:block">'+(p.matchTotal||0)+' pts</span>'
+  +'<span class="det" style="display:block">'+(p.matchTurns||0)+((p.matchTurns||0)===1?" canción":" canciones")+"</span>"
+  +'<span class="tap">'+(filter==="partidas"?"✓ Viendo solo estas · pulsa para ver todas":"Pulsa para ver solo estas canciones ▸")+"</span></button>"
   +(inMatch?'<div class="pd-stat"><div class="lab">🎮 En esta partida</div>'
     +'<div class="val">'+m.scores[pos]+' pts</div>'
     +'<div class="det">'+m.turns[pos]+(m.turns[pos]===1?" canción":" canciones")+"</div></div>":"")
@@ -1028,14 +1058,28 @@ function playerDetail(idx,fromMatch){
   +(missing>0?'<p class="pd-warn">Faltan '+missing
     +(missing===1?" canción":" canciones")
     +" en esta lista: se cantaron antes de que la aplicación guardara cada canción una a una, así que no quedó guardado cuáles fueron, y no se inventan. Los puntos de arriba sí cuentan.</p>":"")
-  +'<div class="pd-songshead"><h2>🎵 Sus canciones ('+entries.length+')</h2>'
-  +'<p class="note">Con el mando: flechas arriba/abajo para recorrerlas todas; la pantalla baja y sube siguiendo lo marcado en amarillo. Las de antes de guardarse una a una no pueden salir porque en su día no quedaron guardadas.</p></div>'
-  +'<div class="pd-list">'+historyHtml(entries,p)+"</div>"
+  +'<div class="pd-songshead"><h2>'+songsTitle+"</h2>"
+  +(filter!=="all"?btn("🎵 Ver todas","b-amber pd-all","filterAll"):"")
+  +'<p class="note">'+songsNote+"</p></div>"
+  +'<div class="pd-list">'
+  +(shown.length?historyHtml(shown,p)
+    :'<p class="sub">Aquí todavía no hay canciones guardadas'
+     +(filter==="general"?" de cantar suelto":filter==="partidas"?" de partidas":"")
+     +".</p>")
+  +"</div>"
   +backBtns);
  on("backMatch",matchRanking);
  on("backPartidas",partidasRanking);
  on("backRanking",ranking);
  on("home",home);
+ on("filterGeneral",function(){
+  playerDetail(idx,fromMatch,filter==="general"?"all":"general");
+  focusAct("filterGeneral");});
+ on("filterPartidas",function(){
+  playerDetail(idx,fromMatch,filter==="partidas"?"all":"partidas");
+  focusAct("filterPartidas");});
+ on("filterAll",function(){
+  playerDetail(idx,fromMatch,"all");focusAct("filterGeneral");});
  on("editPlayerDetail",function(){editPlayer(idx,"detail");});
  on("deletePlayerDetail",function(){confirmDeletePlayer(idx,"detail",1);});
 }
@@ -1612,7 +1656,7 @@ function addPlayer(){
 var lastDetailFrom=false;
 function backFromPlayer(from,idx){
  if(from==="setup")setupScreen("editPlayer",idx);
- else if(from==="detail")playerDetail(idx,lastDetailFrom);
+ else if(from==="detail")playerDetail(idx,lastDetailFrom,lastDetailFilter);
  else home();
 }
 function editPlayer(idx,from,avIdxOpt,nameOpt){
