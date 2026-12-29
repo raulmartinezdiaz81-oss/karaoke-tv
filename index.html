@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Karaoke</title>
-<!-- Karaoke web v29 · el buscador de canciones sale de encima del almacén y va en la columna de la derecha de la pantalla principal, con los botones principales, sin estorbar a los apartados; en el móvil va arriba del todo, antes de las canciones, y sigue buscando igual · v28 · almacén organizado por apartados de tipo de música: buscador arriba, tarjetas grandes Todas / Pop español / Rumba y fiesta / Clásicos / Duetos / Familia / En inglés con cuántas canciones tiene cada uno, al tocar un apartado salen solo sus canciones con foto y marca de karaoke que marca la palabra o letra fija, botón de volver a los apartados y una canción puede estar en dos; elegir canción en partidas y dueto también por apartados; las canciones nuevas pueden llevar «apartados» en canciones.json y si no lo llevan salen en Todas y se clasifican por lo que se pueda · v27 · los botones agrupados de la pantalla principal son desplegables: «Rankings e historial» y «Reiniciar ranking / añadir canción» despliegan sus opciones ahí mismo, debajo del botón, sin ir a otra pantalla, y se pueden plegar con mando o dedo · v26 · «Añadir jugador», «Usar el móvil» (micro de la TV / conectar el móvil) y «Cambiar de aparato (TV / móvil)» también como botones principales separados de la pantalla principal, junto a los agrupados; cambiar de aparato lleva a elegir dónde estás sin perder canciones, jugadores, puntos ni emparejamiento, y se puede volver sin cambiar nada · v25 · pantalla principal más limpia: a la derecha un botón «🏆 Rankings e historial» abre el ranking general completo, el de partidas y el historial; otro botón junta «Reiniciar ranking general» (sigue pidiendo doble validación) y «Añadir canción»; y «Reiniciar la aplicación y traer lo nuevo» queda aparte como estaba · v24 · móvil con letra grande del sistema: escala de letra fijada dentro de la app, el diseño de móvil tumbado solo entra en horizontal (en vertical las tarjetas de elegir van una debajo de otra aunque el alto útil sea pequeño) y ningún texto se sale de su tarjeta; cantando en el propio móvil el juez local ya oye la voz (la función propia performance() pisaba window.performance y el micrófono web moría al arrancar; renombrada), arranca el audio en el toque, reanuda si el navegador lo deja suspendido, usa umbrales para voz y música en el mismo aparato y, si el micrófono está bloqueado, lo dice en cristiano con botón para permitirlo y reintentar; la TV queda como estaba · v23 · diseño móvil web reacondicionado solo para el móvil (vertical y horizontal, barras del navegador y zona segura): tarjetas y botones compactos y enteros, vídeo a todo el ancho al cantar, panel del juez que llena sin huecos y nada cortado ni saliéndose; la TV, el juez, las canciones, los rankings, las partidas y el historial quedan como estaban · v22 · «Bonito, Bonito» con vídeo que sí se reproduce dentro (el anterior lo tenía bloqueado; se sustituye solo en el almacén, sin duplicar) y las canciones se piden por las tres vías de GitHub y se juntan, para que una copia vieja de caché no deje fuera las nuevas ni los cambios · v21 · sin cantar, cero: la calibración solo cuenta con la música sonando de verdad, la música de fondo no da puntos ni la primera estrella, y la primera estrella solo llega cantando con voz entonada cerca del micro · v20 · ranking de partidas separado del general: los puntos de partidas con más gente van solo al ranking de partidas y los de cantar suelto solo al general, sin mezclarse; historial de partidas guardado entre visitas con fecha, jugadores, canciones, puntos y ganador, y detalle al tocar cada partida · v19 · estrellas según lo que hagas: índice del juez 0-100 (afinación 50 + constancia 40 + aguante 10), de 1 a 5 estrellas con bandas estrechas, en directo en el panel y explicado al final en cristiano; parar pronto pone tope; dueto y detalle del ranking guardan las mismas estrellas · v18 · reiniciar el ranking general pide doble validación en cristiano (dos pantallas de confirmación, «No» marcado por defecto, mando y dedo) para que no se borre por un toque sin querer · Waka Waka cambiado a karaoke de verdad que marca la palabra (KaraokeMedia, en español, sustituye al vídeo con letra sin duplicar) · v17: panel del juez sin salirse: botones Terminar/YouTube/Cancelar en tres columnas que encogen dentro de la tarjeta, completos en TV y móvil · «Si me voy» de Paula Rojo cambiado al lyric vídeo que sí se incrusta (la copia bloqueada por UMG se sustituye sola en el almacén, sin duplicar) · actualización que sí salta: prueba GitHub Pages, raw y la API de GitHub con marca única, descarta copias viejas de caché y no se cae si fallan las canciones · pantalla de cantar reacondicionada y chula en TV: vídeo protagonista entero, panel del juez en tarjeta ordenada sin texto gigante, botones completos abajo y quién canta/puntos claros · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
+<!-- Karaoke web v30 · barra de progreso de la canción al cantar: lo que lleva, la barra y lo que queda («quedan 1:23») con la duración real que da el vídeo; si el vídeo no da duración, lo dice sin inventar · juez para iOS/Safari: la tablet/iPhone haciendo de micro (o cantando en el propio aparato) normaliza la ganancia de la voz floja que entrega Safari, sin cancelación de eco que la tape y con umbrales de claridad/voz cercana propios, para que cantando cerca puntúe y dé estrellas como en Android; la música sola sigue a 0 puntos y 0 estrellas también en iOS · v29 · el buscador de canciones sale de encima del almacén y va en la columna de la derecha de la pantalla principal, con los botones principales, sin estorbar a los apartados; en el móvil va arriba del todo, antes de las canciones, y sigue buscando igual · v28 · almacén organizado por apartados de tipo de música: buscador arriba, tarjetas grandes Todas / Pop español / Rumba y fiesta / Clásicos / Duetos / Familia / En inglés con cuántas canciones tiene cada uno, al tocar un apartado salen solo sus canciones con foto y marca de karaoke que marca la palabra o letra fija, botón de volver a los apartados y una canción puede estar en dos; elegir canción en partidas y dueto también por apartados; las canciones nuevas pueden llevar «apartados» en canciones.json y si no lo llevan salen en Todas y se clasifican por lo que se pueda · v27 · los botones agrupados de la pantalla principal son desplegables: «Rankings e historial» y «Reiniciar ranking / añadir canción» despliegan sus opciones ahí mismo, debajo del botón, sin ir a otra pantalla, y se pueden plegar con mando o dedo · v26 · «Añadir jugador», «Usar el móvil» (micro de la TV / conectar el móvil) y «Cambiar de aparato (TV / móvil)» también como botones principales separados de la pantalla principal, junto a los agrupados; cambiar de aparato lleva a elegir dónde estás sin perder canciones, jugadores, puntos ni emparejamiento, y se puede volver sin cambiar nada · v25 · pantalla principal más limpia: a la derecha un botón «🏆 Rankings e historial» abre el ranking general completo, el de partidas y el historial; otro botón junta «Reiniciar ranking general» (sigue pidiendo doble validación) y «Añadir canción»; y «Reiniciar la aplicación y traer lo nuevo» queda aparte como estaba · v24 · móvil con letra grande del sistema: escala de letra fijada dentro de la app, el diseño de móvil tumbado solo entra en horizontal (en vertical las tarjetas de elegir van una debajo de otra aunque el alto útil sea pequeño) y ningún texto se sale de su tarjeta; cantando en el propio móvil el juez local ya oye la voz (la función propia performance() pisaba window.performance y el micrófono web moría al arrancar; renombrada), arranca el audio en el toque, reanuda si el navegador lo deja suspendido, usa umbrales para voz y música en el mismo aparato y, si el micrófono está bloqueado, lo dice en cristiano con botón para permitirlo y reintentar; la TV queda como estaba · v23 · diseño móvil web reacondicionado solo para el móvil (vertical y horizontal, barras del navegador y zona segura): tarjetas y botones compactos y enteros, vídeo a todo el ancho al cantar, panel del juez que llena sin huecos y nada cortado ni saliéndose; la TV, el juez, las canciones, los rankings, las partidas y el historial quedan como estaban · v22 · «Bonito, Bonito» con vídeo que sí se reproduce dentro (el anterior lo tenía bloqueado; se sustituye solo en el almacén, sin duplicar) y las canciones se piden por las tres vías de GitHub y se juntan, para que una copia vieja de caché no deje fuera las nuevas ni los cambios · v21 · sin cantar, cero: la calibración solo cuenta con la música sonando de verdad, la música de fondo no da puntos ni la primera estrella, y la primera estrella solo llega cantando con voz entonada cerca del micro · v20 · ranking de partidas separado del general: los puntos de partidas con más gente van solo al ranking de partidas y los de cantar suelto solo al general, sin mezclarse; historial de partidas guardado entre visitas con fecha, jugadores, canciones, puntos y ganador, y detalle al tocar cada partida · v19 · estrellas según lo que hagas: índice del juez 0-100 (afinación 50 + constancia 40 + aguante 10), de 1 a 5 estrellas con bandas estrechas, en directo en el panel y explicado al final en cristiano; parar pronto pone tope; dueto y detalle del ranking guardan las mismas estrellas · v18 · reiniciar el ranking general pide doble validación en cristiano (dos pantallas de confirmación, «No» marcado por defecto, mando y dedo) para que no se borre por un toque sin querer · Waka Waka cambiado a karaoke de verdad que marca la palabra (KaraokeMedia, en español, sustituye al vídeo con letra sin duplicar) · v17: panel del juez sin salirse: botones Terminar/YouTube/Cancelar en tres columnas que encogen dentro de la tarjeta, completos en TV y móvil · «Si me voy» de Paula Rojo cambiado al lyric vídeo que sí se incrusta (la copia bloqueada por UMG se sustituye sola en el almacén, sin duplicar) · actualización que sí salta: prueba GitHub Pages, raw y la API de GitHub con marca única, descarta copias viejas de caché y no se cae si fallan las canciones · pantalla de cantar reacondicionada y chula en TV: vídeo protagonista entero, panel del juez en tarjeta ordenada sin texto gigante, botones completos abajo y quién canta/puntos claros · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 /* Letra grande del sistema: la escala se fija dentro de la app (como en
@@ -94,6 +94,17 @@ input::placeholder{color:#c4b5fd}
 .side .sub{font-size:15px;line-height:1.3;margin:2px 0}
 .side .big{font-size:22px;line-height:1.2;margin:4px 0}
 .side .note{font-size:13px;line-height:1.3;margin:4px 0;max-height:3.9em;overflow:hidden}
+.songprog{display:flex;align-items:center;gap:12px;margin:10px 0 0;flex:none;
+ background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.22);
+ border-radius:14px;padding:6px 14px}
+.songprog .ptime{font-size:17px;font-weight:800;color:#ede9fe;white-space:nowrap}
+.songprog .pleft{font-size:17px;font-weight:900;color:#ffd400;white-space:nowrap}
+.songprog .pbar{flex:1;min-width:0;height:14px;background:rgba(255,255,255,.16);
+ border-radius:8px;overflow:hidden}
+.songprog .pfill{height:100%;width:0;border-radius:8px;
+ background:linear-gradient(90deg,#22c55e,#ffd400,#ec4899);transition:width .5s linear}
+.songprog.nodur .pfill{width:100%!important;opacity:.35;
+ background:repeating-linear-gradient(45deg,#a78bfa 0 14px,#7c3aed 14px 28px)}
 .singhead{display:flex;align-items:center;gap:14px;margin:8px 0 0;min-height:36px;flex:none}
 .singhead .who{font-size:23px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
 .singhead .score{flex:none}
@@ -145,6 +156,8 @@ input::placeholder{color:#c4b5fd}
  .starslive{font-size:21px;margin:1px 0}.starslive .sl{display:none}
  .singbtns{padding-top:5px;gap:6px}
  .singbtns button{font-size:13px;min-height:40px;padding:5px 2px}
+ .songprog{margin:5px 0 0;padding:3px 10px}.songprog .ptime,.songprog .pleft{font-size:13px}
+ .songprog .pbar{height:10px}
  .singhead{min-height:28px;margin:5px 0 0}
  .singhead .who{font-size:17px}.singhead .score{font-size:22px}
 }
@@ -170,8 +183,10 @@ input::placeholder{color:#c4b5fd}
  .singwrap{display:contents}
  .video{order:1;flex:none;width:100%}
  .video iframe{width:100%}
- .singhead{order:2}
- .side{order:3;flex:1}
+ .songprog{order:2;margin:8px 0 0;padding:5px 10px;gap:8px}
+ .songprog .ptime,.songprog .pleft{font-size:14px}
+ .singhead{order:3}
+ .side{order:4;flex:1}
  .singhead{margin:8px 0;min-height:32px;padding:5px 12px}
  .side{padding:14px}
  .singhead .who{font-size:18px}.singhead .score{font-size:24px}
@@ -304,7 +319,7 @@ input::placeholder{color:#c4b5fd}
 <div id="toast"></div>
 <script>
 "use strict";
-var APP_VERSION="v29";
+var APP_VERSION="v30";
 var APP_URL="https://raw.githubusercontent.com/raulmartinezdiaz81-oss/karaoke-tv/main/index.html";
 var APP_PAGE_URL="https://raulmartinezdiaz81-oss.github.io/karaoke-tv/index.html";
 var APP_API_URL="https://api.github.com/repos/raulmartinezdiaz81-oss/karaoke-tv/contents/index.html?ref=main";
@@ -1582,18 +1597,49 @@ function detectPitch(buf,sampleRate){
  if(shift>1)shift=1;if(shift<-1)shift=-1;
  return{freq:sr/(chosen+shift),clarity:Math.max(0,Math.min(1,r1))};
 }
+function isIOSDevice(){
+ try{
+  var ua=navigator.userAgent||"";
+  return /iPad|iPhone|iPod/.test(ua)||
+   (navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ }catch(e){return false;}
+}
+function micConstraints(local){
+ /* Safari/iOS procesa la voz y la entrega floja: con cancelación de eco
+    la trata como eco de la música y la tapa (la barra subía pero no
+    daba estrellas). En iOS se pide sin ese procesado y con ganancia
+    automática; el juez normaliza el resto. Android/TV, como estaba. */
+ if(isIOSDevice())
+  return{audio:{echoCancellation:false,noiseSuppression:false,
+   autoGainControl:true}};
+ return{audio:{echoCancellation:true,noiseSuppression:false,
+  autoGainControl:!!local}};
+}
 function createJudge(profile){
  /* En el propio móvil la música sale por el mismo aparato que escucha:
     el fondo es más alto y la voz no puede sonar 2,3 veces por encima
     como con un micro separado. Perfil local con umbrales propios; el
     de TV/micro de la TV queda como estaba. Sin cantar sigue siendo
     cero: la calibración aprende la música y la música sola no puntúa. */
- var local=profile==="phoneLocal";
- var T=local?{bgCap:0.30,calibRms:0.010,clarity:0.55,ratio:1.45,rms:0.028,
-   excess:1.25,excessRatio:2.0,candidateMs:320,dropRatio:1.25,dropClarity:0.45}
+ var local=profile==="phoneLocal"||profile==="iosLocal";
+ var ios=profile==="ios"||profile==="iosLocal";
+ /* iOS/Safari entrega la voz más floja y procesada: ganancia normalizada
+    (gain) y umbrales de claridad/voz cercana propios. La relación con el
+    fondo musical aprendido sigue mandando, así la música sola no puntúa. */
+ var T=ios?{bgCap:0.34,calibRms:0.012,clarity:local?0.48:0.50,
+   ratio:local?1.30:1.38,rms:0.034,excess:1.18,excessRatio:1.85,
+   candidateMs:300,dropRatio:1.14,dropClarity:0.38,gain:2.2,
+   qClarity0:0.36,qClarityW:0.42,qExcess0:0.95,qExcessW:1.9,
+   qLevel:0.15,qLevelW:0.22}
+  :local?{bgCap:0.30,calibRms:0.010,clarity:0.55,ratio:1.45,rms:0.028,
+   excess:1.25,excessRatio:2.0,candidateMs:320,dropRatio:1.25,dropClarity:0.45,
+   gain:1,qClarity0:0.5,qClarityW:0.45,qExcess0:1.4,qExcessW:2.6,
+   qLevel:0.17,qLevelW:0.24}
   :{bgCap:0.18,calibRms:0.015,clarity:0.62,ratio:2.30,rms:0.045,
-   excess:2.0,excessRatio:3.4,candidateMs:500,dropRatio:1.90,dropClarity:0.52};
- var J={t:T,local:local,bg:0.018,bgInit:false,calibMs:0,calibAudibleMs:0,calibDone:false,
+   excess:2.0,excessRatio:3.4,candidateMs:500,dropRatio:1.90,dropClarity:0.52,
+   gain:1,qClarity0:0.5,qClarityW:0.45,qExcess0:1.4,qExcessW:2.6,
+   qLevel:0.17,qLevelW:0.24};
+ var J={t:T,local:local,ios:ios,bg:0.018,bgInit:false,calibMs:0,calibAudibleMs:0,calibDone:false,
   lastPitch:0,stableMs:0,lastMidi:-1,pendingMidi:-1,pendingMs:0,changes:0,
   candidateMs:0,candidateMidi:-1,singing:false,msg:"",msgAt:0,praiseIdx:0,bgBands:null,
   reset:function(){
@@ -1636,6 +1682,12 @@ function createJudge(profile){
   },
   analyze:function(buf,sampleRate,freqDb,dtMs,playing,nowMs){
    var now=nowMs||Date.now(),dt=Math.max(1,Math.min(250,dtMs||50));
+   /* Ganancia normalizada en iOS: se levanta toda la señal (voz y música
+      por igual, la relación con el fondo no cambia) para que los niveles
+      queden como en Android y la voz floja de Safari cuente. */
+   if(J.t.gain&&J.t.gain!==1)
+    for(var gi=0;gi<buf.length;gi++)
+     buf[gi]=Math.max(-1,Math.min(1,buf[gi]*J.t.gain));
    var sum=0,peak=0,clip=0,i;
    for(i=0;i<buf.length;i++){var v=buf[i];sum+=v*v;
     var av=Math.abs(v);if(av>peak)peak=av;if(av>0.98)clip++;}
@@ -1670,7 +1722,7 @@ function createJudge(profile){
     out.msg=J.setMsg("⚖️ Juez aprendiendo la música de fondo… 2 segundos sin cantar",now,true);
     return out;
    }
-   var pd=rms>0.008?detectPitch(buf,sampleRate):{freq:0,clarity:0};
+   var pd=rms>(J.ios?0.006:0.008)?detectPitch(buf,sampleRate):{freq:0,clarity:0};
    /* Sonómetro de voz: solo la energía por encima del fondo musical y con
       tono de voz. La música sola apenas mueve la barra principal. */
    var voiceRms=Math.sqrt(Math.max(0,rms*rms-Math.pow(J.bg*1.15,2)));
@@ -1705,10 +1757,12 @@ function createJudge(profile){
     /* Si parece voz y se está confirmando, el fondo casi no sube: si
        subiera, se comería a la voz antes de que el juez la acepte y
        nunca puntuaría (pasaba cantando en el móvil). */
-    var alpha=rms>J.bg?(voiceLike?dt/14000:(ratio>1.8?dt/2600:dt/900)):dt/650;
+    var nearVoice=voiceLike||(J.ios&&pd.freq>=70&&pd.freq<=600&&
+     pd.clarity>=J.t.clarity&&ratio>=1.14);
+    var alpha=rms>J.bg?(nearVoice?dt/16000:(ratio>1.8?dt/2600:dt/900)):dt/650;
     J.bg+=(rms-J.bg)*Math.min(0.25,alpha);
     J.bg=Math.max(0.006,Math.min(J.t.bgCap,J.bg));
-    J.learnBands(bands,voiceLike?0.004:(ratio>1.8?0.02:0.06));
+    J.learnBands(bands,nearVoice?0.002:(ratio>1.8?0.02:0.06));
    }
    /* Entonación: nota estable y cambios de nota sostenidos. */
    var midi=pd.freq>0?Math.round(69+12*Math.log(pd.freq/440)/Math.LN2):-1;
@@ -1726,10 +1780,10 @@ function createJudge(profile){
    }else{J.stableMs=0;if(!voiceLike)J.lastPitch=0;}
    out.changes=J.changes;
    if(J.singing&&voiceLike){
-    var clarityQ=Math.max(0,Math.min(1,(pd.clarity-0.5)/0.45));
-    var levelQ=1-Math.min(1,Math.abs(rms-0.17)/0.24);
+    var clarityQ=Math.max(0,Math.min(1,(pd.clarity-J.t.qClarity0)/J.t.qClarityW));
+    var levelQ=1-Math.min(1,Math.abs(rms-J.t.qLevel)/J.t.qLevelW);
     var stableQ=Math.min(1,J.stableMs/750);
-    var excessQ=Math.max(0,Math.min(1,(excess-1.4)/2.6));
+    var excessQ=Math.max(0,Math.min(1,(excess-J.t.qExcess0)/J.t.qExcessW));
     var quality=0.38*clarityQ+0.24*stableQ+0.20*levelQ+0.18*excessQ;
     if(saturated)quality*=0.45;
     out.quality=quality;out.voiced=true;out.singing=true;
@@ -1812,12 +1866,47 @@ function resetJudgeGate(key){delete judgeGates[key];}
    Con enablejsapi=1 el reproductor avisa por postMessage de su estado:
    0 terminada, 1 sonando, 2 pausa, 3 cargando. El juez solo puntúa
    sonando; al terminar, el turno se cierra solo y se avisa al móvil. */
-var yt={state:null,startedAt:0,endedHandled:false,noCaptions:false};
+var yt={state:null,startedAt:0,endedHandled:false,noCaptions:false,
+ currentTime:null,duration:null,progAt:0,progTimer:0};
 var turnFinished=false;
 var turnEndedNaturally=false;
 function scoringAllowed(){
  return screen==="sing"&&!turnFinished&&
   (yt.state===1||(yt.state===null&&Date.now()-yt.startedAt>1500));
+}
+function fmtTime(sec){
+ sec=Math.max(0,Math.round(sec||0));
+ var m=Math.floor(sec/60),ss=sec%60;
+ return m+":"+(ss<10?"0":"")+ss;
+}
+function songProgressUi(){
+ var box=document.getElementById("songProg");if(!box)return;
+ var fill=document.getElementById("songProgFill");
+ var tEl=document.getElementById("songProgTime");
+ var lEl=document.getElementById("songProgLeft");
+ var dur=yt.duration,cur=yt.currentTime;
+ /* Entre avisos del reproductor se interpola solo si está sonando y
+    hay duración real; nunca se inventa un total. */
+ if(cur!==null&&dur&&yt.state===1&&yt.progAt)
+  cur=Math.min(dur,cur+(Date.now()-yt.progAt)/1000);
+ if(dur&&dur>0&&cur!==null){
+  box.classList.remove("nodur");
+  if(fill)fill.style.width=Math.max(0,Math.min(100,100*cur/dur))+"%";
+  if(tEl)tEl.textContent=fmtTime(cur)+" / "+fmtTime(dur);
+  if(lEl)lEl.textContent="quedan "+fmtTime(Math.max(0,dur-cur));
+ }else{
+  box.classList.add("nodur");
+  if(tEl)tEl.textContent=cur!==null?fmtTime(cur)+" / --:--":"--:-- / --:--";
+  if(lEl)lEl.textContent="la canción no dice cuánto dura";
+ }
+}
+function songProgressStart(){
+ if(yt.progTimer)clearInterval(yt.progTimer);
+ yt.progTimer=setInterval(function(){
+  if(screen!=="sing"){clearInterval(yt.progTimer);yt.progTimer=0;return;}
+  songProgressUi();
+ },500);
+ songProgressUi();
 }
 function ytListen(){
  var f=document.getElementById("ytFrame");if(!f||!f.contentWindow)return;
@@ -1843,13 +1932,20 @@ function ytHideCaptions(){
  ytCommand("setOption",["captions","track",{}]);
  ytCommand("setOption",["cc","track",{}]);
 }
-window.__karaokeYt={hideCaptions:ytHideCaptions,
+window.__karaokeYt={hideCaptions:ytHideCaptions,progress:songProgressUi,
  noCaptions:function(){return yt.noCaptions;}};
 window.addEventListener("message",function(ev){
  if(!/youtube(-nocookie)?\.com$/.test(String(ev.origin||"").replace(/^https?:\/\//,"")))return;
  var d=ev.data;if(typeof d==="string"){try{d=JSON.parse(d);}catch(e){return;}}
  if(!d)return;
  var st=null;
+ if(d.event==="infoDelivery"&&d.info){
+  if(typeof d.info.currentTime==="number"){
+   yt.currentTime=d.info.currentTime;yt.progAt=Date.now();}
+  if(typeof d.info.duration==="number"&&d.info.duration>0)
+   yt.duration=d.info.duration;
+  if(screen==="sing")songProgressUi();
+ }
  if(d.event==="onStateChange"&&typeof d.info==="number")st=d.info;
  else if(d.event==="infoDelivery"&&d.info&&typeof d.info.playerState==="number")
   st=d.info.playerState;
@@ -1884,12 +1980,15 @@ function sing(){
  var duet=duetPlayers();
  if(duet)currentPlayer=duet[0];
  yt.state=null;yt.startedAt=Date.now();yt.endedHandled=false;
+ yt.currentTime=null;yt.duration=null;yt.progAt=0;
  /* Solo en canciones marcadas sin subtítulos (la letra ya va en el
     vídeo). El id va de reserva para la copia ya guardada en el aparato
     antes de que la marca llegue por canciones.json. */
  yt.noCaptions=!!(currentSong.sinSubtitulos||currentSong.id==="BTViivdQ0_o");
  mic.score=0;mic.level=0;mic.voicedMs=0;mic.totalMs=0;mic.start=Date.now();
- mic.judge=createJudge(deviceMode==="phone-karaoke"?"phoneLocal":"standard");
+ mic.judge=createJudge(deviceMode==="phone-karaoke"
+   ?(isIOSDevice()?"iosLocal":"phoneLocal")
+   :(isIOSDevice()?"ios":"standard"));
  mic.judge.reset();mic.bridgeBase=0;mic.bridgeVoicedBase=0;
  /* YouTube exige identificar la app con Referer (si no, Error 153):
     la carcasa carga esta página con base https://es.raul.karaoketv y el
@@ -1922,13 +2021,17 @@ function sing(){
   +btn("▶ YouTube","","openYt")
   +btn(inMatchTurn?"✖ Salir":"✖ Cancelar","b-dark","cancel")
   +"</div></div></div>"
-  +'<div class="singhead"><span class="who">'
+  +'<div class="songprog nodur" id="songProg"><span class="ptime" id="songProgTime">--:-- / --:--</span>'
+  +'<div class="pbar"><div class="pfill" id="songProgFill"></div></div>'
+  +'<span class="pleft" id="songProgLeft">la canción no dice cuánto dura</span></div>'
+  +'<div class="singhead"><span class="who">' 
   +(inMatchTurn?("🎮 Canción "+(S.match.turn+1)+" de "+matchTotal()+" · "):"")
   +(duet?"🎤🎤 DUETO "+esc(duetNames())+" cantan: "
         :"🎤 "+esc(currentPlayer.avatar)+" "+esc(currentPlayer.name)+" canta: ")
   +esc(currentSong.title)
   +'</span><span class="score" id="score">⭐ 0</span></div>'
   +"</div>");
+  songProgressStart();
   var yf=document.getElementById("ytFrame");
  if(yf){yf.addEventListener("load",function(){ytListen();ytHideCaptions();});
   [600,1500,3000].forEach(function(ms){setTimeout(ytListen,ms);});
@@ -2042,11 +2145,8 @@ function startMic(){
  try{mic.ctx=new AC();}catch(e){mic.ctx=null;}
  if(mic.ctx&&mic.ctx.resume)mic.ctx.resume().catch(function(){});
  mic.starting=true;
- navigator.mediaDevices.getUserMedia({audio:{
-   /* En el propio móvil, la cancelación de eco quita la música que sale
-      por su altavoz y la ganancia automática levanta la voz floja. */
-   echoCancellation:true,noiseSuppression:false,
-   autoGainControl:deviceMode==="phone-karaoke"}})
+ navigator.mediaDevices.getUserMedia(
+  micConstraints(deviceMode==="phone-karaoke"))
  .then(function(stream){
   mic.starting=false;
   if(!mic.running){stream.getTracks().forEach(function(t){t.stop();});return;}
@@ -2518,7 +2618,7 @@ function micSetupStatus(){
 var phoneMic={client:null,code:"",stream:null,ctx:null,raf:0,running:false,
  score:0,level:0,voicedMs:0,totalMs:0,lastSent:0,lastHello:0,lastTv:0,
  singing:false,gate:true,turn:0,song:"",player:"",session:"",wake:null,
- judge:createJudge()};
+ judge:createJudge(isIOSDevice()?"ios":"standard")};
 function phoneMicScreen(codeFromQr){
  deviceMode="phone-mic";screen="phoneMic";stopMic();
  var saved="";
@@ -2607,8 +2707,8 @@ function startPhoneMic(){
  var AC=window.AudioContext||window.webkitAudioContext;
  try{phoneMic.ctx=new AC();}catch(e){phoneMic.ctx=null;}
  if(phoneMic.ctx&&phoneMic.ctx.resume)phoneMic.ctx.resume().catch(function(){});
- navigator.mediaDevices.getUserMedia({audio:{
-   echoCancellation:true,noiseSuppression:false,autoGainControl:false}})
+ phoneMic.judge=createJudge(isIOSDevice()?"ios":"standard");
+ navigator.mediaDevices.getUserMedia(micConstraints(false))
  .then(function(stream){
   phoneMic.stream=stream;phoneMic.running=true;
   phoneMic.session=Math.random().toString(36).slice(2,10);
