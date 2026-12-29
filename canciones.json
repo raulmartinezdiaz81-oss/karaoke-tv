@@ -1,1357 +1,1356 @@
 {
-  "canciones": [
-    {
-      "id": "8k0Vm-Z1l7I",
-      "titulo": "Estopa - Como Camarón (karaoke)",
-      "apartados": [
-        "pop"
-      ]
-    },
-    {
-      "id": "R32tR0AnPq0",
-      "titulo": "Sergio Dalma - Bailar Pegados (karaoke)",
-      "apartados": [
-        "clasicos"
-      ]
-    },
-    {
-      "id": "VmyxJilvHuc",
-      "titulo": "Fito y Fitipaldis - Soldadito Marinero (karaoke)",
-      "apartados": [
-        "clasicos"
-      ]
-    },
-    {
-      "id": "LfLY91j9WwU",
-      "titulo": "Leiva - Como si fueras a morir mañana (karaoke)",
-      "apartados": [
-        "pop"
-      ]
-    },
-    {
-      "id": "Qf6Hi8TuvCA",
-      "titulo": "Efecto Pasillo - Pan y Mantequilla (Karaoke)",
-      "apartados": [
-        "pop"
-      ]
-    },
-    {
-      "id": "BTViivdQ0_o",
-      "sinSubtitulos": true,
-      "titulo": "Veintiuno y Love of Lesbian - La vida moderna (con letra)",
-      "apartados": [
-        "pop"
-      ]
-    },
-    {
-      "id": "gNDkajxGgzk",
-      "sinSubtitulos": true,
-      "titulo": "Los Sencillos - Bonito es (con letra)",
-      "apartados": [
-        "pop"
-      ]
-    },
-    {
-      "id": "tOnXsgR1dR0",
-      "sinSubtitulos": true,
-      "titulo": "Pignoise y Melendi - Estoy enfermo (con letra)",
-      "apartados": [
-        "pop"
-      ]
-    },
-    {
-      "id": "FDaE9SgBtB4",
-      "reemplaza": "AJhQ9xkx1bc",
-      "sinSubtitulos": true,
-      "titulo": "Shakira - Waka Waka (Esto es África) (karaoke)",
-      "apartados": [
-        "rumba",
-        "familia"
-      ]
-    },
-    {
-      "id": "zOI19ixtcqE",
-      "reemplaza": "3W8CKKF_jjA",
-      "sinSubtitulos": true,
-      "titulo": "Paula Rojo - Si me voy (Cups) (con letra)",
-      "apartados": [
-        "pop"
-      ]
-    },
-    {
-      "id": "0AUcMip7M_Q",
-      "sinSubtitulos": true,
-      "titulo": "Muchachito Bombo Infierno - Siempre que quiera (con letra)",
-      "apartados": [
-        "rumba"
-      ]
-    },
-    {
-      "id": "e7LjugT4fvM",
-      "sinSubtitulos": true,
-      "titulo": "Carlos Baute y Marta Sánchez - Colgando en tus manos (karaoke dúo)",
-      "apartados": [
-        "duetos"
-      ]
-    },
-    {
-      "id": "K1GZONO55bw",
-      "reemplaza": "2jRN-XRsVwk",
-      "sinSubtitulos": true,
-      "titulo": "Eminem y Rihanna - Love the Way You Lie (karaoke)",
-      "apartados": [
-        "duetos",
-        "ingles"
-      ]
-    },
-    {
-      "id": "MUAjTGceHAM",
-      "sinSubtitulos": true,
-      "notaANota": true,
-      "titulo": "Nino Bravo - Un beso y una flor (karaoke)",
-      "apartados": [
-        "clasicos"
-      ]
-    },
-    {
-      "id": "jw1B_A3fk-4",
-      "reemplaza": "4-W6srpo3y4",
-      "sinSubtitulos": true,
-      "titulo": "Thiago Navarro Music - Bonito, Bonito (con letra)",
-      "apartados": [
-        "rumba",
-        "familia"
-      ]
-    },
-    {
-      "id": "DdyjQD0xqLU",
-      "sinSubtitulos": true,
-      "titulo": "Antonio Molina - Soy minero (con letra)",
-      "apartados": [
-        "clasicos"
-      ]
-    },
-    {
-      "id": "AuEOMuYZtx0",
-      "sinSubtitulos": true,
-      "titulo": "Aladdín y Jasmín - Un mundo ideal (karaoke)",
-      "apartados": [
-        "duetos",
-        "familia"
-      ]
-    },
-    {
-      "id": "NGlRWhmQb7Q",
-      "sinSubtitulos": true,
-      "titulo": "Camela - Cuando zarpa el amor (karaoke)",
-      "apartados": [
-        "rumba"
-      ]
-    },
-    {
-      "id": "glmfrOf2-HU",
-      "sinSubtitulos": true,
-      "titulo": "Camela - Háblale de mí (karaoke)",
-      "apartados": [
-        "rumba"
-      ]
-    },
-    {
-      "id": "BvntAsiRFyA",
-      "sinSubtitulos": true,
-      "titulo": "Camela - Ya se acabó el tener dueño (karaoke)",
-      "apartados": [
-        "rumba"
-      ]
-    },
-    {
-      "id": "7c3fhhtMEhs",
-      "sinSubtitulos": true,
-      "titulo": "Limahl - Never Ending Story (La historia interminable) (karaoke)",
-      "apartados": [
-        "ingles"
-      ]
-    },
-    {
-      "id": "7NCQ-ZdV64s",
-      "sinSubtitulos": true,
-      "titulo": "Dove Cameron - If Only (Los Descendientes) (con letra)",
-      "apartados": [
-        "ingles",
-        "familia"
-      ]
-    },
-    {
-      "id": "eFzPy5d7oFo",
-      "sinSubtitulos": true,
-      "titulo": "David Rees - De ellos aprendí (con letra)",
-      "apartados": [
-        "pop",
-        "familia"
-      ]
-    },
-    {
-      "id": "2pkfqL-W7Zc",
-      "sinSubtitulos": true,
-      "titulo": "El Canto del Loco - Una foto en blanco y negro (karaoke)",
-      "apartados": [
-        "pop"
-      ]
-    },
-    {
-      "id": "KCRe7Z94s3o",
-      "sinSubtitulos": true,
-      "titulo": "Fito y Fitipaldis - La casa por el tejado (karaoke)",
-      "apartados": [
-        "clasicos"
-      ]
-    },
-    {
-      "id": "oQJRvN__NCk",
-      "sinSubtitulos": true,
-      "titulo": "Melendi y HA-ASH - Destino o casualidad (karaoke)",
-      "apartados": [
-        "pop",
-        "duetos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "zZY3hhdkw38",
-      "sinSubtitulos": true,
-      "titulo": "Dani Martín - Cero (karaoke)",
-      "apartados": [
-        "pop"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "XztAEoeh8Zo",
-      "sinSubtitulos": true,
-      "titulo": "Pablo Alborán - Solamente tú (karaoke)",
-      "apartados": [
-        "pop"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "v4tRILorHEM",
-      "sinSubtitulos": true,
-      "titulo": "Rozalén - La puerta violeta (karaoke)",
-      "apartados": [
-        "pop"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "bMdXVdEPaPo",
-      "sinSubtitulos": true,
-      "titulo": "Vanesa Martín - Complicidad (con letra)",
-      "apartados": [
-        "pop"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "AFwxfyV6KjA",
-      "sinSubtitulos": true,
-      "titulo": "Zzoilo y Aitana - Mon amour (karaoke)",
-      "apartados": [
-        "pop",
-        "duetos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "5kTywfvLzw4",
-      "sinSubtitulos": true,
-      "titulo": "Sebastián Yatra - Tacones rojos (karaoke)",
-      "apartados": [
-        "pop",
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "PiUfVrMfEcM",
-      "sinSubtitulos": true,
-      "titulo": "Camilo - Vida de rico (karaoke)",
-      "apartados": [
-        "pop",
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "enBGStvJzMA",
-      "sinSubtitulos": true,
-      "titulo": "Estopa - La raja de tu falda (karaoke)",
-      "apartados": [
-        "rumba"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "v4QzNGBelOk",
-      "sinSubtitulos": true,
-      "titulo": "Melendi - Caminando por la vida (karaoke)",
-      "apartados": [
-        "rumba"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "tTg0fOti9nc",
-      "sinSubtitulos": true,
-      "titulo": "Rosario Flores - Como quieres que te quiera (karaoke)",
-      "apartados": [
-        "rumba"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "NZXjhgmNW4U",
-      "sinSubtitulos": true,
-      "titulo": "Andy y Lucas - Tanto la quería (karaoke)",
-      "apartados": [
-        "rumba",
-        "duetos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "hWcTF_lLhIk",
-      "sinSubtitulos": true,
-      "titulo": "David Bisbal - Bulería (karaoke)",
-      "apartados": [
-        "rumba"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "pJOVtwsyBlg",
-      "sinSubtitulos": true,
-      "titulo": "Gente de Zona y Marc Anthony - La gozadera (karaoke)",
-      "apartados": [
-        "rumba",
-        "duetos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "vwr5ULR-awI",
-      "sinSubtitulos": true,
-      "titulo": "Mecano - Hijo de la luna (karaoke)",
-      "apartados": [
-        "clasicos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "LsWYt2vDBJA",
-      "sinSubtitulos": true,
-      "titulo": "Hombres G - Devuélveme a mi chica (karaoke)",
-      "apartados": [
-        "clasicos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "GC71e25FwwI",
-      "sinSubtitulos": true,
-      "titulo": "Los Secretos - Déjame (karaoke)",
-      "apartados": [
-        "clasicos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "9-bLqOYXwvY",
-      "sinSubtitulos": true,
-      "titulo": "Joaquín Sabina - Y nos dieron las diez (karaoke)",
-      "apartados": [
-        "clasicos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "MhI1ZOOhc7Y",
-      "sinSubtitulos": true,
-      "titulo": "Rocío Dúrcal - La gata bajo la lluvia (karaoke)",
-      "apartados": [
-        "clasicos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "t5rhRwTQByQ",
-      "sinSubtitulos": true,
-      "titulo": "Camilo Sesto - Vivir así es morir de amor (karaoke)",
-      "apartados": [
-        "clasicos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "-evbZHCyV7o",
-      "sinSubtitulos": true,
-      "titulo": "Raphael - Mi gran noche (karaoke)",
-      "apartados": [
-        "clasicos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "FynXV_rvm6M",
-      "sinSubtitulos": true,
-      "titulo": "Shakira y Alejandro Sanz - La tortura (karaoke)",
-      "apartados": [
-        "duetos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "MK7iKeOxYTs",
-      "sinSubtitulos": true,
-      "titulo": "David Bisbal y Chenoa - Escondidos (karaoke)",
-      "apartados": [
-        "duetos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "hVW2G5CzrrI",
-      "sinSubtitulos": true,
-      "titulo": "Luis Fonsi y Daddy Yankee - Despacito (karaoke)",
-      "apartados": [
-        "duetos",
-        "rumba"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "mgPf4mYE-fw",
-      "sinSubtitulos": true,
-      "titulo": "Enrique Iglesias, Descemer Bueno y Gente de Zona - Bailando (karaoke)",
-      "apartados": [
-        "duetos",
-        "rumba"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "bFdAy-DAkEo",
-      "sinSubtitulos": true,
-      "titulo": "Frozen - Suéltalo (karaoke)",
-      "apartados": [
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "ocgZRpMQkMg",
-      "sinSubtitulos": true,
-      "titulo": "Carlos Rivera - Recuérdame, de Coco (karaoke)",
-      "apartados": [
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "cb0vq7bxABg",
-      "sinSubtitulos": true,
-      "titulo": "Encanto - No se habla de Bruno (con letra)",
-      "apartados": [
-        "familia",
-        "duetos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "4dg19OqBz8A",
-      "sinSubtitulos": true,
-      "titulo": "Vaiana - Cuán lejos voy (karaoke)",
-      "apartados": [
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "TQMT0E4s94U",
-      "sinSubtitulos": true,
-      "titulo": "Toy Story - Hay un amigo en mí (karaoke)",
-      "apartados": [
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "cDocQ5wSZbA",
-      "sinSubtitulos": true,
-      "titulo": "El Rey León - Hakuna Matata (karaoke)",
-      "apartados": [
-        "familia",
-        "duetos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "a3vO3thiYV4",
-      "sinSubtitulos": true,
-      "titulo": "ABBA - Dancing Queen (karaoke)",
-      "apartados": [
-        "ingles"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "doWWkG2gPPE",
-      "sinSubtitulos": true,
-      "titulo": "Adele - Hello (karaoke)",
-      "apartados": [
-        "ingles"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "81fqZFW2CYY",
-      "sinSubtitulos": true,
-      "titulo": "Ed Sheeran - Perfect (karaoke)",
-      "apartados": [
-        "ingles"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "uHHfklqo3Ig",
-      "sinSubtitulos": true,
-      "titulo": "Dua Lipa - Levitating (karaoke)",
-      "apartados": [
-        "ingles"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "A93QU1aqWZI",
-      "sinSubtitulos": true,
-      "titulo": "Imagine Dragons - Believer (karaoke)",
-      "apartados": [
-        "ingles"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "BRdS4oyOCWE",
-      "sinSubtitulos": true,
-      "titulo": "Coldplay - Viva la vida (karaoke)",
-      "apartados": [
-        "ingles"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "SJR4N0hSmw4",
-      "sinSubtitulos": true,
-      "titulo": "Mark Ronson y Bruno Mars - Uptown Funk (karaoke)",
-      "apartados": [
-        "ingles"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "gypz_QOUhe0",
-      "sinSubtitulos": true,
-      "titulo": "Leiva - Terriblemente cruel (karaoke)",
-      "apartados": [
-        "pop"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "EJY6MVsSrcw",
-      "sinSubtitulos": true,
-      "titulo": "Melendi - Tu jardín con enanitos (karaoke)",
-      "apartados": [
-        "pop"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "m0xOa1XFE_w",
-      "sinSubtitulos": true,
-      "titulo": "Aitana - Vas a quedarte (karaoke)",
-      "apartados": [
-        "pop"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "fBBjSx3veMY",
-      "sinSubtitulos": true,
-      "titulo": "Pablo López - El patio (karaoke)",
-      "apartados": [
-        "pop"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "dkYCwQAt6pA",
-      "sinSubtitulos": true,
-      "titulo": "Estopa - Vino tinto (karaoke)",
-      "apartados": [
-        "rumba"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "FKQW--LvgUs",
-      "sinSubtitulos": true,
-      "titulo": "Los Chunguitos - Me quedo contigo (karaoke)",
-      "apartados": [
-        "rumba",
-        "clasicos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "OO6COEF2T98",
-      "sinSubtitulos": true,
-      "titulo": "Peret - Borriquito (karaoke)",
-      "apartados": [
-        "rumba",
-        "clasicos",
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "7CEVHZsQfU4",
-      "sinSubtitulos": true,
-      "titulo": "Azúcar Moreno - Bandido (karaoke)",
-      "apartados": [
-        "rumba",
-        "clasicos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "qX8VKZULCDM",
-      "sinSubtitulos": true,
-      "titulo": "Mecano - La fuerza del destino (karaoke)",
-      "apartados": [
-        "clasicos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "f6plBXsnyQQ",
-      "sinSubtitulos": true,
-      "titulo": "Alaska y Dinarama - A quién le importa (karaoke)",
-      "apartados": [
-        "clasicos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "f5OMc0N2BFE",
-      "sinSubtitulos": true,
-      "titulo": "Loquillo - Cadillac solitario (karaoke)",
-      "apartados": [
-        "clasicos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "AEYOpr9h1kM",
-      "sinSubtitulos": true,
-      "titulo": "Alejandro Sanz y Camila Cabello - Mi persona favorita (karaoke)",
-      "apartados": [
-        "duetos",
-        "pop"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "B11fuYVfQEg",
-      "sinSubtitulos": true,
-      "titulo": "Rozalén y Estopa - Vivir (karaoke)",
-      "apartados": [
-        "duetos",
-        "pop"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "-uY1O0lx5L0",
-      "sinSubtitulos": true,
-      "titulo": "Carlos Vives y Shakira - La bicicleta (karaoke)",
-      "apartados": [
-        "duetos",
-        "rumba"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "z3eN5ESTGdY",
-      "sinSubtitulos": true,
-      "titulo": "Frozen - Hazme un muñeco de nieve (karaoke)",
-      "apartados": [
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "6xWW3fKNk-g",
-      "sinSubtitulos": true,
-      "titulo": "El libro de la selva - Busca lo más vital (karaoke)",
-      "apartados": [
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "U3daEcRg6L4",
-      "sinSubtitulos": true,
-      "titulo": "La sirenita - Bajo el mar (karaoke)",
-      "apartados": [
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "WFT8e-tQ_JU",
-      "sinSubtitulos": true,
-      "titulo": "Aladdín - Un genio tan genial (karaoke)",
-      "apartados": [
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "Wv2Pb1TIRmk",
-      "sinSubtitulos": true,
-      "titulo": "Queen - We Will Rock You (karaoke)",
-      "apartados": [
-        "ingles",
-        "clasicos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "8MeGHWRQyag",
-      "sinSubtitulos": true,
-      "titulo": "The Beatles - Let It Be (karaoke)",
-      "apartados": [
-        "ingles",
-        "clasicos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "6Ixtluu1mA0",
-      "sinSubtitulos": true,
-      "titulo": "Whitney Houston - I Wanna Dance with Somebody (karaoke)",
-      "apartados": [
-        "ingles"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "tCqNQdQDyU4",
-      "sinSubtitulos": true,
-      "titulo": "Taylor Swift - Shake It Off (karaoke)",
-      "apartados": [
-        "ingles",
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "v1f9nZMlco0",
-      "sinSubtitulos": true,
-      "titulo": "La Oreja de Van Gogh - Rosas (karaoke)",
-      "apartados": [
-        "pop"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "l74cWsopq0Q",
-      "sinSubtitulos": true,
-      "titulo": "Amaral - Sin ti no soy nada (karaoke)",
-      "apartados": [
-        "pop"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "0xXBwwaTzqc",
-      "sinSubtitulos": true,
-      "titulo": "El Canto del Loco - Zapatillas (karaoke)",
-      "apartados": [
-        "pop"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "q2FRTAMvdjQ",
-      "sinSubtitulos": true,
-      "titulo": "Alejandro Sanz - Corazón partío (karaoke)",
-      "apartados": [
-        "pop"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "Xkxkm_GV6Cg",
-      "sinSubtitulos": true,
-      "titulo": "Jarabe de Palo - La flaca (karaoke)",
-      "apartados": [
-        "pop",
-        "rumba",
-        "clasicos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "rd_57HN-CSU",
-      "sinSubtitulos": true,
-      "titulo": "Morat - Cómo te atreves (karaoke)",
-      "apartados": [
-        "pop"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "JquPpfYn7Uw",
-      "sinSubtitulos": true,
-      "titulo": "Vicco - Nochentera (karaoke)",
-      "apartados": [
-        "pop"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "9_853n5wwBs",
-      "sinSubtitulos": true,
-      "titulo": "Álvaro Soler - La cintura (karaoke)",
-      "apartados": [
-        "pop",
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "eneAF5smDeU",
-      "sinSubtitulos": true,
-      "titulo": "Malú - Blanco y negro (karaoke)",
-      "apartados": [
-        "pop"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "lWK8hQqwv-w",
-      "sinSubtitulos": true,
-      "titulo": "Manuel Carrasco - Qué bonito es querer (con letra)",
-      "apartados": [
-        "pop",
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "rzt4Y430w2k",
-      "sinSubtitulos": true,
-      "titulo": "Los del Río - Macarena (karaoke)",
-      "apartados": [
-        "rumba",
-        "familia",
-        "clasicos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "PoEKHZ_pSu4",
-      "sinSubtitulos": true,
-      "titulo": "Las Ketchup - Aserejé (karaoke)",
-      "apartados": [
-        "rumba",
-        "familia",
-        "clasicos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "FfU5-RLSPfw",
-      "sinSubtitulos": true,
-      "titulo": "Lolita - Sarandonga (karaoke)",
-      "apartados": [
-        "rumba",
-        "familia",
-        "clasicos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "DeBuHxF0rFA",
-      "sinSubtitulos": true,
-      "titulo": "Chayanne - Torero (karaoke)",
-      "apartados": [
-        "rumba",
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "-ptxgviK9jA",
-      "sinSubtitulos": true,
-      "titulo": "Gipsy Kings - Bamboléo (karaoke)",
-      "apartados": [
-        "rumba",
-        "familia",
-        "clasicos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "2oL3eQ0yf94",
-      "sinSubtitulos": true,
-      "titulo": "Rosario Flores - Qué bonito (karaoke)",
-      "apartados": [
-        "rumba",
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "7JixobgHhYA",
-      "sinSubtitulos": true,
-      "titulo": "Marc Anthony - Vivir mi vida (karaoke)",
-      "apartados": [
-        "rumba",
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "MKyLjHeB2Rw",
-      "sinSubtitulos": true,
-      "titulo": "Niña Pastori - Amor de San Juan (karaoke)",
-      "apartados": [
-        "rumba",
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "CP4apYfUhR4",
-      "sinSubtitulos": true,
-      "titulo": "Andy y Lucas - Son de amores (karaoke)",
-      "apartados": [
-        "rumba"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "aSUbmTRr4vo",
-      "sinSubtitulos": true,
-      "titulo": "David Bisbal - Ave María (karaoke)",
-      "apartados": [
-        "rumba"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "tMa3FjxH5wo",
-      "sinSubtitulos": true,
-      "titulo": "Fórmula V - Eva María (karaoke)",
-      "apartados": [
-        "clasicos",
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "xx7zUTo3HAs",
-      "sinSubtitulos": true,
-      "titulo": "Los Diablos - Un rayo de sol (karaoke)",
-      "apartados": [
-        "clasicos",
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "BwjMOci46Xc",
-      "sinSubtitulos": true,
-      "titulo": "Mocedades - Eres tú (karaoke)",
-      "apartados": [
-        "clasicos",
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "SgXdol_QLvc",
-      "sinSubtitulos": true,
-      "titulo": "Tequila - Salta (karaoke)",
-      "apartados": [
-        "clasicos",
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "NIzFzPy-Sz8",
-      "sinSubtitulos": true,
-      "titulo": "Ana Belén y Víctor Manuel - La puerta de Alcalá (karaoke)",
-      "apartados": [
-        "clasicos",
-        "duetos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "GdtrjGQ-AqA",
-      "sinSubtitulos": true,
-      "titulo": "Luis Miguel - Ahora te puedes marchar (karaoke)",
-      "apartados": [
-        "clasicos",
-        "pop"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "iykhVjHHQqA",
-      "sinSubtitulos": true,
-      "titulo": "Antonio Flores - No dudaría (karaoke)",
-      "apartados": [
-        "clasicos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "p4gAiilP1H4",
-      "sinSubtitulos": true,
-      "titulo": "Mecano - Me colé en una fiesta (karaoke)",
-      "apartados": [
-        "clasicos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "2mDc8XfsSDU",
-      "sinSubtitulos": true,
-      "titulo": "Nacha Pop - La chica de ayer (karaoke)",
-      "apartados": [
-        "clasicos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "LcCyrEkiKrE",
-      "sinSubtitulos": true,
-      "titulo": "Celtas Cortos - 20 de abril (karaoke)",
-      "apartados": [
-        "clasicos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "5PXVycKX-3w",
-      "sinSubtitulos": true,
-      "titulo": "Pimpinela - Olvídame y pega la vuelta (karaoke)",
-      "apartados": [
-        "duetos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "CZjQx5dBHfQ",
-      "sinSubtitulos": true,
-      "titulo": "Álex Ubago y Amaia Montero - Sin miedo a nada (karaoke)",
-      "apartados": [
-        "duetos",
-        "pop"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "Y0qaigfNBUQ",
-      "sinSubtitulos": true,
-      "titulo": "Enrique Iglesias y Juan Luis Guerra - Cuando me enamoro (karaoke)",
-      "apartados": [
-        "duetos",
-        "pop"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "igcWtQtK02o",
-      "sinSubtitulos": true,
-      "titulo": "Carlos Vives y Sebastián Yatra - Robarte un beso (karaoke)",
-      "apartados": [
-        "duetos",
-        "rumba"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "PRtB0k08uvY",
-      "sinSubtitulos": true,
-      "titulo": "Luis Fonsi y Demi Lovato - Échame la culpa (karaoke)",
-      "apartados": [
-        "duetos",
-        "rumba"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "7L24zIcUMX8",
-      "sinSubtitulos": true,
-      "titulo": "Aitana y Ana Guerra - Lo malo (karaoke)",
-      "apartados": [
-        "duetos",
-        "pop"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "_M57hm9zQIc",
-      "sinSubtitulos": true,
-      "titulo": "Don Omar y Lucenzo - Danza Kuduro (karaoke)",
-      "apartados": [
-        "duetos",
-        "rumba"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "2wVhdoaYuI4",
-      "sinSubtitulos": true,
-      "titulo": "J Balvin y Willy William - Mi gente (karaoke)",
-      "apartados": [
-        "duetos",
-        "rumba"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "WvwAbgMMYzo",
-      "sinSubtitulos": true,
-      "titulo": "Nicky Jam y Enrique Iglesias - El perdón (karaoke)",
-      "apartados": [
-        "duetos",
-        "rumba"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "sbT_ozu-NQg",
-      "sinSubtitulos": true,
-      "titulo": "Camilo y Pedro Capó - Tutu (karaoke)",
-      "apartados": [
-        "duetos",
-        "pop"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "InTk6QkidRM",
-      "sinSubtitulos": true,
-      "titulo": "Enredados - Veo en ti la luz (karaoke)",
-      "apartados": [
-        "familia",
-        "duetos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "t0KTmXzEEgs",
-      "sinSubtitulos": true,
-      "titulo": "Coco - Un poco loco (karaoke)",
-      "apartados": [
-        "familia",
-        "duetos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "0mo04Kfae9A",
-      "sinSubtitulos": true,
-      "titulo": "Hércules - De cero a héroe (karaoke)",
-      "apartados": [
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "pbQzuYIn1gM",
-      "sinSubtitulos": true,
-      "titulo": "Mulán - Todo un hombre haré de ti (karaoke)",
-      "apartados": [
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "5CD76MDxca0",
-      "sinSubtitulos": true,
-      "titulo": "La Bella y la Bestia - Bella y Bestia son (karaoke)",
-      "apartados": [
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "IqEJ5Gennk0",
-      "sinSubtitulos": true,
-      "titulo": "Los Aristogatos - Todos quieren ser ya gatos jazz (karaoke)",
-      "apartados": [
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "54kuUfuqS3A",
-      "sinSubtitulos": true,
-      "titulo": "Pocahontas - Colores en el viento (karaoke)",
-      "apartados": [
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "gULAfD4sXa8",
-      "sinSubtitulos": true,
-      "titulo": "El Rey León - El ciclo sin fin (karaoke)",
-      "apartados": [
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "RoP51zLW5ns",
-      "sinSubtitulos": true,
-      "titulo": "Coco - El latido de mi corazón (karaoke)",
-      "apartados": [
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "-ieh2GrxmrI",
-      "sinSubtitulos": true,
-      "titulo": "Madagascar - Quiero mover el bote (con letra)",
-      "apartados": [
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "HwzIjdiNlhM",
-      "sinSubtitulos": true,
-      "titulo": "Gloria Gaynor - I Will Survive (karaoke)",
-      "apartados": [
-        "ingles",
-        "clasicos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "tY_wXDDrllk",
-      "sinSubtitulos": true,
-      "titulo": "Earth, Wind & Fire - September (karaoke)",
-      "apartados": [
-        "ingles",
-        "clasicos",
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "HFb6VHlJP7s",
-      "sinSubtitulos": true,
-      "titulo": "John Lennon - Imagine (karaoke)",
-      "apartados": [
-        "ingles",
-        "clasicos",
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "KaFtqa5YOZY",
-      "sinSubtitulos": true,
-      "titulo": "Village People - Y.M.C.A. (karaoke)",
-      "apartados": [
-        "ingles",
-        "clasicos",
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "J8aiWVi2-wU",
-      "sinSubtitulos": true,
-      "titulo": "Bob Marley - Three Little Birds (karaoke)",
-      "apartados": [
-        "ingles",
-        "clasicos",
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "RQXBz1xtTJs",
-      "sinSubtitulos": true,
-      "titulo": "Journey - Don't Stop Believin' (karaoke)",
-      "apartados": [
-        "ingles",
-        "clasicos"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "76vLNqL7-8w",
-      "sinSubtitulos": true,
-      "titulo": "Pharrell Williams - Happy (karaoke)",
-      "apartados": [
-        "ingles",
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "8A_1q4xiWiI",
-      "sinSubtitulos": true,
-      "titulo": "Katy Perry - Roar (karaoke)",
-      "apartados": [
-        "ingles",
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "MB3FLNrP2Rs",
-      "sinSubtitulos": true,
-      "titulo": "Bruno Mars - Count on Me (karaoke)",
-      "apartados": [
-        "ingles",
-        "familia"
-      ],
-      "coleccion": "kira"
-    },
-    {
-      "id": "o-1IRBz2_OU",
-      "sinSubtitulos": true,
-      "titulo": "Justin Timberlake - Can't Stop the Feeling! (karaoke)",
-      "apartados": [
-        "ingles",
-        "familia"
-      ],
-      "coleccion": "kira"
-    }
-  ]
+ "canciones": [
+  {
+   "id": "8k0Vm-Z1l7I",
+   "titulo": "Estopa - Como Camarón (karaoke)",
+   "apartados": [
+    "pop"
+   ]
+  },
+  {
+   "id": "R32tR0AnPq0",
+   "titulo": "Sergio Dalma - Bailar Pegados (karaoke)",
+   "apartados": [
+    "clasicos"
+   ]
+  },
+  {
+   "id": "VmyxJilvHuc",
+   "titulo": "Fito y Fitipaldis - Soldadito Marinero (karaoke)",
+   "apartados": [
+    "clasicos"
+   ]
+  },
+  {
+   "id": "LfLY91j9WwU",
+   "titulo": "Leiva - Como si fueras a morir mañana (karaoke)",
+   "apartados": [
+    "pop"
+   ]
+  },
+  {
+   "id": "Qf6Hi8TuvCA",
+   "titulo": "Efecto Pasillo - Pan y Mantequilla (Karaoke)",
+   "apartados": [
+    "pop"
+   ]
+  },
+  {
+   "id": "BTViivdQ0_o",
+   "sinSubtitulos": true,
+   "titulo": "Veintiuno y Love of Lesbian - La vida moderna (con letra)",
+   "apartados": [
+    "pop"
+   ]
+  },
+  {
+   "id": "gNDkajxGgzk",
+   "sinSubtitulos": true,
+   "titulo": "Los Sencillos - Bonito es (con letra)",
+   "apartados": [
+    "pop"
+   ]
+  },
+  {
+   "id": "tOnXsgR1dR0",
+   "sinSubtitulos": true,
+   "titulo": "Pignoise y Melendi - Estoy enfermo (con letra)",
+   "apartados": [
+    "pop"
+   ]
+  },
+  {
+   "id": "FDaE9SgBtB4",
+   "reemplaza": "AJhQ9xkx1bc",
+   "sinSubtitulos": true,
+   "titulo": "Shakira - Waka Waka (Esto es África) (karaoke)",
+   "apartados": [
+    "rumba",
+    "familia"
+   ]
+  },
+  {
+   "id": "zOI19ixtcqE",
+   "reemplaza": "3W8CKKF_jjA",
+   "sinSubtitulos": true,
+   "titulo": "Paula Rojo - Si me voy (Cups) (con letra)",
+   "apartados": [
+    "pop"
+   ]
+  },
+  {
+   "id": "0AUcMip7M_Q",
+   "sinSubtitulos": true,
+   "titulo": "Muchachito Bombo Infierno - Siempre que quiera (con letra)",
+   "apartados": [
+    "rumba"
+   ]
+  },
+  {
+   "id": "e7LjugT4fvM",
+   "sinSubtitulos": true,
+   "titulo": "Carlos Baute y Marta Sánchez - Colgando en tus manos (karaoke dúo)",
+   "apartados": [
+    "duetos"
+   ]
+  },
+  {
+   "id": "K1GZONO55bw",
+   "reemplaza": "2jRN-XRsVwk",
+   "sinSubtitulos": true,
+   "titulo": "Eminem y Rihanna - Love the Way You Lie (karaoke)",
+   "apartados": [
+    "duetos",
+    "ingles"
+   ]
+  },
+  {
+   "id": "MUAjTGceHAM",
+   "sinSubtitulos": true,
+   "titulo": "Nino Bravo - Un beso y una flor (karaoke)",
+   "apartados": [
+    "clasicos"
+   ]
+  },
+  {
+   "id": "jw1B_A3fk-4",
+   "reemplaza": "4-W6srpo3y4",
+   "sinSubtitulos": true,
+   "titulo": "Thiago Navarro Music - Bonito, Bonito (con letra)",
+   "apartados": [
+    "rumba",
+    "familia"
+   ]
+  },
+  {
+   "id": "DdyjQD0xqLU",
+   "sinSubtitulos": true,
+   "titulo": "Antonio Molina - Soy minero (con letra)",
+   "apartados": [
+    "clasicos"
+   ]
+  },
+  {
+   "id": "AuEOMuYZtx0",
+   "sinSubtitulos": true,
+   "titulo": "Aladdín y Jasmín - Un mundo ideal (karaoke)",
+   "apartados": [
+    "duetos",
+    "familia"
+   ]
+  },
+  {
+   "id": "NGlRWhmQb7Q",
+   "sinSubtitulos": true,
+   "titulo": "Camela - Cuando zarpa el amor (karaoke)",
+   "apartados": [
+    "rumba"
+   ]
+  },
+  {
+   "id": "glmfrOf2-HU",
+   "sinSubtitulos": true,
+   "titulo": "Camela - Háblale de mí (karaoke)",
+   "apartados": [
+    "rumba"
+   ]
+  },
+  {
+   "id": "BvntAsiRFyA",
+   "sinSubtitulos": true,
+   "titulo": "Camela - Ya se acabó el tener dueño (karaoke)",
+   "apartados": [
+    "rumba"
+   ]
+  },
+  {
+   "id": "7c3fhhtMEhs",
+   "sinSubtitulos": true,
+   "titulo": "Limahl - Never Ending Story (La historia interminable) (karaoke)",
+   "apartados": [
+    "ingles"
+   ]
+  },
+  {
+   "id": "7NCQ-ZdV64s",
+   "sinSubtitulos": true,
+   "titulo": "Dove Cameron - If Only (Los Descendientes) (con letra)",
+   "apartados": [
+    "ingles",
+    "familia"
+   ]
+  },
+  {
+   "id": "eFzPy5d7oFo",
+   "sinSubtitulos": true,
+   "titulo": "David Rees - De ellos aprendí (con letra)",
+   "apartados": [
+    "pop",
+    "familia"
+   ]
+  },
+  {
+   "id": "2pkfqL-W7Zc",
+   "sinSubtitulos": true,
+   "titulo": "El Canto del Loco - Una foto en blanco y negro (karaoke)",
+   "apartados": [
+    "pop"
+   ]
+  },
+  {
+   "id": "KCRe7Z94s3o",
+   "sinSubtitulos": true,
+   "titulo": "Fito y Fitipaldis - La casa por el tejado (karaoke)",
+   "apartados": [
+    "clasicos"
+   ]
+  },
+  {
+   "id": "oQJRvN__NCk",
+   "sinSubtitulos": true,
+   "titulo": "Melendi y HA-ASH - Destino o casualidad (karaoke)",
+   "apartados": [
+    "pop",
+    "duetos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "zZY3hhdkw38",
+   "sinSubtitulos": true,
+   "titulo": "Dani Martín - Cero (karaoke)",
+   "apartados": [
+    "pop"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "XztAEoeh8Zo",
+   "sinSubtitulos": true,
+   "titulo": "Pablo Alborán - Solamente tú (karaoke)",
+   "apartados": [
+    "pop"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "v4tRILorHEM",
+   "sinSubtitulos": true,
+   "titulo": "Rozalén - La puerta violeta (karaoke)",
+   "apartados": [
+    "pop"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "bMdXVdEPaPo",
+   "sinSubtitulos": true,
+   "titulo": "Vanesa Martín - Complicidad (con letra)",
+   "apartados": [
+    "pop"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "AFwxfyV6KjA",
+   "sinSubtitulos": true,
+   "titulo": "Zzoilo y Aitana - Mon amour (karaoke)",
+   "apartados": [
+    "pop",
+    "duetos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "5kTywfvLzw4",
+   "sinSubtitulos": true,
+   "titulo": "Sebastián Yatra - Tacones rojos (karaoke)",
+   "apartados": [
+    "pop",
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "PiUfVrMfEcM",
+   "sinSubtitulos": true,
+   "titulo": "Camilo - Vida de rico (karaoke)",
+   "apartados": [
+    "pop",
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "enBGStvJzMA",
+   "sinSubtitulos": true,
+   "titulo": "Estopa - La raja de tu falda (karaoke)",
+   "apartados": [
+    "rumba"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "v4QzNGBelOk",
+   "sinSubtitulos": true,
+   "titulo": "Melendi - Caminando por la vida (karaoke)",
+   "apartados": [
+    "rumba"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "tTg0fOti9nc",
+   "sinSubtitulos": true,
+   "titulo": "Rosario Flores - Como quieres que te quiera (karaoke)",
+   "apartados": [
+    "rumba"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "NZXjhgmNW4U",
+   "sinSubtitulos": true,
+   "titulo": "Andy y Lucas - Tanto la quería (karaoke)",
+   "apartados": [
+    "rumba",
+    "duetos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "hWcTF_lLhIk",
+   "sinSubtitulos": true,
+   "titulo": "David Bisbal - Bulería (karaoke)",
+   "apartados": [
+    "rumba"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "pJOVtwsyBlg",
+   "sinSubtitulos": true,
+   "titulo": "Gente de Zona y Marc Anthony - La gozadera (karaoke)",
+   "apartados": [
+    "rumba",
+    "duetos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "vwr5ULR-awI",
+   "sinSubtitulos": true,
+   "titulo": "Mecano - Hijo de la luna (karaoke)",
+   "apartados": [
+    "clasicos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "LsWYt2vDBJA",
+   "sinSubtitulos": true,
+   "titulo": "Hombres G - Devuélveme a mi chica (karaoke)",
+   "apartados": [
+    "clasicos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "GC71e25FwwI",
+   "sinSubtitulos": true,
+   "titulo": "Los Secretos - Déjame (karaoke)",
+   "apartados": [
+    "clasicos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "9-bLqOYXwvY",
+   "sinSubtitulos": true,
+   "titulo": "Joaquín Sabina - Y nos dieron las diez (karaoke)",
+   "apartados": [
+    "clasicos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "MhI1ZOOhc7Y",
+   "sinSubtitulos": true,
+   "titulo": "Rocío Dúrcal - La gata bajo la lluvia (karaoke)",
+   "apartados": [
+    "clasicos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "t5rhRwTQByQ",
+   "sinSubtitulos": true,
+   "titulo": "Camilo Sesto - Vivir así es morir de amor (karaoke)",
+   "apartados": [
+    "clasicos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "-evbZHCyV7o",
+   "sinSubtitulos": true,
+   "titulo": "Raphael - Mi gran noche (karaoke)",
+   "apartados": [
+    "clasicos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "FynXV_rvm6M",
+   "sinSubtitulos": true,
+   "titulo": "Shakira y Alejandro Sanz - La tortura (karaoke)",
+   "apartados": [
+    "duetos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "MK7iKeOxYTs",
+   "sinSubtitulos": true,
+   "titulo": "David Bisbal y Chenoa - Escondidos (karaoke)",
+   "apartados": [
+    "duetos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "hVW2G5CzrrI",
+   "sinSubtitulos": true,
+   "titulo": "Luis Fonsi y Daddy Yankee - Despacito (karaoke)",
+   "apartados": [
+    "duetos",
+    "rumba"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "mgPf4mYE-fw",
+   "sinSubtitulos": true,
+   "titulo": "Enrique Iglesias, Descemer Bueno y Gente de Zona - Bailando (karaoke)",
+   "apartados": [
+    "duetos",
+    "rumba"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "bFdAy-DAkEo",
+   "sinSubtitulos": true,
+   "titulo": "Frozen - Suéltalo (karaoke)",
+   "apartados": [
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "ocgZRpMQkMg",
+   "sinSubtitulos": true,
+   "titulo": "Carlos Rivera - Recuérdame, de Coco (karaoke)",
+   "apartados": [
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "cb0vq7bxABg",
+   "sinSubtitulos": true,
+   "titulo": "Encanto - No se habla de Bruno (con letra)",
+   "apartados": [
+    "familia",
+    "duetos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "4dg19OqBz8A",
+   "sinSubtitulos": true,
+   "titulo": "Vaiana - Cuán lejos voy (karaoke)",
+   "apartados": [
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "TQMT0E4s94U",
+   "sinSubtitulos": true,
+   "titulo": "Toy Story - Hay un amigo en mí (karaoke)",
+   "apartados": [
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "cDocQ5wSZbA",
+   "sinSubtitulos": true,
+   "titulo": "El Rey León - Hakuna Matata (karaoke)",
+   "apartados": [
+    "familia",
+    "duetos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "a3vO3thiYV4",
+   "sinSubtitulos": true,
+   "titulo": "ABBA - Dancing Queen (karaoke)",
+   "apartados": [
+    "ingles"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "doWWkG2gPPE",
+   "sinSubtitulos": true,
+   "titulo": "Adele - Hello (karaoke)",
+   "apartados": [
+    "ingles"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "81fqZFW2CYY",
+   "sinSubtitulos": true,
+   "titulo": "Ed Sheeran - Perfect (karaoke)",
+   "apartados": [
+    "ingles"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "uHHfklqo3Ig",
+   "sinSubtitulos": true,
+   "titulo": "Dua Lipa - Levitating (karaoke)",
+   "apartados": [
+    "ingles"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "A93QU1aqWZI",
+   "sinSubtitulos": true,
+   "titulo": "Imagine Dragons - Believer (karaoke)",
+   "apartados": [
+    "ingles"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "BRdS4oyOCWE",
+   "sinSubtitulos": true,
+   "titulo": "Coldplay - Viva la vida (karaoke)",
+   "apartados": [
+    "ingles"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "SJR4N0hSmw4",
+   "sinSubtitulos": true,
+   "titulo": "Mark Ronson y Bruno Mars - Uptown Funk (karaoke)",
+   "apartados": [
+    "ingles"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "gypz_QOUhe0",
+   "sinSubtitulos": true,
+   "titulo": "Leiva - Terriblemente cruel (karaoke)",
+   "apartados": [
+    "pop"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "EJY6MVsSrcw",
+   "sinSubtitulos": true,
+   "titulo": "Melendi - Tu jardín con enanitos (karaoke)",
+   "apartados": [
+    "pop"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "m0xOa1XFE_w",
+   "sinSubtitulos": true,
+   "titulo": "Aitana - Vas a quedarte (karaoke)",
+   "apartados": [
+    "pop"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "fBBjSx3veMY",
+   "sinSubtitulos": true,
+   "titulo": "Pablo López - El patio (karaoke)",
+   "apartados": [
+    "pop"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "dkYCwQAt6pA",
+   "sinSubtitulos": true,
+   "titulo": "Estopa - Vino tinto (karaoke)",
+   "apartados": [
+    "rumba"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "FKQW--LvgUs",
+   "sinSubtitulos": true,
+   "titulo": "Los Chunguitos - Me quedo contigo (karaoke)",
+   "apartados": [
+    "rumba",
+    "clasicos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "OO6COEF2T98",
+   "sinSubtitulos": true,
+   "titulo": "Peret - Borriquito (karaoke)",
+   "apartados": [
+    "rumba",
+    "clasicos",
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "7CEVHZsQfU4",
+   "sinSubtitulos": true,
+   "titulo": "Azúcar Moreno - Bandido (karaoke)",
+   "apartados": [
+    "rumba",
+    "clasicos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "qX8VKZULCDM",
+   "sinSubtitulos": true,
+   "titulo": "Mecano - La fuerza del destino (karaoke)",
+   "apartados": [
+    "clasicos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "f6plBXsnyQQ",
+   "sinSubtitulos": true,
+   "titulo": "Alaska y Dinarama - A quién le importa (karaoke)",
+   "apartados": [
+    "clasicos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "f5OMc0N2BFE",
+   "sinSubtitulos": true,
+   "titulo": "Loquillo - Cadillac solitario (karaoke)",
+   "apartados": [
+    "clasicos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "AEYOpr9h1kM",
+   "sinSubtitulos": true,
+   "titulo": "Alejandro Sanz y Camila Cabello - Mi persona favorita (karaoke)",
+   "apartados": [
+    "duetos",
+    "pop"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "B11fuYVfQEg",
+   "sinSubtitulos": true,
+   "titulo": "Rozalén y Estopa - Vivir (karaoke)",
+   "apartados": [
+    "duetos",
+    "pop"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "-uY1O0lx5L0",
+   "sinSubtitulos": true,
+   "titulo": "Carlos Vives y Shakira - La bicicleta (karaoke)",
+   "apartados": [
+    "duetos",
+    "rumba"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "z3eN5ESTGdY",
+   "sinSubtitulos": true,
+   "titulo": "Frozen - Hazme un muñeco de nieve (karaoke)",
+   "apartados": [
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "6xWW3fKNk-g",
+   "sinSubtitulos": true,
+   "titulo": "El libro de la selva - Busca lo más vital (karaoke)",
+   "apartados": [
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "U3daEcRg6L4",
+   "sinSubtitulos": true,
+   "titulo": "La sirenita - Bajo el mar (karaoke)",
+   "apartados": [
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "WFT8e-tQ_JU",
+   "sinSubtitulos": true,
+   "titulo": "Aladdín - Un genio tan genial (karaoke)",
+   "apartados": [
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "Wv2Pb1TIRmk",
+   "sinSubtitulos": true,
+   "titulo": "Queen - We Will Rock You (karaoke)",
+   "apartados": [
+    "ingles",
+    "clasicos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "8MeGHWRQyag",
+   "sinSubtitulos": true,
+   "titulo": "The Beatles - Let It Be (karaoke)",
+   "apartados": [
+    "ingles",
+    "clasicos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "6Ixtluu1mA0",
+   "sinSubtitulos": true,
+   "titulo": "Whitney Houston - I Wanna Dance with Somebody (karaoke)",
+   "apartados": [
+    "ingles"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "tCqNQdQDyU4",
+   "sinSubtitulos": true,
+   "titulo": "Taylor Swift - Shake It Off (karaoke)",
+   "apartados": [
+    "ingles",
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "v1f9nZMlco0",
+   "sinSubtitulos": true,
+   "titulo": "La Oreja de Van Gogh - Rosas (karaoke)",
+   "apartados": [
+    "pop"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "l74cWsopq0Q",
+   "sinSubtitulos": true,
+   "titulo": "Amaral - Sin ti no soy nada (karaoke)",
+   "apartados": [
+    "pop"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "0xXBwwaTzqc",
+   "sinSubtitulos": true,
+   "titulo": "El Canto del Loco - Zapatillas (karaoke)",
+   "apartados": [
+    "pop"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "q2FRTAMvdjQ",
+   "sinSubtitulos": true,
+   "titulo": "Alejandro Sanz - Corazón partío (karaoke)",
+   "apartados": [
+    "pop"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "Xkxkm_GV6Cg",
+   "sinSubtitulos": true,
+   "titulo": "Jarabe de Palo - La flaca (karaoke)",
+   "apartados": [
+    "pop",
+    "rumba",
+    "clasicos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "rd_57HN-CSU",
+   "sinSubtitulos": true,
+   "titulo": "Morat - Cómo te atreves (karaoke)",
+   "apartados": [
+    "pop"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "JquPpfYn7Uw",
+   "sinSubtitulos": true,
+   "titulo": "Vicco - Nochentera (karaoke)",
+   "apartados": [
+    "pop"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "9_853n5wwBs",
+   "sinSubtitulos": true,
+   "titulo": "Álvaro Soler - La cintura (karaoke)",
+   "apartados": [
+    "pop",
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "eneAF5smDeU",
+   "sinSubtitulos": true,
+   "titulo": "Malú - Blanco y negro (karaoke)",
+   "apartados": [
+    "pop"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "lWK8hQqwv-w",
+   "sinSubtitulos": true,
+   "titulo": "Manuel Carrasco - Qué bonito es querer (con letra)",
+   "apartados": [
+    "pop",
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "rzt4Y430w2k",
+   "sinSubtitulos": true,
+   "titulo": "Los del Río - Macarena (karaoke)",
+   "apartados": [
+    "rumba",
+    "familia",
+    "clasicos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "PoEKHZ_pSu4",
+   "sinSubtitulos": true,
+   "titulo": "Las Ketchup - Aserejé (karaoke)",
+   "apartados": [
+    "rumba",
+    "familia",
+    "clasicos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "FfU5-RLSPfw",
+   "sinSubtitulos": true,
+   "titulo": "Lolita - Sarandonga (karaoke)",
+   "apartados": [
+    "rumba",
+    "familia",
+    "clasicos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "DeBuHxF0rFA",
+   "sinSubtitulos": true,
+   "titulo": "Chayanne - Torero (karaoke)",
+   "apartados": [
+    "rumba",
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "-ptxgviK9jA",
+   "sinSubtitulos": true,
+   "titulo": "Gipsy Kings - Bamboléo (karaoke)",
+   "apartados": [
+    "rumba",
+    "familia",
+    "clasicos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "2oL3eQ0yf94",
+   "sinSubtitulos": true,
+   "titulo": "Rosario Flores - Qué bonito (karaoke)",
+   "apartados": [
+    "rumba",
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "7JixobgHhYA",
+   "sinSubtitulos": true,
+   "titulo": "Marc Anthony - Vivir mi vida (karaoke)",
+   "apartados": [
+    "rumba",
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "MKyLjHeB2Rw",
+   "sinSubtitulos": true,
+   "titulo": "Niña Pastori - Amor de San Juan (karaoke)",
+   "apartados": [
+    "rumba",
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "CP4apYfUhR4",
+   "sinSubtitulos": true,
+   "titulo": "Andy y Lucas - Son de amores (karaoke)",
+   "apartados": [
+    "rumba"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "aSUbmTRr4vo",
+   "sinSubtitulos": true,
+   "titulo": "David Bisbal - Ave María (karaoke)",
+   "apartados": [
+    "rumba"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "tMa3FjxH5wo",
+   "sinSubtitulos": true,
+   "titulo": "Fórmula V - Eva María (karaoke)",
+   "apartados": [
+    "clasicos",
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "xx7zUTo3HAs",
+   "sinSubtitulos": true,
+   "titulo": "Los Diablos - Un rayo de sol (karaoke)",
+   "apartados": [
+    "clasicos",
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "BwjMOci46Xc",
+   "sinSubtitulos": true,
+   "titulo": "Mocedades - Eres tú (karaoke)",
+   "apartados": [
+    "clasicos",
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "SgXdol_QLvc",
+   "sinSubtitulos": true,
+   "titulo": "Tequila - Salta (karaoke)",
+   "apartados": [
+    "clasicos",
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "NIzFzPy-Sz8",
+   "sinSubtitulos": true,
+   "titulo": "Ana Belén y Víctor Manuel - La puerta de Alcalá (karaoke)",
+   "apartados": [
+    "clasicos",
+    "duetos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "GdtrjGQ-AqA",
+   "sinSubtitulos": true,
+   "titulo": "Luis Miguel - Ahora te puedes marchar (karaoke)",
+   "apartados": [
+    "clasicos",
+    "pop"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "iykhVjHHQqA",
+   "sinSubtitulos": true,
+   "titulo": "Antonio Flores - No dudaría (karaoke)",
+   "apartados": [
+    "clasicos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "p4gAiilP1H4",
+   "sinSubtitulos": true,
+   "titulo": "Mecano - Me colé en una fiesta (karaoke)",
+   "apartados": [
+    "clasicos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "2mDc8XfsSDU",
+   "sinSubtitulos": true,
+   "titulo": "Nacha Pop - La chica de ayer (karaoke)",
+   "apartados": [
+    "clasicos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "LcCyrEkiKrE",
+   "sinSubtitulos": true,
+   "titulo": "Celtas Cortos - 20 de abril (karaoke)",
+   "apartados": [
+    "clasicos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "5PXVycKX-3w",
+   "sinSubtitulos": true,
+   "titulo": "Pimpinela - Olvídame y pega la vuelta (karaoke)",
+   "apartados": [
+    "duetos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "CZjQx5dBHfQ",
+   "sinSubtitulos": true,
+   "titulo": "Álex Ubago y Amaia Montero - Sin miedo a nada (karaoke)",
+   "apartados": [
+    "duetos",
+    "pop"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "Y0qaigfNBUQ",
+   "sinSubtitulos": true,
+   "titulo": "Enrique Iglesias y Juan Luis Guerra - Cuando me enamoro (karaoke)",
+   "apartados": [
+    "duetos",
+    "pop"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "igcWtQtK02o",
+   "sinSubtitulos": true,
+   "titulo": "Carlos Vives y Sebastián Yatra - Robarte un beso (karaoke)",
+   "apartados": [
+    "duetos",
+    "rumba"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "PRtB0k08uvY",
+   "sinSubtitulos": true,
+   "titulo": "Luis Fonsi y Demi Lovato - Échame la culpa (karaoke)",
+   "apartados": [
+    "duetos",
+    "rumba"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "7L24zIcUMX8",
+   "sinSubtitulos": true,
+   "titulo": "Aitana y Ana Guerra - Lo malo (karaoke)",
+   "apartados": [
+    "duetos",
+    "pop"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "_M57hm9zQIc",
+   "sinSubtitulos": true,
+   "titulo": "Don Omar y Lucenzo - Danza Kuduro (karaoke)",
+   "apartados": [
+    "duetos",
+    "rumba"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "2wVhdoaYuI4",
+   "sinSubtitulos": true,
+   "titulo": "J Balvin y Willy William - Mi gente (karaoke)",
+   "apartados": [
+    "duetos",
+    "rumba"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "WvwAbgMMYzo",
+   "sinSubtitulos": true,
+   "titulo": "Nicky Jam y Enrique Iglesias - El perdón (karaoke)",
+   "apartados": [
+    "duetos",
+    "rumba"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "sbT_ozu-NQg",
+   "sinSubtitulos": true,
+   "titulo": "Camilo y Pedro Capó - Tutu (karaoke)",
+   "apartados": [
+    "duetos",
+    "pop"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "InTk6QkidRM",
+   "sinSubtitulos": true,
+   "titulo": "Enredados - Veo en ti la luz (karaoke)",
+   "apartados": [
+    "familia",
+    "duetos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "t0KTmXzEEgs",
+   "sinSubtitulos": true,
+   "titulo": "Coco - Un poco loco (karaoke)",
+   "apartados": [
+    "familia",
+    "duetos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "0mo04Kfae9A",
+   "sinSubtitulos": true,
+   "titulo": "Hércules - De cero a héroe (karaoke)",
+   "apartados": [
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "pbQzuYIn1gM",
+   "sinSubtitulos": true,
+   "titulo": "Mulán - Todo un hombre haré de ti (karaoke)",
+   "apartados": [
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "5CD76MDxca0",
+   "sinSubtitulos": true,
+   "titulo": "La Bella y la Bestia - Bella y Bestia son (karaoke)",
+   "apartados": [
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "IqEJ5Gennk0",
+   "sinSubtitulos": true,
+   "titulo": "Los Aristogatos - Todos quieren ser ya gatos jazz (karaoke)",
+   "apartados": [
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "54kuUfuqS3A",
+   "sinSubtitulos": true,
+   "titulo": "Pocahontas - Colores en el viento (karaoke)",
+   "apartados": [
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "gULAfD4sXa8",
+   "sinSubtitulos": true,
+   "titulo": "El Rey León - El ciclo sin fin (karaoke)",
+   "apartados": [
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "RoP51zLW5ns",
+   "sinSubtitulos": true,
+   "titulo": "Coco - El latido de mi corazón (karaoke)",
+   "apartados": [
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "-ieh2GrxmrI",
+   "sinSubtitulos": true,
+   "titulo": "Madagascar - Quiero mover el bote (con letra)",
+   "apartados": [
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "HwzIjdiNlhM",
+   "sinSubtitulos": true,
+   "titulo": "Gloria Gaynor - I Will Survive (karaoke)",
+   "apartados": [
+    "ingles",
+    "clasicos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "tY_wXDDrllk",
+   "sinSubtitulos": true,
+   "titulo": "Earth, Wind & Fire - September (karaoke)",
+   "apartados": [
+    "ingles",
+    "clasicos",
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "HFb6VHlJP7s",
+   "sinSubtitulos": true,
+   "titulo": "John Lennon - Imagine (karaoke)",
+   "apartados": [
+    "ingles",
+    "clasicos",
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "KaFtqa5YOZY",
+   "sinSubtitulos": true,
+   "titulo": "Village People - Y.M.C.A. (karaoke)",
+   "apartados": [
+    "ingles",
+    "clasicos",
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "J8aiWVi2-wU",
+   "sinSubtitulos": true,
+   "titulo": "Bob Marley - Three Little Birds (karaoke)",
+   "apartados": [
+    "ingles",
+    "clasicos",
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "RQXBz1xtTJs",
+   "sinSubtitulos": true,
+   "titulo": "Journey - Don't Stop Believin' (karaoke)",
+   "apartados": [
+    "ingles",
+    "clasicos"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "76vLNqL7-8w",
+   "sinSubtitulos": true,
+   "titulo": "Pharrell Williams - Happy (karaoke)",
+   "apartados": [
+    "ingles",
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "8A_1q4xiWiI",
+   "sinSubtitulos": true,
+   "titulo": "Katy Perry - Roar (karaoke)",
+   "apartados": [
+    "ingles",
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "MB3FLNrP2Rs",
+   "sinSubtitulos": true,
+   "titulo": "Bruno Mars - Count on Me (karaoke)",
+   "apartados": [
+    "ingles",
+    "familia"
+   ],
+   "coleccion": "kira"
+  },
+  {
+   "id": "o-1IRBz2_OU",
+   "sinSubtitulos": true,
+   "titulo": "Justin Timberlake - Can't Stop the Feeling! (karaoke)",
+   "apartados": [
+    "ingles",
+    "familia"
+   ],
+   "coleccion": "kira"
+  }
+ ]
 }
