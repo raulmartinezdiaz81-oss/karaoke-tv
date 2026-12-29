@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Karaoke</title>
-<!-- Karaoke web v39 · pack de funciones y avatares 3D modernos de jugador (personajes con volumen, brillo y sombra hechos en la propia página, sin imágenes externas; los jugadores de antes conservan nombre, puntos e historial con su avatar 3D equivalente): barra de tono en directo al cantar (nota y si subes o bajas), bonus por frase cantada bien entera, racha que multiplica si cantas bien seguido y baja si se corta, dificultad del juez fácil/normal/duro guardada en el aparato y la misma en el micro de la TV, cola de canciones con quién canta cada una (ver, quitar y siguiente preparada al terminar) y favoritas con estrella más apartado de favoritas y de últimas cantadas · v38 · dos colecciones sin mezclarse: «🏠 Karaoke de la casa» con las canciones vuestras de siempre y «🎤 Elegidas por Kira» con 60 canciones nuevas elegidas por Kira, cada una con sus secciones Pop español / Rumba y fiesta / Clásicos / Duetos / Familia / En inglés; el buscador encuentra en las dos y dice de dónde es cada una; cantar suelto, partidas y dueto pueden elegir de cualquiera de las dos · v37 · en el detalle del cantante, las tarjetas «Ranking general» y «Ranking de partidas» se pueden pulsar (mando o dedo) para ver solo esas canciones con los puntos y estrellas de cada una; la tarjeta activa se marca en amarillo con ✓ y pulsándola otra vez, o con «Ver todas», vuelven todas juntas · v36 · detalle del cantante más compacto y bonito: cabecera corta con avatar, nombre y botones Editar/Eliminar, resumen de puntos general/partidas/mejor canción en tarjetas y lista de canciones con filas compactas, para ver más de un vistazo en la TV sin perder el mando · v35 · elegir cantante con el mando sin saltos: bajar desde el modo de juego entra en los cantantes y en añadir jugador, el foco amarillo se queda en el botón pulsado al marcar, y cada cantante se puede editar (nombre y avatar, conservando puntos e historial) o eliminar con doble validación y «No» marcado por defecto; si está en una partida en curso no se elimina hasta terminarla o cancelarla · v34 · en la TV las listas largas se recorren enteras con el mando: las filas de canciones del detalle del jugador y del historial de partidas se pueden marcar en amarillo con flechas arriba/abajo y la pantalla se desplaza siguiendo el foco, con botón de volver arriba y abajo; si no hay nada más en esa dirección, la flecha desplaza la página · v33 · al tocar un jugador en cualquier ranking salen TODAS sus canciones guardadas juntas, marcadas turno libre, en partida o dueto, sin que falten por venir del otro ranking; las de antes de guardarse canción a canción se avisan en cristiano y no se inventan · v32 · juez más duro y más real: solo puntúa cantando de verdad, con voz cerca, entonada, cambiando de tono y de sílabas en frases; una nota fija, un tarareo plano, ruido, golpes, hablar sin entonar o la música sola puntúan nada o casi nada y no regalan estrellas; cantar normal sigue puntuando y dando estrellas · v31 · al terminar la canción el turno se cierra solo y sale la pantalla de fin con puntos y estrellas, sin quedarse en pantalla negra: además del aviso de fin de YouTube, un vigilante mira el progreso y el estado del reproductor y cierra una sola vez al llegar al final, sin cerrar si está en pausa o cargando · v30 · barra de progreso de la canción al cantar: lo que lleva, la barra y lo que queda («quedan 1:23») con la duración real que da el vídeo; si el vídeo no da duración, lo dice sin inventar · juez para iOS/Safari: la tablet/iPhone haciendo de micro (o cantando en el propio aparato) normaliza la ganancia de la voz floja que entrega Safari, sin cancelación de eco que la tape y con umbrales de claridad/voz cercana propios, para que cantando cerca puntúe y dé estrellas como en Android; la música sola sigue a 0 puntos y 0 estrellas también en iOS · v29 · el buscador de canciones sale de encima del almacén y va en la columna de la derecha de la pantalla principal, con los botones principales, sin estorbar a los apartados; en el móvil va arriba del todo, antes de las canciones, y sigue buscando igual · v28 · almacén organizado por apartados de tipo de música: buscador arriba, tarjetas grandes Todas / Pop español / Rumba y fiesta / Clásicos / Duetos / Familia / En inglés con cuántas canciones tiene cada uno, al tocar un apartado salen solo sus canciones con foto y marca de karaoke que marca la palabra o letra fija, botón de volver a los apartados y una canción puede estar en dos; elegir canción en partidas y dueto también por apartados; las canciones nuevas pueden llevar «apartados» en canciones.json y si no lo llevan salen en Todas y se clasifican por lo que se pueda · v27 · los botones agrupados de la pantalla principal son desplegables: «Rankings e historial» y «Reiniciar ranking / añadir canción» despliegan sus opciones ahí mismo, debajo del botón, sin ir a otra pantalla, y se pueden plegar con mando o dedo · v26 · «Añadir jugador», «Usar el móvil» (micro de la TV / conectar el móvil) y «Cambiar de aparato (TV / móvil)» también como botones principales separados de la pantalla principal, junto a los agrupados; cambiar de aparato lleva a elegir dónde estás sin perder canciones, jugadores, puntos ni emparejamiento, y se puede volver sin cambiar nada · v25 · pantalla principal más limpia: a la derecha un botón «🏆 Rankings e historial» abre el ranking general completo, el de partidas y el historial; otro botón junta «Reiniciar ranking general» (sigue pidiendo doble validación) y «Añadir canción»; y «Reiniciar la aplicación y traer lo nuevo» queda aparte como estaba · v24 · móvil con letra grande del sistema: escala de letra fijada dentro de la app, el diseño de móvil tumbado solo entra en horizontal (en vertical las tarjetas de elegir van una debajo de otra aunque el alto útil sea pequeño) y ningún texto se sale de su tarjeta; cantando en el propio móvil el juez local ya oye la voz (la función propia performance() pisaba window.performance y el micrófono web moría al arrancar; renombrada), arranca el audio en el toque, reanuda si el navegador lo deja suspendido, usa umbrales para voz y música en el mismo aparato y, si el micrófono está bloqueado, lo dice en cristiano con botón para permitirlo y reintentar; la TV queda como estaba · v23 · diseño móvil web reacondicionado solo para el móvil (vertical y horizontal, barras del navegador y zona segura): tarjetas y botones compactos y enteros, vídeo a todo el ancho al cantar, panel del juez que llena sin huecos y nada cortado ni saliéndose; la TV, el juez, las canciones, los rankings, las partidas y el historial quedan como estaban · v22 · «Bonito, Bonito» con vídeo que sí se reproduce dentro (el anterior lo tenía bloqueado; se sustituye solo en el almacén, sin duplicar) y las canciones se piden por las tres vías de GitHub y se juntan, para que una copia vieja de caché no deje fuera las nuevas ni los cambios · v21 · sin cantar, cero: la calibración solo cuenta con la música sonando de verdad, la música de fondo no da puntos ni la primera estrella, y la primera estrella solo llega cantando con voz entonada cerca del micro · v20 · ranking de partidas separado del general: los puntos de partidas con más gente van solo al ranking de partidas y los de cantar suelto solo al general, sin mezclarse; historial de partidas guardado entre visitas con fecha, jugadores, canciones, puntos y ganador, y detalle al tocar cada partida · v19 · estrellas según lo que hagas: índice del juez 0-100 (afinación 50 + constancia 40 + aguante 10), de 1 a 5 estrellas con bandas estrechas, en directo en el panel y explicado al final en cristiano; parar pronto pone tope; dueto y detalle del ranking guardan las mismas estrellas · v18 · reiniciar el ranking general pide doble validación en cristiano (dos pantallas de confirmación, «No» marcado por defecto, mando y dedo) para que no se borre por un toque sin querer · Waka Waka cambiado a karaoke de verdad que marca la palabra (KaraokeMedia, en español, sustituye al vídeo con letra sin duplicar) · v17: panel del juez sin salirse: botones Terminar/YouTube/Cancelar en tres columnas que encogen dentro de la tarjeta, completos en TV y móvil · «Si me voy» de Paula Rojo cambiado al lyric vídeo que sí se incrusta (la copia bloqueada por UMG se sustituye sola en el almacén, sin duplicar) · actualización que sí salta: prueba GitHub Pages, raw y la API de GitHub con marca única, descarta copias viejas de caché y no se cae si fallan las canciones · pantalla de cantar reacondicionada y chula en TV: vídeo protagonista entero, panel del juez en tarjeta ordenada sin texto gigante, botones completos abajo y quién canta/puntos claros · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
+<!-- Karaoke web v40 · PRUEBA juez nota a nota en «Un beso y una flor» de Nino Bravo (marca visible 🎯 Nota a nota en la lista): la barra enseña la nota que toca y si vas bien, alto o bajo; solo puntúa acertar esa nota en su momento (otra octava vale, tolerancia según dificultad) y cantar otra cosa encima casi no puntúa; las demás canciones siguen con el juez de entonación de siempre · v39 · pack de funciones y avatares 3D modernos de jugador (personajes con volumen, brillo y sombra hechos en la propia página, sin imágenes externas; los jugadores de antes conservan nombre, puntos e historial con su avatar 3D equivalente): barra de tono en directo al cantar (nota y si subes o bajas), bonus por frase cantada bien entera, racha que multiplica si cantas bien seguido y baja si se corta, dificultad del juez fácil/normal/duro guardada en el aparato y la misma en el micro de la TV, cola de canciones con quién canta cada una (ver, quitar y siguiente preparada al terminar) y favoritas con estrella más apartado de favoritas y de últimas cantadas · v38 · dos colecciones sin mezclarse: «🏠 Karaoke de la casa» con las canciones vuestras de siempre y «🎤 Elegidas por Kira» con 60 canciones nuevas elegidas por Kira, cada una con sus secciones Pop español / Rumba y fiesta / Clásicos / Duetos / Familia / En inglés; el buscador encuentra en las dos y dice de dónde es cada una; cantar suelto, partidas y dueto pueden elegir de cualquiera de las dos · v37 · en el detalle del cantante, las tarjetas «Ranking general» y «Ranking de partidas» se pueden pulsar (mando o dedo) para ver solo esas canciones con los puntos y estrellas de cada una; la tarjeta activa se marca en amarillo con ✓ y pulsándola otra vez, o con «Ver todas», vuelven todas juntas · v36 · detalle del cantante más compacto y bonito: cabecera corta con avatar, nombre y botones Editar/Eliminar, resumen de puntos general/partidas/mejor canción en tarjetas y lista de canciones con filas compactas, para ver más de un vistazo en la TV sin perder el mando · v35 · elegir cantante con el mando sin saltos: bajar desde el modo de juego entra en los cantantes y en añadir jugador, el foco amarillo se queda en el botón pulsado al marcar, y cada cantante se puede editar (nombre y avatar, conservando puntos e historial) o eliminar con doble validación y «No» marcado por defecto; si está en una partida en curso no se elimina hasta terminarla o cancelarla · v34 · en la TV las listas largas se recorren enteras con el mando: las filas de canciones del detalle del jugador y del historial de partidas se pueden marcar en amarillo con flechas arriba/abajo y la pantalla se desplaza siguiendo el foco, con botón de volver arriba y abajo; si no hay nada más en esa dirección, la flecha desplaza la página · v33 · al tocar un jugador en cualquier ranking salen TODAS sus canciones guardadas juntas, marcadas turno libre, en partida o dueto, sin que falten por venir del otro ranking; las de antes de guardarse canción a canción se avisan en cristiano y no se inventan · v32 · juez más duro y más real: solo puntúa cantando de verdad, con voz cerca, entonada, cambiando de tono y de sílabas en frases; una nota fija, un tarareo plano, ruido, golpes, hablar sin entonar o la música sola puntúan nada o casi nada y no regalan estrellas; cantar normal sigue puntuando y dando estrellas · v31 · al terminar la canción el turno se cierra solo y sale la pantalla de fin con puntos y estrellas, sin quedarse en pantalla negra: además del aviso de fin de YouTube, un vigilante mira el progreso y el estado del reproductor y cierra una sola vez al llegar al final, sin cerrar si está en pausa o cargando · v30 · barra de progreso de la canción al cantar: lo que lleva, la barra y lo que queda («quedan 1:23») con la duración real que da el vídeo; si el vídeo no da duración, lo dice sin inventar · juez para iOS/Safari: la tablet/iPhone haciendo de micro (o cantando en el propio aparato) normaliza la ganancia de la voz floja que entrega Safari, sin cancelación de eco que la tape y con umbrales de claridad/voz cercana propios, para que cantando cerca puntúe y dé estrellas como en Android; la música sola sigue a 0 puntos y 0 estrellas también en iOS · v29 · el buscador de canciones sale de encima del almacén y va en la columna de la derecha de la pantalla principal, con los botones principales, sin estorbar a los apartados; en el móvil va arriba del todo, antes de las canciones, y sigue buscando igual · v28 · almacén organizado por apartados de tipo de música: buscador arriba, tarjetas grandes Todas / Pop español / Rumba y fiesta / Clásicos / Duetos / Familia / En inglés con cuántas canciones tiene cada uno, al tocar un apartado salen solo sus canciones con foto y marca de karaoke que marca la palabra o letra fija, botón de volver a los apartados y una canción puede estar en dos; elegir canción en partidas y dueto también por apartados; las canciones nuevas pueden llevar «apartados» en canciones.json y si no lo llevan salen en Todas y se clasifican por lo que se pueda · v27 · los botones agrupados de la pantalla principal son desplegables: «Rankings e historial» y «Reiniciar ranking / añadir canción» despliegan sus opciones ahí mismo, debajo del botón, sin ir a otra pantalla, y se pueden plegar con mando o dedo · v26 · «Añadir jugador», «Usar el móvil» (micro de la TV / conectar el móvil) y «Cambiar de aparato (TV / móvil)» también como botones principales separados de la pantalla principal, junto a los agrupados; cambiar de aparato lleva a elegir dónde estás sin perder canciones, jugadores, puntos ni emparejamiento, y se puede volver sin cambiar nada · v25 · pantalla principal más limpia: a la derecha un botón «🏆 Rankings e historial» abre el ranking general completo, el de partidas y el historial; otro botón junta «Reiniciar ranking general» (sigue pidiendo doble validación) y «Añadir canción»; y «Reiniciar la aplicación y traer lo nuevo» queda aparte como estaba · v24 · móvil con letra grande del sistema: escala de letra fijada dentro de la app, el diseño de móvil tumbado solo entra en horizontal (en vertical las tarjetas de elegir van una debajo de otra aunque el alto útil sea pequeño) y ningún texto se sale de su tarjeta; cantando en el propio móvil el juez local ya oye la voz (la función propia performance() pisaba window.performance y el micrófono web moría al arrancar; renombrada), arranca el audio en el toque, reanuda si el navegador lo deja suspendido, usa umbrales para voz y música en el mismo aparato y, si el micrófono está bloqueado, lo dice en cristiano con botón para permitirlo y reintentar; la TV queda como estaba · v23 · diseño móvil web reacondicionado solo para el móvil (vertical y horizontal, barras del navegador y zona segura): tarjetas y botones compactos y enteros, vídeo a todo el ancho al cantar, panel del juez que llena sin huecos y nada cortado ni saliéndose; la TV, el juez, las canciones, los rankings, las partidas y el historial quedan como estaban · v22 · «Bonito, Bonito» con vídeo que sí se reproduce dentro (el anterior lo tenía bloqueado; se sustituye solo en el almacén, sin duplicar) y las canciones se piden por las tres vías de GitHub y se juntan, para que una copia vieja de caché no deje fuera las nuevas ni los cambios · v21 · sin cantar, cero: la calibración solo cuenta con la música sonando de verdad, la música de fondo no da puntos ni la primera estrella, y la primera estrella solo llega cantando con voz entonada cerca del micro · v20 · ranking de partidas separado del general: los puntos de partidas con más gente van solo al ranking de partidas y los de cantar suelto solo al general, sin mezclarse; historial de partidas guardado entre visitas con fecha, jugadores, canciones, puntos y ganador, y detalle al tocar cada partida · v19 · estrellas según lo que hagas: índice del juez 0-100 (afinación 50 + constancia 40 + aguante 10), de 1 a 5 estrellas con bandas estrechas, en directo en el panel y explicado al final en cristiano; parar pronto pone tope; dueto y detalle del ranking guardan las mismas estrellas · v18 · reiniciar el ranking general pide doble validación en cristiano (dos pantallas de confirmación, «No» marcado por defecto, mando y dedo) para que no se borre por un toque sin querer · Waka Waka cambiado a karaoke de verdad que marca la palabra (KaraokeMedia, en español, sustituye al vídeo con letra sin duplicar) · v17: panel del juez sin salirse: botones Terminar/YouTube/Cancelar en tres columnas que encogen dentro de la tarjeta, completos en TV y móvil · «Si me voy» de Paula Rojo cambiado al lyric vídeo que sí se incrusta (la copia bloqueada por UMG se sustituye sola en el almacén, sin duplicar) · actualización que sí salta: prueba GitHub Pages, raw y la API de GitHub con marca única, descarta copias viejas de caché y no se cae si fallan las canciones · pantalla de cantar reacondicionada y chula en TV: vídeo protagonista entero, panel del juez en tarjeta ordenada sin texto gigante, botones completos abajo y quién canta/puntos claros · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 /* Letra grande del sistema: la escala se fija dentro de la app (como en
@@ -246,7 +246,9 @@ input::placeholder{color:#c4b5fd}
 .pitchbox{margin:6px 0 2px}
 .pitchlab{font-size:16px;font-weight:900;color:#fde68a;line-height:1.2;min-height:1.2em}
 .pitchtrack{position:relative;height:18px;border-radius:9px;margin-top:4px;background:linear-gradient(90deg,#2563eb,#22c55e,#ffd400,#ec4899);opacity:.9}
-.pitchdot{position:absolute;top:50%;left:50%;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid #160a2e;transform:translate(-50%,-50%);transition:left .15s;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.songmark.nota{background:#ffd400;color:#160a2e;border-color:#fff}
+.pitchtarget{position:absolute;top:50%;left:50%;width:14px;height:30px;border-radius:5px;background:#fff;border:3px solid #dc2626;transform:translate(-50%,-50%);transition:left .15s;box-shadow:0 0 0 2px rgba(0,0,0,.45);display:none;z-index:2}
+.pitchdot{position:absolute;z-index:3;top:50%;left:50%;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid #160a2e;transform:translate(-50%,-50%);transition:left .15s;box-shadow:0 2px 8px rgba(0,0,0,.5)}
 .pitchscale{display:flex;justify-content:space-between;font-size:11px;color:#c4b5fd;margin-top:2px}
 .streaklab{font-size:16px;font-weight:900;color:#4ade80;line-height:1.25;margin:4px 0;min-height:1.25em}
 @media (max-width:719px){.favbtn{width:54px;font-size:22px}.diffrow button{font-size:15px}}
@@ -366,7 +368,7 @@ input::placeholder{color:#c4b5fd}
  /* Con la barra de tono y la racha, el panel del móvil se compacta
     para que los botones sigan enteros en pantalla. */
  .pitchbox{margin:3px 0 0}.pitchlab{font-size:14px}
- .pitchtrack{height:14px}.pitchscale{display:none}
+ .pitchtrack{height:14px}.pitchtarget{height:24px}.pitchscale{display:none}
  .streaklab{font-size:14px;margin:2px 0}
  .judgemsg{font-size:21px;min-height:0;padding:9px}
  .starslive{font-size:27px;margin:3px 0}
@@ -428,7 +430,7 @@ input::placeholder{color:#c4b5fd}
 <div id="toast"></div>
 <script>
 "use strict";
-var APP_VERSION="v39";
+var APP_VERSION="v40";
 var APP_URL="https://raw.githubusercontent.com/raulmartinezdiaz81-oss/karaoke-tv/main/index.html";
 var APP_PAGE_URL="https://raulmartinezdiaz81-oss.github.io/karaoke-tv/index.html";
 var APP_API_URL="https://api.github.com/repos/raulmartinezdiaz81-oss/karaoke-tv/contents/index.html?ref=main";
@@ -709,7 +711,8 @@ function songCard(s,i,act){
  return '<div class="songrow"><button class="card c'+(i%6)+'" data-act="'+act+'" data-arg="'+esc(s.id)+'">'
   +'<img src="https://i.ytimg.com/vi/'+esc(s.id)+'/hqdefault.jpg" alt="">'
   +'<span><span class="t">'+esc(s.title)+'</span>'
-  +'<div><span class="songmark">'+songMark(s)+'</span> <span class="songmark">'+sourceName(songSource(s))+'</span></div>'
+  +'<div><span class="songmark">'+songMark(s)+'</span> <span class="songmark">'+sourceName(songSource(s))+'</span>'
+  +(hasNotaJudge(s)?' <span class="songmark nota">🎯 Nota a nota</span>':"")+'</div>'
   +'<div class="s">▶ Toca para cantar esta</div></span></button>'
   +'<button class="favbtn'+(fav?" on":"")+'" data-act="favToggle" data-arg="'+esc(s.id)
   +'" aria-pressed="'+fav+'" aria-label="'+(fav?"Quitar de favoritas":"Marcar como favorita")
@@ -1325,6 +1328,7 @@ function mergeSongs(data){
    else if(old&&found){S.songs.splice(S.songs.indexOf(old),1);changed=true;}}
   if(!found){var ns={id:item.id,title:item.titulo||("Canción "+item.id)};
    if(item.sinSubtitulos)ns.sinSubtitulos=true;
+   if(item.notaANota)ns.notaANota=true;
    var nap=cleanApartados(item.apartados);if(nap)ns.apartados=nap;
    if(item.coleccion==="kira")ns.coleccion="kira";
    S.songs.push(ns);added++;changed=true;}
@@ -1335,6 +1339,9 @@ function mergeSongs(data){
    if(item.coleccion==="kira"&&found.coleccion!=="kira"){found.coleccion="kira";changed=true;}
    if(!!found.sinSubtitulos!==!!item.sinSubtitulos){
     if(item.sinSubtitulos)found.sinSubtitulos=true;else delete found.sinSubtitulos;
+    changed=true;}
+   if(!!found.notaANota!==!!item.notaANota){
+    if(item.notaANota)found.notaANota=true;else delete found.notaANota;
     changed=true;}}
  });
  if(changed)save();
@@ -2100,6 +2107,78 @@ function ranking(){
 }
 
 
+
+/* ---------- juez nota a nota (prueba) ----------
+   Canciones con melodía metida nota a nota: en la lista llevan la marca
+   visible «🎯 Nota a nota» para ir identificando cuáles lo llevan.
+   Prueba: «Un beso y una flor» de Nino Bravo, en La mayor a ~84 bpm
+   (tonalidad y tempo contrastados en fuentes de acordes; verso y puente
+   de dos transcripciones de flauta que coinciden al transportarlas a La,
+   estribillo de tablatura en La). Cada frase: [segundo en el vídeo,
+   "midi:pulsos ..."] con pulso = 60/84 s. La alineación con el vídeo
+   de KaraokeMedia que usa la app queda a comprobar cantándola en la TV;
+   si va desfasada, en la pantalla de cantar hay ajuste de ±0,5 s que se
+   guarda en el aparato. Acepta otra octava; tolerancia por dificultad. */
+var NOTA_MELODIAS={
+ "MUAjTGceHAM":{bpm:84,frases:(function(){
+  var V1="61:.5 61:.5 61:1 61:.5 62:.5 61:1 59:1 61:2",
+      V2="61:.5 61:.5 61:.5 61:.5 64:.5 62:.5 61:.5 59:.5 57:1 57:.5 57:.5 59:1 57:2",
+      P1="57:1 66:.5 66:.5 66:.5 64:.5 66:1 61:.5 64:.5 61:.5 64:.5 66:1 61:.5 57:2",
+      P2="57:1 66:.5 66:.5 66:.5 64:.5 66:1 66:.5 66:.5 61:.5 64:.5 66:1 61:2.5",
+      P4="61:.5 62:.5 62:.5 61:.5 59:.5 59:.5 59:1 57:.5 59:.5 61:.5 59:.5 59:.5 57:.5 59:2",
+      C1="61:1 61:1 59:1 61:1 59:1 57:1 57:1 54:1",
+      C2="64:.5 64:.5 64:.5 64:.5 66:1 61:.5 62:.5 62:.5 61:.5 59:.5 57:.5 61:.5 59:.5 57:1.5",
+      C3="57:.5 59:.5 61:.5 62:.5 61:.5 59:1 59:.5 61:.5 62:.5 64:.5 62:.5 61:1.5",
+      C4="64:.5 62:.5 61:.5 59:.5 57:.5 59:.5 57:2.5";
+  var verso=[V1,V2,V1,V2],puente=[P1,P2,P1,P4],coro=[C1,C2,C3,C4];
+  var out=[],bloques=[[13.5,verso],[36.4,puente],[59.3,coro],[82.2,coro],
+   [116.5,verso],[139.4,puente],[162.3,coro],[185.2,coro],
+   [208.1,coro],[231.0,coro]];
+  bloques.forEach(function(b){
+   b[1].forEach(function(f,i){out.push([b[0]+i*5.72,f]);});});
+  return out;})()}
+};
+function hasNotaJudge(s){
+ return !!(s&&(s.notaANota||NOTA_MELODIAS[s.id]));}
+function melodyForSong(s){
+ if(!s)return null;
+ return NOTA_MELODIAS[s.id]||null;}
+function melodySegments(mel){
+ if(!mel)return [];
+ if(mel._segs)return mel._segs;
+ var beat=60/(mel.bpm||84),segs=[];
+ (mel.frases||[]).forEach(function(fr){
+  var t=fr[0];
+  String(fr[1]).split(/\s+/).forEach(function(tok){
+   var m=/^(-?\d+):([\d.]+)$/.exec(tok);if(!m)return;
+   var dur=parseFloat(m[2])*beat;
+   segs.push({start:t,end:t+dur,midi:parseInt(m[1],10)});
+   t+=dur;});});
+ mel._segs=segs;return segs;}
+function targetNoteAt(mel,sec){
+ if(!mel||sec===null||sec===undefined||isNaN(sec))return null;
+ var segs=melodySegments(mel),best=null,bestGap=1e9;
+ for(var i=0;i<segs.length;i++){
+  var s=segs[i];
+  if(sec>=s.start-0.30&&sec<=s.end+0.30)return s;
+  var gap=sec<s.start?s.start-sec:sec-s.end;
+  if(gap<bestGap){bestGap=gap;best=s;}
+ }
+ return null;}
+function midiNoteName(midi){
+ return NOTE_NAMES[((midi%12)+12)%12]+(Math.floor(midi/12)-1);}
+/* Distancia con signo a la nota que toca, aceptando otra octava:
+   positivo = vas alto, negativo = vas bajo (en semitonos). */
+function notaDiff(midiFloat,targetMidi){
+ var d=(midiFloat-targetMidi)%12;
+ if(d>6)d-=12;if(d<-6)d+=12;
+ return d;}
+function notaTolerance(diffName){
+ return diffName==="facil"?1.2:diffName==="duro"?0.5:0.8;}
+function notaOffset(){
+ var v=parseFloat(S&&S.notaOffset);
+ return isNaN(v)?0:Math.max(-5,Math.min(5,v));}
+
 /* ---------- juez de entonación ----------
    Escucha solo lo que entra por el micrófono y puntúa como juez de karaoke:
    claridad del tono (pitch por autocorrelación), nota sostenida, cambios de
@@ -2169,7 +2248,7 @@ var DIFFICULTY={
  duro:{name:"Duro",clarity:0.05,ratio:1.16,rms:1.15,candidate:1.35,
   rate:0.85,decay:520,flat:0.16}};
 function judgeDifficulty(){return DIFFICULTY[S.judgeDifficulty]?S.judgeDifficulty:"normal";}
-function createJudge(profile,difficulty){
+function createJudge(profile,difficulty,melody){
  /* En el propio móvil la música sale por el mismo aparato que escucha:
     el fondo es más alto y la voz no puede sonar 2,3 veces por encima
     como con un micro separado. Perfil local con umbrales propios; el
@@ -2197,7 +2276,7 @@ function createJudge(profile,difficulty){
  T.clarity=Math.max(0.30,Math.min(0.85,T.clarity+D.clarity));
  T.ratio*=D.ratio;T.rms*=D.rms;T.candidateMs*=D.candidate;
  T.dropClarity=Math.max(0.25,T.dropClarity+D.clarity);
- var J={t:T,diff:D,local:local,ios:ios,bg:0.018,bgInit:false,calibMs:0,calibAudibleMs:0,calibDone:false,
+ var J={t:T,diff:D,local:local,ios:ios,melody:melody||null,diffName:DIFFICULTY[difficulty]?difficulty:judgeDifficulty(),bg:0.018,bgInit:false,calibMs:0,calibAudibleMs:0,calibDone:false,
   lastPitch:0,stableMs:0,lastMidi:-1,pendingMidi:-1,pendingMs:0,changes:0,
   candidateMs:0,candidateMidi:-1,singing:false,msg:"",msgAt:0,praiseIdx:0,bgBands:null,
   candVoiceMs:0,stableSegMs:0,phraseMs:0,lastVoiceAt:0,lastEventAt:0,events:[],
@@ -2245,7 +2324,7 @@ function createJudge(profile,difficulty){
    if(force||msg!==J.msg&&now-J.msgAt>900){J.msg=msg;J.msgAt=now;}
    return J.msg;
   },
-  analyze:function(buf,sampleRate,freqDb,dtMs,playing,nowMs){
+  analyze:function(buf,sampleRate,freqDb,dtMs,playing,nowMs,songSec){
    var now=nowMs||Date.now(),dt=Math.max(1,Math.min(250,dtMs||50));
    /* Ganancia normalizada en iOS: se levanta toda la señal (voz y música
       por igual, la relación con el fondo no cambia) para que los niveles
@@ -2264,7 +2343,16 @@ function createJudge(profile,difficulty){
    var out={level:0,rawLevel:level,bgLevel:Math.max(0,Math.min(100,(bgDb+55)*2.2)),
     rms:rms,voiced:false,singing:false,scoreDelta:0,
     pitch:0,clarity:0,note:"",state:"",msg:"",ratio:0,quality:0,changes:J.changes,
-    midi:-1,pitchDir:0,streakSecs:0,multiplier:1,phraseBonus:0,phraseCount:J.phraseCount};
+    midi:-1,pitchDir:0,streakSecs:0,multiplier:1,phraseBonus:0,phraseCount:J.phraseCount,
+    targetMidi:-1,targetNote:"",noteVerdict:"",nota:!!J.melody};
+   var notaTarget=J.melody?targetNoteAt(J.melody,
+     (typeof songSec==="number"?songSec+notaOffset():null)):null;
+   if(J.melody){
+    if(notaTarget){out.targetMidi=notaTarget.midi;
+     out.targetNote=midiNoteName(notaTarget.midi);
+     out.noteVerdict="espera";}
+    else out.noteVerdict="sinNota";
+   }
    if(!playing){
     J.singing=false;J.candidateMs=0;J.candVoiceMs=0;J.stableMs=0;J.phraseMs=0;
     J.streakMs=0;J.phraseGoodMs=0;J.phraseEvents=0;
@@ -2420,12 +2508,35 @@ function createJudge(profile,difficulty){
     if(sinceEvent>2000)
      melody*=Math.max(0.015,Math.exp(-(sinceEvent-2000)/J.diff.decay));
     var flat=melody<J.diff.flat;
+    /* Nota a nota: solo puntúa la nota que toca en su momento. */
+    var notaOk=null;
+    if(J.melody){
+     if(!notaTarget){notaOk=false;out.noteVerdict="sinNota";}
+     else{
+      var midiFloat=69+12*Math.log(pd.freq/440)/Math.LN2;
+      var nd=notaDiff(midiFloat,notaTarget.midi);
+      notaOk=Math.abs(nd)<=notaTolerance(J.diffName);
+      out.noteVerdict=notaOk?"bien":(nd>0?"alto":"bajo");
+      out.notaDiff=Math.round(nd*10)/10;
+     }
+    }
     if(flat)J.flatMs+=dt;else J.flatMs=0;
     var quality=(0.34*clarityQ+0.16*stableQ+0.18*levelQ+0.14*excessQ+
      0.18*Math.min(1,recent/4))*melody;
+    if(J.melody){
+     if(notaOk){
+      /* Acertando la nota que toca, la melodía manda: ni nota fija ni
+         falta de cambios te quitan lo ganado. */
+      quality=Math.max(quality,0.55+0.35*clarityQ);
+      flat=false;J.flatMs=0;
+     }else{
+      /* Otra cosa encima: casi nada, y no cuenta como voz que puntúa. */
+      quality*=0.02;
+     }
+    }
     if(saturated)quality*=0.45;
     out.quality=quality;out.melody=melody;out.flat=flat;
-    out.voiced=melody>=0.10;out.singing=true;
+    out.voiced=J.melody?!!notaOk:melody>=0.10;out.singing=true;
     /* Racha: cantar bien seguido multiplica; si se corta, baja. */
     if(out.voiced&&quality>0.22){J.streakMs+=dt;J.phraseGoodMs+=dt;}
     else J.streakMs=Math.max(0,J.streakMs-dt*2);
@@ -2433,11 +2544,23 @@ function createJudge(profile,difficulty){
     out.streakSecs=Math.round(J.streakMs/1000);
     out.multiplier=Math.round(mult*100)/100;
     out.scoreDelta+=dt*0.062*(0.04+1.02*quality)*J.diff.rate*mult;
-    out.state=saturated?"saturated":flat?"flat":
+    /* Nota a nota y no es la nota: cero de verdad en este trozo, ni el
+       bonus por cambiar de tono ni el mínimo por sonar. */
+    if(J.melody&&!notaOk)out.scoreDelta=0;
+    out.state=J.melody?(notaOk?"great":out.noteVerdict==="sinNota"?"noNote":"offNote")
+     :saturated?"saturated":flat?"flat":
      (quality>0.50?"great":quality>0.30?"good":"singing");
     var praise=["¡Muy bien! 🎉","¡Eso es entonar! 🎤","¡Nota sostenida, artista! ⭐",
      "¡Tono clarísimo! 🌟","¡Sigue así! 🎶"];
-    if(saturated)out.msg=J.setMsg("¡Muy fuerte! Aléjate un poco del micro, saturas 🔊",now);
+    if(J.melody&&notaOk)
+     out.msg=J.setMsg("🎯 ¡Esa es la nota! Toca "+out.targetNote+" y la clavas ✅",now);
+    else if(J.melody&&out.noteVerdict==="alto")
+     out.msg=J.setMsg("🎯 Vas alto: toca "+out.targetNote+", baja un poco ⬇",now);
+    else if(J.melody&&out.noteVerdict==="bajo")
+     out.msg=J.setMsg("🎯 Vas bajo: toca "+out.targetNote+", sube un poco ⬆",now);
+    else if(J.melody&&out.noteVerdict==="sinNota")
+     out.msg=J.setMsg("🎯 Ahora no toca cantar: espera a que entre la frase",now);
+    else if(saturated)out.msg=J.setMsg("¡Muy fuerte! Aléjate un poco del micro, saturas 🔊",now);
     else if(flat)
      out.msg=J.setMsg("Eso suena a una sola nota: canta la melodía, cambia de tono 🎤",now);
     else if(quality>0.50){
@@ -2469,7 +2592,7 @@ function createJudge(profile,difficulty){
  };
  return J;
 }
-window.__karaokeJudge={createJudge:createJudge,detectPitch:detectPitch,noteName:noteName,judgeMessage:judgeMessage,resetJudgeGate:resetJudgeGate};
+window.__karaokeJudge={createJudge:createJudge,detectPitch:detectPitch,noteName:noteName,judgeMessage:judgeMessage,resetJudgeGate:resetJudgeGate,melodyForSong:melodyForSong,targetNoteAt:targetNoteAt,hasNotaJudge:hasNotaJudge,melodySegments:melodySegments};
 
 /* Mensajes del juez sin ser cansinos: solo salen cuando cambia algo con
    sentido —empieza a afinar/entona claro, desentona o pierde el tono,
@@ -2489,19 +2612,21 @@ function judgeMessage(key,msg,state,note){
  var now=Date.now(),cat=judgeCat(state);
  var g=judgeGates[key]||(judgeGates[key]=
   {shownCat:"",shownAt:0,candCat:"",candSince:0,wasSinging:false});
- if(cat==="inTune"||cat==="weak"||cat==="noPitch"||cat==="flat")g.wasSinging=true;
+ if(cat==="inTune"||cat==="weak"||cat==="noPitch"||cat==="flat"||cat==="offNote"||cat==="noNote")g.wasSinging=true;
  if(cat!==g.candCat){g.candCat=cat;g.candSince=now;}
  var held=now-g.candSince,gap=now-g.shownAt;
  var need={calibrating:0,paused:0,inTune:1500,weak:3000,noPitch:3000,
-  flat:3000,noVoice:6000,saturated:1000}[cat];
+  flat:3000,noVoice:6000,saturated:1000,offNote:1200,noNote:2000}[cat];
  if(need===undefined)need=3000;
  if(cat===g.shownCat)return null;          /* lo mismo seguido: no */
  if(held<need)return null;                 /* que se note de verdad */
  var minGap=(cat==="calibrating"||cat==="paused")?0:
+  (cat==="offNote"||cat==="noNote")?2500:
   (cat==="inTune"&&g.shownCat==="calibrating")?3500:9000;
  if(g.shownAt&&gap<minGap)return null;     /* pausa larga entre mensajes */
  var text=msg;
- if(cat==="inTune")text="🎯 ¡Ahí afinas! Entonas claro"+(note?" · "+note:"");
+ if(cat==="inTune"&&String(msg).indexOf("🎯 ¡Esa es la nota!")!==0)
+  text="🎯 ¡Ahí afinas! Entonas claro"+(note?" · "+note:"");
  else if(cat==="flat")
   text="🎵 Eso suena a una sola nota: canta la melodía, cambia de tono";
  else if(cat==="weak"||cat==="noPitch")
@@ -2530,6 +2655,12 @@ function scoringAllowed(){
  return screen==="sing"&&!turnFinished&&
   (yt.state===1||(yt.state===null&&Date.now()-yt.startedAt>1500));
 }
+function ytTime(){
+ if(yt.currentTime===null||yt.currentTime===undefined)return null;
+ var cur=yt.currentTime;
+ if(yt.state===1&&yt.progAt)cur+=(Date.now()-yt.progAt)/1000;
+ if(yt.duration)cur=Math.min(yt.duration,cur);
+ return Math.max(0,cur);}
 function fmtTime(sec){
  sec=Math.max(0,Math.round(sec||0));
  var m=Math.floor(sec/60),ss=sec%60;
@@ -2565,6 +2696,15 @@ function songProgressStart(){
   if(Date.now()-yt.lastListenAt>=2000){yt.lastListenAt=Date.now();ytListen();}
   songProgressUi();
   ytWatchEnd();
+  /* Nota a nota con el móvil de micro: la TV le dice cada 2 s por dónde
+     va el vídeo para que sepa qué nota toca (y si hay pausa). */
+  if(remote.active&&remote.client&&currentSong&&hasNotaJudge(currentSong)
+     &&Date.now()-(yt.lastSyncAt||0)>=2000){
+   yt.lastSyncAt=Date.now();
+   remote.client.publish(ctrlTopic(),JSON.stringify(
+    {t:"sync",turn:remote.turnId,songId:currentSong.id,
+     time:ytTime(),playing:scoringAllowed(),offset:notaOffset()}),true);
+  }
  },250);
  songProgressUi();
 }
@@ -2625,7 +2765,7 @@ function finishSongNaturally(){
  if(bridge&&bridge.setMicGate)try{bridge.setMicGate(false);}catch(e){}
  if(remote.active&&remote.client)
   remote.client.publish(ctrlTopic(),JSON.stringify(
-   {t:"gate",playing:false,turn:remote.turnId}),true);
+   {t:"gate",playing:false,turn:remote.turnId,time:ytTime()}),true);
  toast("🏁 Canción terminada: el juez para de puntuar");
  finishTurn();
  return true;
@@ -2658,7 +2798,7 @@ function setYtState(st){
  if(bridge&&bridge.setMicGate)try{bridge.setMicGate(st===1);}catch(e){}
  if(remote.active&&remote.client)
   remote.client.publish(ctrlTopic(),JSON.stringify(
-   {t:"gate",playing:st===1,turn:remote.turnId}),true);
+   {t:"gate",playing:st===1,turn:remote.turnId,time:ytTime()}),true);
  if(st===0){ /* canción terminada: para y cierra el turno */
   finishSongNaturally();
  }else if((st===2||st===3)&&was!==st){
@@ -2686,7 +2826,8 @@ function sing(){
  mic.score=0;mic.level=0;mic.voicedMs=0;mic.totalMs=0;mic.start=Date.now();
  mic.judge=createJudge(deviceMode==="phone-karaoke"
    ?(isIOSDevice()?"iosLocal":"phoneLocal")
-   :(isIOSDevice()?"ios":"standard"),judgeDifficulty());
+   :(isIOSDevice()?"ios":"standard"),judgeDifficulty(),
+   melodyForSong(currentSong));
  mic.judge.reset();mic.bridgeBase=0;mic.bridgeVoicedBase=0;
  /* YouTube exige identificar la app con Referer (si no, Error 153):
     la carcasa carga esta página con base https://es.raul.karaoketv y el
@@ -2702,11 +2843,19 @@ function sing(){
   +'<div class="singwrap"><div class="video">'
   +'<iframe id="ytFrame" src="'+src+'" referrerpolicy="strict-origin-when-cross-origin" '
   +'allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>'
-  +'<div class="side"><h2>⚖️ Juez de entonación</h2>'
+  +'<div class="side"><h2>'+(hasNotaJudge(currentSong)
+    ?"🎯 Juez nota a nota":"⚖️ Juez de entonación")+'</h2>'
   +'<div class="meter"><div class="meterbg" id="meterBg"></div><div id="meterFill"></div></div>'
   +'<p class="meterleg">Colores: tu voz · azul: música (no puntúa)</p>'
   +'<div class="pitchbox"><div class="pitchlab" id="pitchLab">🎵 Tu tono: —</div>'
-  +'<div class="pitchtrack"><div class="pitchdot" id="pitchDot"></div></div>'
+  +'<div class="pitchtrack"><div class="pitchtarget" id="pitchTarget"></div><div class="pitchdot" id="pitchDot"></div></div>'
+  +(hasNotaJudge(currentSong)
+    ?'<div class="pitchscale"><span>🎯 marca roja: nota que toca</span><span>punto blanco: tu voz</span></div>'
+     +'<p class="note">🎯 Nota a nota: solo puntúa acertar la nota que toca en su momento (vale otra octava). Si la nota va desfasada con la letra, ajústala: '
+     +'<button data-act="notaOff" data-arg="-0.5">−0,5 s</button> '
+     +'<button data-act="notaOff" data-arg="0.5">+0,5 s</button> '
+     +'<span id="notaOffVal"></span></p>'
+    :"")
   +'<div class="pitchscale"><span>grave</span><span>tu nota se mueve aquí</span><span>agudo</span></div></div>'
   +'<p class="streaklab" id="streakLab"></p>'
   +'<p class="judgemsg" id="judgeMsg">⚖️ El juez escucha tu entonación…</p>'
@@ -2740,6 +2889,16 @@ function sing(){
   if(yt.noCaptions)[800,1800,3500,6000].forEach(function(ms){
    setTimeout(ytHideCaptions,ms);});}
  on("finish",finishTurn);
+ on("notaOff",function(arg){
+  S.notaOffset=Math.max(-5,Math.min(5,notaOffset()+parseFloat(arg||0)));
+  save();notaOffUi();
+  if(remote.active&&remote.client)
+   remote.client.publish(ctrlTopic(),JSON.stringify(
+    {t:"sync",turn:remote.turnId,songId:currentSong?currentSong.id:"",
+     time:ytTime(),playing:scoringAllowed(),offset:notaOffset()}),true);
+  toast("🎯 Ajuste nota a nota: "+(notaOffset()>0?"+":"")
+   +String(notaOffset()).replace(".",",")+" s");});
+ notaOffUi();
  on("openYt",function(){
   if(bridge&&bridge.openYouTube)bridge.openYouTube(currentSong.id);
   else window.open("https://youtu.be/"+currentSong.id,"_blank");});
@@ -2771,20 +2930,57 @@ function noteToMidi(note){
  var idx=NOTE_NAMES.indexOf(m[1]);if(idx<0)return -1;
  return idx+(parseInt(m[2],10)+1)*12;
 }
+function notaOffUi(){
+ var el=document.getElementById("notaOffVal");
+ if(el)el.textContent="ahora "+(notaOffset()>0?"+":"")
+  +String(notaOffset()).replace(".",",")+" s";}
 function pitchUi(prefix,info,voiced){
  var lab=document.getElementById(prefix+"pitchLab");
  var dot=document.getElementById(prefix+"pitchDot");
+ var tgt=document.getElementById(prefix+"pitchTarget");
  if(!lab&&!dot)return;
+ /* Nota que toca: del juez si la trae; en la TV, si no (micrófono de la
+    carcasa), se calcula aquí con el tiempo del vídeo. */
+ var targetMidi=(info&&typeof info.targetMidi==="number")?info.targetMidi:-1;
+ var verdict=(info&&info.noteVerdict)||"";
+ if(targetMidi<0&&prefix===""&&typeof currentSong!=="undefined"
+    &&currentSong&&hasNotaJudge(currentSong)){
+  var tt=targetNoteAt(melodyForSong(currentSong),
+   ytTime()===null?null:ytTime()+notaOffset());
+  if(tt){targetMidi=tt.midi;if(!verdict)verdict="espera";}
+  else if(!verdict)verdict="sinNota";
+ }
+ if(tgt){
+  if(targetMidi>=0){tgt.style.display="block";
+   tgt.style.left=Math.max(2,Math.min(98,(targetMidi-45)/(82-45)*100))+"%";}
+  else tgt.style.display="none";
+ }
+ var targetTxt=targetMidi>=0?midiNoteName(targetMidi):"";
  var midi=(info&&typeof info.midi==="number"&&info.midi>=0)
   ?info.midi:noteToMidi(info&&info.note);
  if(midi<0){
-  if(lab)lab.textContent="🎵 Tu tono: — (canta cerca del micro)";
+  if(lab)lab.textContent=targetTxt
+   ?"🎯 Toca "+targetTxt+" · tu tono: — (canta cerca del micro)"
+   :(verdict==="sinNota"?"🎯 Ahora no toca cantar: espera la frase"
+     :"🎵 Tu tono: — (canta cerca del micro)");
   if(dot)dot.style.left="50%";
   return;
  }
  var dir=info&&info.pitchDir?info.pitchDir:0;
- if(lab)lab.textContent="🎵 Tu tono: "+(info.note||noteName(440*Math.pow(2,(midi-69)/12)))
-  +(dir>0?"  ⬆ subiendo":dir<0?"  ⬇ bajando":"  · sostenida");
+ if(lab){
+  var mine=(info.note||noteName(440*Math.pow(2,(midi-69)/12)));
+  if(targetTxt){
+   var vTxt=verdict==="bien"?"✅ ¡bien!":verdict==="alto"?"⬆ vas alto, baja"
+    :verdict==="bajo"?"⬇ vas bajo, sube":"";
+   if(!vTxt){var dd=notaDiff(midi,targetMidi);
+    vTxt=Math.abs(dd)<=notaTolerance(judgeDifficulty())?"✅ ¡bien!"
+     :dd>0?"⬆ vas alto, baja":"⬇ vas bajo, sube";}
+   lab.textContent="🎯 Toca "+targetTxt+" · tú: "+mine+" · "+vTxt;
+  }else if(verdict==="sinNota")
+   lab.textContent="🎯 Ahora no toca cantar · tú: "+mine;
+  else lab.textContent="🎵 Tu tono: "+mine
+   +(dir>0?"  ⬆ subiendo":dir<0?"  ⬇ bajando":"  · sostenida");
+ }
  if(dot)dot.style.left=Math.max(2,Math.min(98,(midi-45)/(82-45)*100))+"%";
 }
 function streakText(info){
@@ -2848,12 +3044,35 @@ window.__mic=function(level,score,voiced,voicedMs,totalMs,note,msg,state,bgLevel
   return;
  }
  mic.level=level;
+ /* Nota a nota con el micrófono de la carcasa: el juez de dentro no sabe
+    la melodía, así que aquí se cierra el grifo si la nota que entra no
+    es la que toca en este momento del vídeo (otra octava vale). */
+ var notaInfo=null;
+ if(currentSong&&hasNotaJudge(currentSong)){
+  var tt2=targetNoteAt(melodyForSong(currentSong),
+   ytTime()===null?null:ytTime()+notaOffset());
+  var sungMidi=noteToMidi(note);
+  var ok2=!!(tt2&&sungMidi>=0&&voiced&&
+   Math.abs(notaDiff(sungMidi,tt2.midi))<=notaTolerance(judgeDifficulty()));
+  notaInfo={note:note||"",bgLevel:bgLevel||0,
+   targetMidi:tt2?tt2.midi:-1,
+   noteVerdict:!tt2?"sinNota":ok2?"bien":
+    (sungMidi>=0?(notaDiff(sungMidi,tt2.midi)>0?"alto":"bajo"):"espera"),
+   msg:!tt2?"🎯 Ahora no toca cantar: espera a que entre la frase"
+    :ok2?"🎯 ¡Esa es la nota! Toca "+midiNoteName(tt2.midi)+" y la clavas ✅"
+    :"🎯 Toca "+midiNoteName(tt2.midi)+" en su momento",
+   state:ok2?"great":tt2?"offNote":"noNote"};
+  if(!ok2){voiced=false;level=0;
+   mic.bridgeBase=score-mic.score;
+   mic.bridgeVoicedBase=voicedMs-mic.voicedMs;}
+ }
  if(!voiced){mic.bridgeBase=score-mic.score;
   mic.bridgeVoicedBase=voicedMs-mic.voicedMs;}
  mic.score=Math.max(mic.score,score-mic.bridgeBase);
  mic.voicedMs=Math.max(mic.voicedMs,voicedMs-mic.bridgeVoicedBase);
  mic.totalMs=totalMs;
- micUi(level,mic.score,voiced,{note:note||"",msg:msg||"",state:state||"",bgLevel:bgLevel});
+ micUi(level,mic.score,voiced,notaInfo||
+  {note:note||"",msg:msg||"",state:state||"",bgLevel:bgLevel});
 };
 window.__micStatus=function(msg){
  var el=document.getElementById("levelText");if(el)el.textContent=msg;
@@ -2912,7 +3131,7 @@ function startMic(){
     an.getFloatTimeDomainData(buf);
     try{an.getFloatFrequencyData(freq);}catch(e){freq=null;}
     var playing=scoringAllowed();
-    var r=mic.judge.analyze(buf,mic.ctx.sampleRate,freq,dt,playing);
+    var r=mic.judge.analyze(buf,mic.ctx.sampleRate,freq,dt,playing,Date.now(),ytTime());
     if(playing){mic.totalMs+=dt;
      if(r.voiced)mic.voicedMs+=dt;
      mic.score+=r.scoreDelta;}
@@ -3296,7 +3515,9 @@ function startRemoteListener(){
     {note:msg.note||"",msg:msg.msg||"",state:msg.state||"",bgLevel:msg.bgLevel,
      midi:(typeof msg.midi==="number"?msg.midi:-1),pitchDir:msg.pitchDir||0,
      streakSecs:msg.streakSecs||0,multiplier:msg.multiplier||1,
-     phraseBonus:msg.phraseBonus||0,bonusMsg:msg.bonusMsg||""});
+     phraseBonus:msg.phraseBonus||0,bonusMsg:msg.bonusMsg||"",
+     targetMidi:(typeof msg.targetMidi==="number"?msg.targetMidi:-1),
+     noteVerdict:msg.noteVerdict||""});
   }
  },function(){
   /* Al conectar, avisar a la TV (latido) para que el móvil la vea enseguida. */
@@ -3326,6 +3547,8 @@ function remoteStartTurn(){
  if(bridge&&bridge.setMicGate)try{bridge.setMicGate(scoringAllowed());}catch(e){}
  if(remote.client)remote.client.publish(ctrlTopic(),JSON.stringify({
   t:"start",turn:remote.turnId,difficulty:judgeDifficulty(),
+  songId:currentSong?currentSong.id:"",time:ytTime(),
+  playing:scoringAllowed(),offset:notaOffset(),
   song:currentSong?currentSong.title:"",
   player:duetPlayers()?("🎤🎤 Dueto "+duetNames()):(currentPlayer?currentPlayer.name:"")}),true);
 }
@@ -3369,7 +3592,8 @@ function micSetupStatus(){
 /* ---------- móvil: hacer de micrófono de la TV ---------- */
 var phoneMic={client:null,code:"",stream:null,ctx:null,raf:0,running:false,difficulty:"normal",
  score:0,level:0,voicedMs:0,totalMs:0,lastSent:0,lastHello:0,lastTv:0,
- singing:false,gate:true,turn:0,song:"",player:"",session:"",wake:null,
+ singing:false,gate:true,turn:0,song:"",songId:"",player:"",session:"",wake:null,
+ songTime:null,songTimeAt:0,offset:0,
  judge:createJudge(isIOSDevice()?"ios":"standard")};
 function phoneMicScreen(codeFromQr){
  deviceMode="phone-mic";screen="phoneMic";stopMic();
@@ -3406,26 +3630,47 @@ function phoneMicConnect(){
   var msg;try{msg=JSON.parse(payload);}catch(e){return;}
   phoneMic.lastTv=Date.now();
   if(msg.t==="start"){
-   phoneMic.singing=true;phoneMic.gate=true;phoneMic.turn=msg.turn||0;
+   phoneMic.singing=true;phoneMic.gate=msg.playing!==false;phoneMic.turn=msg.turn||0;
    phoneMic.song=msg.song||"";phoneMic.player=msg.player||"";
+   phoneMic.songId=msg.songId||"";
+   phoneMic.songTime=(typeof msg.time==="number")?msg.time:null;
+   phoneMic.songTimeAt=Date.now();
+   if(typeof msg.offset==="number"){phoneMic.offset=msg.offset;S.notaOffset=msg.offset;}
+   phoneMic.judge=createJudge(isIOSDevice()?"ios":"standard",
+    phoneMic.difficulty,melodyForSong({id:phoneMic.songId}));
    if(msg.difficulty&&DIFFICULTY[msg.difficulty]
       &&msg.difficulty!==phoneMic.difficulty){
     phoneMic.difficulty=msg.difficulty;
     phoneMic.judge=createJudge(isIOSDevice()?"ios":"standard",
-     phoneMic.difficulty);
+     phoneMic.difficulty,melodyForSong({id:phoneMic.songId}));
    }
    phoneMic.score=0;phoneMic.voicedMs=0;phoneMic.totalMs=0;
    phoneMic.judge.reset();
    phoneMicUi();
+  }else if(msg.t==="sync"){
+   if(!msg.turn||msg.turn===phoneMic.turn){
+    if(typeof msg.time==="number"){phoneMic.songTime=msg.time;
+     phoneMic.songTimeAt=Date.now();}
+    if(typeof msg.playing==="boolean")phoneMic.gate=msg.playing;
+    if(typeof msg.offset==="number"){phoneMic.offset=msg.offset;S.notaOffset=msg.offset;}
+    if(msg.songId&&msg.songId!==phoneMic.songId){
+     phoneMic.songId=msg.songId;
+     phoneMic.judge=createJudge(isIOSDevice()?"ios":"standard",
+      phoneMic.difficulty,melodyForSong({id:phoneMic.songId}));
+     phoneMic.judge.reset();}
+   }
   }else if(msg.t==="gate"){
    if(!msg.turn||msg.turn===phoneMic.turn){
-    phoneMic.gate=!!msg.playing;phoneMicUi();}
+    phoneMic.gate=!!msg.playing;
+    if(typeof msg.time==="number"){phoneMic.songTime=msg.time;
+     phoneMic.songTimeAt=Date.now();}
+    phoneMicUi();}
   }else if(msg.t==="difficulty"){
    if(msg.difficulty&&DIFFICULTY[msg.difficulty]){
     phoneMic.difficulty=msg.difficulty;
     if(!phoneMic.singing)
      phoneMic.judge=createJudge(isIOSDevice()?"ios":"standard",
-      phoneMic.difficulty);
+      phoneMic.difficulty,melodyForSong({id:phoneMic.songId}));
    }
   }else if(msg.t==="stop"){
    phoneMic.singing=false;phoneMic.gate=false;phoneMicUi();
@@ -3472,7 +3717,8 @@ function startPhoneMic(){
  var AC=window.AudioContext||window.webkitAudioContext;
  try{phoneMic.ctx=new AC();}catch(e){phoneMic.ctx=null;}
  if(phoneMic.ctx&&phoneMic.ctx.resume)phoneMic.ctx.resume().catch(function(){});
- phoneMic.judge=createJudge(isIOSDevice()?"ios":"standard",phoneMic.difficulty);
+ phoneMic.judge=createJudge(isIOSDevice()?"ios":"standard",phoneMic.difficulty,
+  melodyForSong({id:phoneMic.songId}));
  navigator.mediaDevices.getUserMedia(micConstraints(false))
  .then(function(stream){
   phoneMic.stream=stream;phoneMic.running=true;
@@ -3487,7 +3733,7 @@ function startPhoneMic(){
     +'<div class="meter"><div class="meterbg" id="phoneMeterBg"></div><div id="phoneMeter"></div></div>'
     +'<p class="meterleg">Colores: tu voz · azul: música (no puntúa)</p>'
     +'<div class="pitchbox"><div class="pitchlab" id="phonepitchLab">🎵 Tu tono: —</div>'
-    +'<div class="pitchtrack"><div class="pitchdot" id="phonepitchDot"></div></div>'
+    +'<div class="pitchtrack"><div class="pitchtarget" id="phonepitchTarget"></div><div class="pitchdot" id="phonepitchDot"></div></div>'
     +'<div class="pitchscale"><span>grave</span><span>tu nota se mueve aquí</span><span>agudo</span></div></div>'
     +'<p class="streaklab" id="phoneStreak"></p>'
     +'<p class="judgemsg" id="phoneJudge">⚖️ El juez espera la canción…</p>'
@@ -3515,7 +3761,9 @@ function startPhoneMic(){
     an.getFloatTimeDomainData(buf);
     try{an.getFloatFrequencyData(freq);}catch(e){freq=null;}
     var playing=phoneMic.singing&&phoneMic.gate;
-    var r=phoneMic.judge.analyze(buf,phoneMic.ctx.sampleRate,freq,dt,playing);
+    var songSec=phoneMic.songTime===null?null:
+     phoneMic.songTime+(playing?(Date.now()-phoneMic.songTimeAt)/1000:0);
+    var r=phoneMic.judge.analyze(buf,phoneMic.ctx.sampleRate,freq,dt,playing,Date.now(),songSec);
     lastJudge=r;
     if(r.phraseBonus){pendingBonus+=r.phraseBonus;
      pendingBonusMsg=r.bonusMsg||pendingBonusMsg;}
@@ -3539,6 +3787,8 @@ function startPhoneMic(){
       streakSecs:lastJudge.streakSecs||0,
       multiplier:lastJudge.multiplier||1,
       phraseBonus:pendingBonus,bonusMsg:pendingBonusMsg,
+      targetMidi:(typeof lastJudge.targetMidi==="number"?lastJudge.targetMidi:-1),
+      noteVerdict:lastJudge.noteVerdict||"",
       voicedMs:Math.round(phoneMic.voicedMs),
       totalMs:Math.round(phoneMic.totalMs)}));
     pendingBonus=0;pendingBonusMsg="";
