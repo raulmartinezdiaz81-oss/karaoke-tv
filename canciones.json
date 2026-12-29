@@ -1401,7 +1401,14 @@
    "coleccion": "nochevieja2025",
    "listas": [
     "nochevieja2025"
-   ]
+   ],
+   "duracion": 267,
+   "letraApp": {
+    "artista": "Marea",
+    "titulo": "La luna me sabe a poco",
+    "desfase": 0,
+    "caratula": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/95/a7/a9/95a7a9d5-9e03-6b42-973d-afbae1d8d82e/s06.immgvaht.jpg/600x600bb.jpg"
+   }
   },
   {
    "id": "o-xnfFgDQyA",
