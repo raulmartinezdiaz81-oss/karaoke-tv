@@ -5,6 +5,9 @@
    "titulo": "Estopa - Como Camarón (karaoke)",
    "apartados": [
     "pop"
+   ],
+   "listas": [
+    "nochevieja2025"
    ]
   },
   {
@@ -26,6 +29,9 @@
    "titulo": "Leiva - Como si fueras a morir mañana (karaoke)",
    "apartados": [
     "pop"
+   ],
+   "listas": [
+    "nochevieja2025"
    ]
   },
   {
@@ -33,6 +39,9 @@
    "titulo": "Efecto Pasillo - Pan y Mantequilla (Karaoke)",
    "apartados": [
     "pop"
+   ],
+   "listas": [
+    "nochevieja2025"
    ]
   },
   {
@@ -49,6 +58,9 @@
    "titulo": "Los Sencillos - Bonito es (con letra)",
    "apartados": [
     "pop"
+   ],
+   "listas": [
+    "nochevieja2025"
    ]
   },
   {
@@ -57,6 +69,9 @@
    "titulo": "Pignoise y Melendi - Estoy enfermo (con letra)",
    "apartados": [
     "pop"
+   ],
+   "listas": [
+    "nochevieja2025"
    ]
   },
   {
@@ -67,6 +82,9 @@
    "apartados": [
     "rumba",
     "familia"
+   ],
+   "listas": [
+    "nochevieja2025"
    ]
   },
   {
@@ -145,6 +163,9 @@
    "titulo": "Camela - Cuando zarpa el amor (karaoke)",
    "apartados": [
     "rumba"
+   ],
+   "listas": [
+    "nochevieja2025"
    ]
   },
   {
@@ -269,7 +290,10 @@
     "pop",
     "familia"
    ],
-   "coleccion": "kira"
+   "coleccion": "kira",
+   "listas": [
+    "nochevieja2025"
+   ]
   },
   {
    "id": "PiUfVrMfEcM",
@@ -297,7 +321,10 @@
    "apartados": [
     "rumba"
    ],
-   "coleccion": "kira"
+   "coleccion": "kira",
+   "listas": [
+    "nochevieja2025"
+   ]
   },
   {
    "id": "tTg0fOti9nc",
@@ -335,7 +362,10 @@
     "rumba",
     "duetos"
    ],
-   "coleccion": "kira"
+   "coleccion": "kira",
+   "listas": [
+    "nochevieja2025"
+   ]
   },
   {
    "id": "vwr5ULR-awI",
@@ -426,7 +456,10 @@
     "duetos",
     "rumba"
    ],
-   "coleccion": "kira"
+   "coleccion": "kira",
+   "listas": [
+    "nochevieja2025"
+   ]
   },
   {
    "id": "mgPf4mYE-fw",
@@ -790,7 +823,10 @@
    "apartados": [
     "pop"
    ],
-   "coleccion": "kira"
+   "coleccion": "kira",
+   "listas": [
+    "nochevieja2025"
+   ]
   },
   {
    "id": "q2FRTAMvdjQ",
@@ -838,7 +874,10 @@
     "pop",
     "familia"
    ],
-   "coleccion": "kira"
+   "coleccion": "kira",
+   "listas": [
+    "nochevieja2025"
+   ]
   },
   {
    "id": "eneAF5smDeU",
@@ -1351,6 +1390,434 @@
     "familia"
    ],
    "coleccion": "kira"
+  },
+  {
+   "id": "X5a6RAm9axg",
+   "sinSubtitulos": true,
+   "titulo": "Marea - La luna me sabe a poco (karaoke)",
+   "apartados": [
+    "pop"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "o-xnfFgDQyA",
+   "sinSubtitulos": true,
+   "titulo": "Becky G y Natti Natasha - Sin pijama (karaoke)",
+   "apartados": [
+    "rumba",
+    "duetos"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "EeR6c_nXadc",
+   "sinSubtitulos": true,
+   "titulo": "Efecto Pasillo - No importa que llueva (karaoke)",
+   "apartados": [
+    "pop"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "8Aqm8tsKZFI",
+   "sinSubtitulos": true,
+   "titulo": "Myke Towers - La falda (karaoke)",
+   "apartados": [
+    "rumba"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "8mNiSPiCpjs",
+   "sinSubtitulos": true,
+   "titulo": "Trueno - Dance Crip (karaoke)",
+   "apartados": [
+    "rumba"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "lFQMe9v3IAU",
+   "sinSubtitulos": true,
+   "titulo": "Sylver - Turn the Tide (karaoke)",
+   "apartados": [
+    "ingles"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "0RU_AqKff3E",
+   "sinSubtitulos": true,
+   "titulo": "Milky Chance - Stolen Dance (karaoke)",
+   "apartados": [
+    "ingles"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "cSjmOuUpeEE",
+   "sinSubtitulos": true,
+   "titulo": "Romeo Santos - Propuesta indecente (karaoke)",
+   "apartados": [
+    "rumba"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "wkUSUD1gQ0A",
+   "sinSubtitulos": true,
+   "titulo": "Becky G y Bad Bunny - Mayores (karaoke)",
+   "apartados": [
+    "rumba",
+    "duetos"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "efDf9yz6qUA",
+   "sinSubtitulos": true,
+   "titulo": "Maluma - Felices los 4 (karaoke)",
+   "apartados": [
+    "rumba"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "K5Zw_vwvSAg",
+   "sinSubtitulos": true,
+   "titulo": "Maluma - El perdedor (karaoke)",
+   "apartados": [
+    "rumba"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "JayPEJpFVwE",
+   "sinSubtitulos": true,
+   "titulo": "Grupo Frontera y Fuerza Regida - Coqueta (karaoke)",
+   "apartados": [
+    "rumba",
+    "duetos"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "uParMH8WhqQ",
+   "sinSubtitulos": true,
+   "titulo": "Daft Punk y Pharrell Williams - Get Lucky (karaoke)",
+   "apartados": [
+    "ingles",
+    "duetos"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "tlNvU2mfdIs",
+   "sinSubtitulos": true,
+   "titulo": "CNCO - Reggaetón lento (Bailemos) (karaoke)",
+   "apartados": [
+    "rumba"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "dPuny2H0GxU",
+   "sinSubtitulos": true,
+   "titulo": "Miley Cyrus - You'll Always Find Your Way Back Home (karaoke con coros)",
+   "apartados": [
+    "ingles",
+    "familia"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "UZ8vH_96AGA",
+   "sinSubtitulos": true,
+   "titulo": "Rauw Alejandro - Todo de ti (karaoke)",
+   "apartados": [
+    "rumba"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "m-teY21GCng",
+   "sinSubtitulos": true,
+   "titulo": "Victoria Justice - Beggin' on Your Knees (karaoke)",
+   "apartados": [
+    "ingles",
+    "familia"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "PjPKaOd7T00",
+   "sinSubtitulos": true,
+   "titulo": "Daddy Yankee y Snow - Con calma (karaoke)",
+   "apartados": [
+    "rumba",
+    "duetos"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "bHuVhwrX_Lg",
+   "sinSubtitulos": true,
+   "titulo": "Ana Mena y Belinda - Las 12 (karaoke)",
+   "apartados": [
+    "pop",
+    "duetos"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "s1aN2MPnt-c",
+   "sinSubtitulos": true,
+   "titulo": "Justin Quiles, Chimbala, Zion y Lennox - Loco (karaoke)",
+   "apartados": [
+    "rumba"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "eWLNBDXAptI",
+   "sinSubtitulos": true,
+   "titulo": "Sofia Reyes, Jason Derulo y De La Ghetto - 1, 2, 3 (karaoke)",
+   "apartados": [
+    "rumba",
+    "duetos"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "yoXc9qO0uG8",
+   "sinSubtitulos": true,
+   "titulo": "Michel Teló - Ai se eu te pego (karaoke)",
+   "apartados": [
+    "rumba",
+    "familia"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "RbJe6mcqIPo",
+   "sinSubtitulos": true,
+   "titulo": "Karol G - Si antes te hubiera conocido (karaoke)",
+   "apartados": [
+    "rumba"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "T4koClaucAk",
+   "sinSubtitulos": true,
+   "titulo": "Isabel Aaiún - Potra salvaje (karaoke)",
+   "apartados": [
+    "rumba",
+    "pop"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "uGlOQb91S2g",
+   "sinSubtitulos": true,
+   "titulo": "Enrique Iglesias, Descemer Bueno, Zion y Lennox - Súbeme la radio (karaoke)",
+   "apartados": [
+    "rumba",
+    "duetos"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "keiEy10jm7Y",
+   "sinSubtitulos": true,
+   "titulo": "Demarco Flamenco y Maki - La isla del amor (karaoke)",
+   "apartados": [
+    "rumba",
+    "duetos"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "7bhfIQJJDVI",
+   "sinSubtitulos": true,
+   "titulo": "Hombres G - Voy a pasármelo bien (karaoke)",
+   "apartados": [
+    "clasicos",
+    "pop"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "1IDpba6NU04",
+   "sinSubtitulos": true,
+   "titulo": "Sebastián Yatra y Myke Towers - Pareja del año (instrumental sin letra)",
+   "apartados": [
+    "pop",
+    "duetos"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "qFhZm7YXLKs",
+   "sinSubtitulos": true,
+   "titulo": "Camela - Nunca debí enamorarme (karaoke)",
+   "apartados": [
+    "rumba"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "lc-4e3-EIfI",
+   "sinSubtitulos": true,
+   "titulo": "Nek - Laura no está (karaoke acústico)",
+   "apartados": [
+    "pop",
+    "clasicos"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "U5nEQAyEKPY",
+   "sinSubtitulos": true,
+   "titulo": "Álvaro Soler y Jennifer Lopez - El mismo sol (karaoke)",
+   "apartados": [
+    "pop",
+    "duetos"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "IhjXnqYPAtQ",
+   "sinSubtitulos": true,
+   "titulo": "El Fary - El torito guapo (karaoke)",
+   "apartados": [
+    "rumba",
+    "clasicos"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "mDYyxJYwQ8I",
+   "sinSubtitulos": true,
+   "titulo": "Manolo García - Pájaros de barro (karaoke)",
+   "apartados": [
+    "pop",
+    "clasicos"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
+  },
+  {
+   "id": "Dku-6ZQZXDU",
+   "sinSubtitulos": true,
+   "titulo": "María del Monte - Cántame (karaoke)",
+   "apartados": [
+    "rumba",
+    "clasicos"
+   ],
+   "coleccion": "nochevieja2025",
+   "listas": [
+    "nochevieja2025"
+   ]
   }
  ]
 }
