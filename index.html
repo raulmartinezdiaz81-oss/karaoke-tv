@@ -59,20 +59,20 @@ button:active{filter:brightness(1.25)}
  text-shadow:0 3px 14px rgba(0,0,0,.5)}
 .teamcard .tm{font-size:20px;font-weight:700;margin-top:6px;line-height:1.45}
 .podiumwrap{text-align:center;margin:8px 0 4px}
-.podiumwin{font-size:44px;font-weight:900;line-height:1.15;margin:6px 0 2px;
+.podiumwin{font-size:32px;font-weight:900;line-height:1.15;margin:6px 0 2px;
  text-shadow:0 4px 22px rgba(0,0,0,.5)}
-.podium{display:flex;align-items:flex-end;justify-content:center;gap:16px;margin:18px auto 6px;max-width:880px}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:16px;margin:10px auto 4px;max-width:880px}
 .podcol{flex:1 1 0;min-width:0}
-.podcol .pm{font-size:21px;font-weight:800;line-height:1.5;margin-bottom:8px}
+.podcol .pm{font-size:19px;font-weight:800;line-height:1.35;margin-bottom:5px}
 .podstep{border-radius:16px 16px 0 0;border:3px solid rgba(255,255,255,.4);border-bottom:0;
- padding:14px 10px;font-weight:900;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
-.podstep .medal{font-size:44px;line-height:1.1}
-.podstep .pt{font-size:27px;line-height:1.2}
-.podstep .pp{font-size:34px;color:#ffd400;line-height:1.15}
+ padding:9px 10px;font-weight:900;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.podstep .medal{font-size:32px;line-height:1.1}
+.podstep .pt{font-size:23px;line-height:1.2}
+.podstep .pp{font-size:29px;color:#ffd400;line-height:1.15}
 .podstep.red{background:linear-gradient(180deg,#ef4444,#991b1b)}
 .podstep.blue{background:linear-gradient(180deg,#3b82f6,#1e3a8a)}
-.podstep.first{min-height:190px}
-.podstep.second{min-height:128px}
+.podstep.first{min-height:106px}
+.podstep.second{min-height:78px}
 .confetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:60}
 .confetti i{position:absolute;top:-24px;display:block;border-radius:2px;opacity:.95;
  animation-name:confettiFall;animation-timing-function:linear;animation-iteration-count:infinite}
@@ -151,6 +151,17 @@ button:active{filter:brightness(1.25)}
  background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.4);font-size:14px;font-weight:800}
 button.rankbtn{display:block;width:calc(100% - 12px);text-align:left;background:rgba(255,255,255,.08);font-size:23px}
 button.rankbtn .s{display:block;font-size:16px;font-weight:400;color:#ede9fe;margin-top:2px}
+/* Clasificación compacta (v59): una fila por cantante, entera de un
+   vistazo en TV, sin tarjetas enormes que solo enseñan uno y medio. */
+button.classrow{display:flex;align-items:center;justify-content:space-between;gap:14px;
+ width:calc(100% - 12px);text-align:left;font-size:22px;padding:7px 16px;min-height:48px;margin:4px 6px}
+button.classrow .who{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button.classrow .pts{flex:none;text-align:right;color:#ffd400;font-weight:900;white-space:nowrap}
+button.classrow .pts .s{display:inline;font-size:14px;font-weight:400;color:#ede9fe;margin-left:10px}
+.matchtitle{font-size:34px;margin:2px 0}
+.matchsub{font-size:17px;margin:0 0 4px}
+.topnav{display:flex;flex-wrap:wrap;align-items:center;margin:2px 0 8px}
+.topnav button{font-size:18px;padding:10px 18px;min-height:50px}
 .histrow{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);
  border:2px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 14px;margin:8px 0}
 .histrow img{width:112px;height:63px;object-fit:cover;border-radius:8px;background:#000;flex:none}
@@ -752,7 +763,7 @@ window.__karaokeBootWatch=setTimeout(function(){
 </script>
 <script>
 "use strict";
-var APP_VERSION="v58";
+var APP_VERSION="v59";
 var APP_URL="https://raw.githubusercontent.com/raulmartinezdiaz81-oss/karaoke-tv/main/index.html";
 var APP_PAGE_URL="https://raulmartinezdiaz81-oss.github.io/karaoke-tv/index.html";
 var APP_API_URL="https://api.github.com/repos/raulmartinezdiaz81-oss/karaoke-tv/contents/index.html?ref=main";
@@ -1559,9 +1570,9 @@ function matchRankingLines(){
   .sort(function(a,b){return (S.players[b].matchTotal||0)-(S.players[a].matchTotal||0);});
  return order.map(function(idx,i){
   var p=S.players[idx];ensurePlayerMatchFields(p);
-  return '<button class="rankbtn" data-act="partidasPlayerDetail" data-arg="'+idx+'">'
-   +(i<3?MEDALS[i]:(i+1)+".")+" "+avatarHtml(p)+" "+esc(p.name)+" — "+p.matchTotal+" pts"
-   +'<span class="s">Solo puntos de partidas · toca para ver todas sus canciones guardadas</span></button>';
+  return '<button class="classrow c'+(i%6)+'" data-act="partidasPlayerDetail" data-arg="'+idx+'">'
+   +'<span class="who">'+(i<3?MEDALS[i]:(i+1)+".")+" "+avatarHtml(p)+" "+esc(p.name)+"</span>"
+   +'<span class="pts">'+p.matchTotal+' pts<span class="s">solo partidas · toca para ver sus canciones</span></span></button>';
  }).join("");
 }
 function fmtDateTime(ts){
@@ -2533,23 +2544,26 @@ function matchRanking(){
  var m=S.match;if(!m){home();return;}
  var cards=matchOrder().map(function(pos,i){
   var p=S.players[m.players[pos]];
-  return '<button class="card '+(i===0?"c4":"c"+(i%6))+'" data-act="matchPlayerDetail" data-arg="'+m.players[pos]+'"><span>'
-   +'<span class="t">'+(i<3?MEDALS[i]:(i+1)+".")+" "+avatarHtml(p)+" "+esc(p.name)
+  return '<button class="classrow '+(i===0?"c4":"c"+(i%6))+'" data-act="matchPlayerDetail" data-arg="'+m.players[pos]+'">'
+   +'<span class="who">'+(i<3?MEDALS[i]:(i+1)+".")+" "+avatarHtml(p)+" "+esc(p.name)
    +(isTeamMatch(m)?" "+TEAM_NAMES[m.teams[pos]].icon:"")+"</span>"
-   +'<div class="s">'+m.scores[pos]+" pts · mejor canción "+m.best[pos]+" · "+m.turns[pos]
-   +' cantadas · toca para ver sus canciones</div>'
-   +"</span></button>";}).join("");
+   +'<span class="pts">'+m.scores[pos]+' pts<span class="s">mejor canción '+m.best[pos]+" · "+m.turns[pos]
+   +' cantadas · toca para ver sus canciones</span></span></button>';}).join("");
  var teamBlock=isTeamMatch(m)
   ?(m.finished?podiumHtml(m)
     :"<h2>🎉 Así van los equipos:</h2>"+teamStandingsHtml(m)):"";
- render('<h1>'+(isTeamMatch(m)
+ render('<div class="topnav">'
+  +(m.active?btn("▶ Seguir la partida","b-green","continueMatch"):"")
+  +btn("🏠 Inicio","","home")+btn("🎮 Nueva partida","b-pink","newMatch")
+  +btn("📜 Historial","b-purple","matchHistory")+"</div>"
+  +'<h1 class="matchtitle">'+(isTeamMatch(m)
    ?(m.finished?"🎉 ¡Fin de la fiesta por equipos!":"🎉 Así va la fiesta por equipos")
    :"🏆 "+(m.finished?"Ranking de la partida":"Así va la partida"))+"</h1>"
-  +'<p class="sub">'+(m.solo?"Un solo cantante":m.duet?"🎤🎤 Dueto: un solo móvil de juez, puntos repartidos":isTeamMatch(m)?"🎉 Fiesta por equipos: 🔴 rojo contra 🔵 azul":"Competitivo")+" · "+matchTotal()
+  +'<p class="sub matchsub">'+(m.solo?"Un solo cantante":m.duet?"🎤🎤 Dueto: un solo móvil de juez, puntos repartidos":isTeamMatch(m)?"🎉 Fiesta por equipos: 🔴 rojo contra 🔵 azul":"Competitivo")+" · "+matchTotal()
   +" canciones · puntos nuevos de esta partida</p>"
   +teamBlock
-  +'<p class="note">Estos puntos van solo al ranking de partidas. El general es de cantar suelto y no se mezcla.</p>'
   +(isTeamMatch(m)?"<h2>🎤 Puntos de cada cantante</h2>":"")+cards
+  +'<p class="note">Estos puntos van solo al ranking de partidas. El general es de cantar suelto y no se mezcla.</p>'
   +"<h2>🎮 Ranking de partidas (suma de todas las partidas)</h2>"+matchRankingLines()
   +'<div class="row">'
   +(m.active?btn("▶ Seguir la partida","b-green","continueMatch"):"")
@@ -5842,9 +5856,13 @@ document.addEventListener("keydown",function(e){
  });
  if(best){focusEl(best,"smooth");e.preventDefault();}
  else{
-  /* Nada más que marcar en esa dirección: el foco se queda donde
-     está y la página no se desplaza sola, que antes el amarillo
-     acababa fuera de pantalla y no se sabía dónde estaba. */
+  /* Nada más que marcar en esa dirección. Hacia arriba, si la página
+     está bajada, la flecha vuelve arriba del todo (en el podio la
+     primera fila marcada era la clasificación y no había forma de
+     subir a verlo); el foco no cambia. */
+  if(d[1]<0&&(window.pageYOffset||document.documentElement.scrollTop||0)>4){
+   cancelScrollAnim();
+   try{window.scrollTo({top:0,behavior:"smooth"});}catch(e3){window.scrollTo(0,0);}}
   e.preventDefault();}
 });
 /* Botón atrás del mando/móvil: lo llama la carcasa. true = ya lo he hecho yo. */
