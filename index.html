@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Karaoke</title>
-<!-- Karaoke web v60 · cantando en el propio móvil el juez escucha por el micrófono web con perfil local (cancelación de eco y umbrales propios), igual que el modo micro de la TV que sí funciona: antes, dentro de la APK, se iba al micrófono nativo de la carcasa, cuyo juez viejo aprendía la música del altavoz del mismo móvil como fondo y la voz nunca lo superaba, así que no detectaba al cantante; el puente nativo queda solo para la TV, el modo micro de la TV no se toca y si el micrófono web no se puede abrir en el móvil se prueba el de la carcasa antes que dejar sin juez · v57 · modo fiesta por equipos: en Nueva partida (y botón directo en inicio) se reparten los cantantes en equipo rojo y equipo azul tocando 🔴/🔵 junto a cada uno, los puntos de cada cantante suman a su equipo, se ve cómo van los equipos en cada turno y al terminar sale el podio final con confeti y el equipo ganador (queda en el historial como fiesta por equipos); al terminar una canción sale un aviso grande de quién canta la siguiente de la cola, con su canción · v56 · 36 canciones más de la lista «Nochevieja 2025» de Raúl con versión acústica/instrumental sin voz y parche de letra de la app como el de Marea (carátula/fondo tapando el vídeo y letra grande sincronizada marcando la palabra); la letra sincronizada se elige por la duración que casa con esa versión, no la primera que salga, y se precarga escalonada para no atascar la TV · v55 · letra de la app más cómoda y fluida en TV: nombre de la canción arriba del todo separado de la letra, siguiente estrofa más abajo, cuenta atrás visual para preparar la entrada y menos trabajo gráfico (sin desenfoque grande sobre el vídeo ni sombras/transiciones en cada palabra); el vigilante de vídeo parado ya no salta al mismo punto (ese salto podía causar micropausas) y espera más antes de intervenir · v54 · parche «La luna me sabe a poco» de Marea: la música sigue sonando del vídeo karaoke de siempre, pero su imagen queda tapada por la carátula del disco (fondo decente, borroso y oscurecido) para que no se mezcle la letra mala del vídeo con la buena; encima, la aplicación pone la letra grande y clara modo karaoke, marcando la palabra que toca, sincronizada con los tiempos reales de la canción (el vídeo dura lo mismo que la original), con la frase siguiente debajo y aviso de intro/interludio; botón para ver el vídeo si se quiere · v53 · apartado nuevo «🎆 Nochevieja 2025» con las canciones de la lista de YouTube de Raúl que se pudieron sacar en karaoke (las que ya estaban salen también ahí, sin duplicar) · v52 · duración y lo que queda en todas las canciones: YouTube manda la duración en el primer aviso (initialDelivery) y antes solo se escuchaba el aviso de progreso, por eso en unas canciones no salía cuánto duran; ahora se escucha también ese primer aviso, se reintenta cada segundo hasta tenerla, se guarda la duración de cada canción en el aparato para la próxima vez y mientras tanto sale lo que lleva y «buscando cuánto dura», nunca en blanco · vídeo negro a mitad de canción: si el reproductor se queda parado/en negro sin terminar, la aplicación lo detecta y lo recupera sola (pedir estado, reproducir, saltar al mismo punto y, si sigue, recargar el vídeo por donde iba) sin perder puntos ni turno · una actualización nunca corta una canción que se está cantando: si llega mientras se canta, espera y se aplica al volver al inicio · v51 · modo «🎤 Micro entero» rehecho a gusto de Raúl: micrófono de escenario bonito y profesional (rejilla metálica fina con brillo, anillo cromado con filete de color, mango mate afilado con interruptor y LED), el propio micrófono es el botón (tocarlo activa/para el micro, con LED verde/rojo y aviso claro, sin botón aparte de apagar) y al girar gira TODA la pantalla entera (puntos, botones y micro juntos), no solo el micrófono · v50 · modo «🎤 Micro entero» profesional: micrófono de escenario de verdad en 3D (rejilla metálica con volumen y brillo, anillo dorado, mango con textura, interruptor, LED y sombra), pantalla fija en vertical a pantalla completa para que el giroscopio no la mueva al girar el móvil, y con letra grande los puntos/frase/tono van en su tarjeta sin que el micro los tape y los botones son normales sin partir palabras · v49 · modo «🎤 Micro entero» en el móvil-micro: botón para convertir la pantalla del móvil en un micrófono grande a pantalla completa, con activar/desactivar el micro, los puntos/estrellas de frase/tono de fondo detrás del micro, el indicador de voz abajo donde está el micrófono físico del móvil, botón de orientación para girar el micro en pantalla sin que se mueva solo al girar el móvil (vertical fija en este modo) y salida a la pantalla normal sin perder conexión ni puntos · v48 · estrellas más reales estilo SingStar con el móvil de micro: barra de tono en directo con estela de tu voz, veredicto frase a frase al respirar (frase de 1 a 5 estrellas, con sus marcas en pantalla) y (y en el propio aparato): ya no salen de los puntos por segundo, que dependían de lo cerca que estuviera el micro y de la dificultad; ahora cuentan cuánto de la parte cantada de la canción se canta de verdad, la calidad de la entonación sostenida sin contar el volumen, y hasta dónde se llega en la canción, con topes claros (cantar a ratos o solo el estribillo no da 4-5, parar a mitad tampoco, cantar casi toda entonando sí) y explicación en cristiano al final de por qué esas estrellas · v47 · juez duro contra el jaleo de Nochevieja: detecta ruido, gente hablando lejos y risas por encima de la música, se pone más estricto para puntuar (solo voz cerca del micro, entonada y sostenida; hablar y reír saltando de tono no suma candidatura) y si hay mucho jaleo lo dice en cristiano («hay mucho jaleo: acerca el micro») en vez de puntuar a lo loco; la voz pegada al micro entra aunque el fondo venga inflado por el jaleo y el fondo ya no se infla a mitad de canción hasta tapar al cantante · manejo con mando en TV suave: el foco amarillo se sigue con desplazamiento animado y con margen cómodo (antes la pantalla saltaba de golpe cuando el foco llegaba al borde, y al abrir desplegables o marcar favoritas saltaba arriba y volvía); bajar y subir por listas largas va fila a fila sin tirones, el foco no cae en elementos invisibles y la flecha al final de la lista desplaza suave en vez de pegar un salto de media pantalla · v46 · pantalla de cantantes en el móvil manejable con letra grande: filas compactas de una línea con avatar y nombre, distintivo pequeño 📸 de que ya tiene foto, botón Foto normal y papelera pequeña, sin que cada cantante ocupe media pantalla ni se partan las palabras · v45 · fuera el juez nota a nota de «Un beso y una flor» de Nino Bravo: vuelve al juez de entonación normal como las demás canciones, sin marca ni nota objetivo, y suma como las otras · menú principal rehecho de escenario: cabecera con focos, acciones grandes (partida y dueto), colecciones en tarjetas grandes y paneles claros para ranking, dificultad, cola y ajustes, cómodo con mando en TV y dedo en móvil, sin perder ninguna función · poner la foto de cantante desde el móvil, ágil: un solo botón por cantante (cámara o galería), foto más pequeña, envío de una vez sin esperas entre trozos y aviso claro de «enviando…» y «guardada en la TV» sin redibujar la pantalla · los avatares 3D se quedan como estaban · v44 · arranque que nunca se queda en lila: la pantalla lleva texto de carga fijo y un vigilante que, si la aplicación no arranca en unos segundos, enseña botón para volver a cargar sin perder nada; al actualizar solo vale una copia completa de la aplicación (antes una copia cortada a mitad al descargarla podía dejar la pantalla lila vacía) · v43 · foto propia de cantante: en el móvil (opción micro, botón «👥 Cantantes») se elige cantante y se le hace foto con la cámara o de la galería; la foto se recorta en círculo, se comprime pequeña, viaja cifrada con el código de emparejamiento solo entre el móvil y la TV y la TV la guarda con el jugador para rankings, partidas, pantalla de cantar y podio; también se puede poner/quitar al añadir o editar cantante en el propio aparato, y quitarla vuelve al avatar 3D · nota a nota que ya no para de sumar a mitad: el fondo musical aprendido se comía al cantante en los respiros y en el estribillo fuerte y la voz dejaba de pasar la puerta (sumaba unos cientos y paraba); ahora en nota a nota el fondo sube muy despacio con techo sobre lo calibrado, no aprende la voz y la claridad pedida baja con la música fuerte · v42 · avatares de jugador nuevos, personajes pulidos estilo 3D (caras simpáticas con volumen, pelo, gafas de sol, micrófono, corona, auriculares), conservando jugadores, puntos e historial · nota a nota que suma cantando de verdad: la puerta de voz se afloja en canciones nota a nota (la nota que toca ya protege de la música sola) para que cantando cerca sin gritar entre la voz; la alineación con el vídeo puntúa desde que encuentra el desfase probable, sin esperar a cerrarla, y lo sigue si el vídeo va a otro tempo; las frases que se solapan ya no tapan la nota siguiente; si el móvil-micro pierde un aviso de turno, adopta el turno de la TV sin perder puntos ni quedarse con el reloj viejo · v41 · juez nota a nota que SÍ puntúa cantando: se alinea solo con el vídeo (el vídeo de KaraokeMedia lleva la canción desfasada unos segundos respecto a la melodía metida y antes casi nunca acertaba la nota que tocaba: barra moviéndose y cero puntos); al empezar a cantar busca el desfase, se queda con él y devuelve los puntos de lo ya cantado; si YouTube no dice por dónde va el vídeo, el juez usa un reloj de reserva desde que empieza a sonar; tolerancia de nota más humana y las estrellas cuentan el tiempo en que toca cantar, sin castigar intro ni interludios; el móvil-micro ya no pierde la TV a mitad de canción (móvil y TV reconectan siempre al mismo servidor, se resincronizan sin perder los puntos y un aviso sin voz ya no tira lo acumulado: la TV no se queda pillada) y un solo mensaje de nota coherente, sin decir alto y bajo a la vez; pantalla de cantar en TV cómoda y entera: vídeo y letra protagonistas, panel del juez de un vistazo sin cortarse por abajo ni letra pequeña apretujada, botones siempre visibles · v40 · PRUEBA juez nota a nota en «Un beso y una flor» de Nino Bravo (marca visible 🎯 Nota a nota en la lista): la barra enseña la nota que toca y si vas bien, alto o bajo; solo puntúa acertar esa nota en su momento (otra octava vale, tolerancia según dificultad) y cantar otra cosa encima casi no puntúa; las demás canciones siguen con el juez de entonación de siempre · v39 · pack de funciones y avatares 3D modernos de jugador (personajes con volumen, brillo y sombra hechos en la propia página, sin imágenes externas; los jugadores de antes conservan nombre, puntos e historial con su avatar 3D equivalente): barra de tono en directo al cantar (nota y si subes o bajas), bonus por frase cantada bien entera, racha que multiplica si cantas bien seguido y baja si se corta, dificultad del juez fácil/normal/duro guardada en el aparato y la misma en el micro de la TV, cola de canciones con quién canta cada una (ver, quitar y siguiente preparada al terminar) y favoritas con estrella más apartado de favoritas y de últimas cantadas · v38 · dos colecciones sin mezclarse: «🏠 Karaoke de la casa» con las canciones vuestras de siempre y «🎤 Elegidas por Kira» con 60 canciones nuevas elegidas por Kira, cada una con sus secciones Pop español / Rumba y fiesta / Clásicos / Duetos / Familia / En inglés; el buscador encuentra en las dos y dice de dónde es cada una; cantar suelto, partidas y dueto pueden elegir de cualquiera de las dos · v37 · en el detalle del cantante, las tarjetas «Ranking general» y «Ranking de partidas» se pueden pulsar (mando o dedo) para ver solo esas canciones con los puntos y estrellas de cada una; la tarjeta activa se marca en amarillo con ✓ y pulsándola otra vez, o con «Ver todas», vuelven todas juntas · v36 · detalle del cantante más compacto y bonito: cabecera corta con avatar, nombre y botones Editar/Eliminar, resumen de puntos general/partidas/mejor canción en tarjetas y lista de canciones con filas compactas, para ver más de un vistazo en la TV sin perder el mando · v35 · elegir cantante con el mando sin saltos: bajar desde el modo de juego entra en los cantantes y en añadir jugador, el foco amarillo se queda en el botón pulsado al marcar, y cada cantante se puede editar (nombre y avatar, conservando puntos e historial) o eliminar con doble validación y «No» marcado por defecto; si está en una partida en curso no se elimina hasta terminarla o cancelarla · v34 · en la TV las listas largas se recorren enteras con el mando: las filas de canciones del detalle del jugador y del historial de partidas se pueden marcar en amarillo con flechas arriba/abajo y la pantalla se desplaza siguiendo el foco, con botón de volver arriba y abajo; si no hay nada más en esa dirección, la flecha desplaza la página · v33 · al tocar un jugador en cualquier ranking salen TODAS sus canciones guardadas juntas, marcadas turno libre, en partida o dueto, sin que falten por venir del otro ranking; las de antes de guardarse canción a canción se avisan en cristiano y no se inventan · v32 · juez más duro y más real: solo puntúa cantando de verdad, con voz cerca, entonada, cambiando de tono y de sílabas en frases; una nota fija, un tarareo plano, ruido, golpes, hablar sin entonar o la música sola puntúan nada o casi nada y no regalan estrellas; cantar normal sigue puntuando y dando estrellas · v31 · al terminar la canción el turno se cierra solo y sale la pantalla de fin con puntos y estrellas, sin quedarse en pantalla negra: además del aviso de fin de YouTube, un vigilante mira el progreso y el estado del reproductor y cierra una sola vez al llegar al final, sin cerrar si está en pausa o cargando · v30 · barra de progreso de la canción al cantar: lo que lleva, la barra y lo que queda («quedan 1:23») con la duración real que da el vídeo; si el vídeo no da duración, lo dice sin inventar · juez para iOS/Safari: la tablet/iPhone haciendo de micro (o cantando en el propio aparato) normaliza la ganancia de la voz floja que entrega Safari, sin cancelación de eco que la tape y con umbrales de claridad/voz cercana propios, para que cantando cerca puntúe y dé estrellas como en Android; la música sola sigue a 0 puntos y 0 estrellas también en iOS · v29 · el buscador de canciones sale de encima del almacén y va en la columna de la derecha de la pantalla principal, con los botones principales, sin estorbar a los apartados; en el móvil va arriba del todo, antes de las canciones, y sigue buscando igual · v28 · almacén organizado por apartados de tipo de música: buscador arriba, tarjetas grandes Todas / Pop español / Rumba y fiesta / Clásicos / Duetos / Familia / En inglés con cuántas canciones tiene cada uno, al tocar un apartado salen solo sus canciones con foto y marca de karaoke que marca la palabra o letra fija, botón de volver a los apartados y una canción puede estar en dos; elegir canción en partidas y dueto también por apartados; las canciones nuevas pueden llevar «apartados» en canciones.json y si no lo llevan salen en Todas y se clasifican por lo que se pueda · v27 · los botones agrupados de la pantalla principal son desplegables: «Rankings e historial» y «Reiniciar ranking / añadir canción» despliegan sus opciones ahí mismo, debajo del botón, sin ir a otra pantalla, y se pueden plegar con mando o dedo · v26 · «Añadir jugador», «Usar el móvil» (micro de la TV / conectar el móvil) y «Cambiar de aparato (TV / móvil)» también como botones principales separados de la pantalla principal, junto a los agrupados; cambiar de aparato lleva a elegir dónde estás sin perder canciones, jugadores, puntos ni emparejamiento, y se puede volver sin cambiar nada · v25 · pantalla principal más limpia: a la derecha un botón «🏆 Rankings e historial» abre el ranking general completo, el de partidas y el historial; otro botón junta «Reiniciar ranking general» (sigue pidiendo doble validación) y «Añadir canción»; y «Reiniciar la aplicación y traer lo nuevo» queda aparte como estaba · v24 · móvil con letra grande del sistema: escala de letra fijada dentro de la app, el diseño de móvil tumbado solo entra en horizontal (en vertical las tarjetas de elegir van una debajo de otra aunque el alto útil sea pequeño) y ningún texto se sale de su tarjeta; cantando en el propio móvil el juez local ya oye la voz (la función propia performance() pisaba window.performance y el micrófono web moría al arrancar; renombrada), arranca el audio en el toque, reanuda si el navegador lo deja suspendido, usa umbrales para voz y música en el mismo aparato y, si el micrófono está bloqueado, lo dice en cristiano con botón para permitirlo y reintentar; la TV queda como estaba · v23 · diseño móvil web reacondicionado solo para el móvil (vertical y horizontal, barras del navegador y zona segura): tarjetas y botones compactos y enteros, vídeo a todo el ancho al cantar, panel del juez que llena sin huecos y nada cortado ni saliéndose; la TV, el juez, las canciones, los rankings, las partidas y el historial quedan como estaban · v22 · «Bonito, Bonito» con vídeo que sí se reproduce dentro (el anterior lo tenía bloqueado; se sustituye solo en el almacén, sin duplicar) y las canciones se piden por las tres vías de GitHub y se juntan, para que una copia vieja de caché no deje fuera las nuevas ni los cambios · v21 · sin cantar, cero: la calibración solo cuenta con la música sonando de verdad, la música de fondo no da puntos ni la primera estrella, y la primera estrella solo llega cantando con voz entonada cerca del micro · v20 · ranking de partidas separado del general: los puntos de partidas con más gente van solo al ranking de partidas y los de cantar suelto solo al general, sin mezclarse; historial de partidas guardado entre visitas con fecha, jugadores, canciones, puntos y ganador, y detalle al tocar cada partida · v19 · estrellas según lo que hagas: índice del juez 0-100 (afinación 50 + constancia 40 + aguante 10), de 1 a 5 estrellas con bandas estrechas, en directo en el panel y explicado al final en cristiano; parar pronto pone tope; dueto y detalle del ranking guardan las mismas estrellas · v18 · reiniciar el ranking general pide doble validación en cristiano (dos pantallas de confirmación, «No» marcado por defecto, mando y dedo) para que no se borre por un toque sin querer · Waka Waka cambiado a karaoke de verdad que marca la palabra (KaraokeMedia, en español, sustituye al vídeo con letra sin duplicar) · v17: panel del juez sin salirse: botones Terminar/YouTube/Cancelar en tres columnas que encogen dentro de la tarjeta, completos en TV y móvil · «Si me voy» de Paula Rojo cambiado al lyric vídeo que sí se incrusta (la copia bloqueada por UMG se sustituye sola en el almacén, sin duplicar) · actualización que sí salta: prueba GitHub Pages, raw y la API de GitHub con marca única, descarta copias viejas de caché y no se cae si fallan las canciones · pantalla de cantar reacondicionada y chula en TV: vídeo protagonista entero, panel del juez en tarjeta ordenada sin texto gigante, botones completos abajo y quién canta/puntos claros · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
+<!-- Karaoke web v61 · varios móviles a la vez: cada móvil elige qué cantante es (se queda guardado en ese móvil) y la TV los distingue; en dueto, si cada cantante tiene su móvil, cada uno puntúa con su propio juez y se lleva sus puntos y sus estrellas-premio sin repartir; si solo hay un móvil (o uno sin cantante elegido, como hasta ahora) el dueto sigue igual que siempre, un juez y puntos repartidos; cantando uno solo, solo cuenta el móvil de ese cantante y los demás esperan su turno; compatible con móviles sin actualizar y la actualización sigue esperando a que acabe la canción, así que no corta la sesión en curso · v60 · cantando en el propio móvil el juez escucha por el micrófono web con perfil local (cancelación de eco y umbrales propios), igual que el modo micro de la TV que sí funciona: antes, dentro de la APK, se iba al micrófono nativo de la carcasa, cuyo juez viejo aprendía la música del altavoz del mismo móvil como fondo y la voz nunca lo superaba, así que no detectaba al cantante; el puente nativo queda solo para la TV, el modo micro de la TV no se toca y si el micrófono web no se puede abrir en el móvil se prueba el de la carcasa antes que dejar sin juez · v57 · modo fiesta por equipos: en Nueva partida (y botón directo en inicio) se reparten los cantantes en equipo rojo y equipo azul tocando 🔴/🔵 junto a cada uno, los puntos de cada cantante suman a su equipo, se ve cómo van los equipos en cada turno y al terminar sale el podio final con confeti y el equipo ganador (queda en el historial como fiesta por equipos); al terminar una canción sale un aviso grande de quién canta la siguiente de la cola, con su canción · v56 · 36 canciones más de la lista «Nochevieja 2025» de Raúl con versión acústica/instrumental sin voz y parche de letra de la app como el de Marea (carátula/fondo tapando el vídeo y letra grande sincronizada marcando la palabra); la letra sincronizada se elige por la duración que casa con esa versión, no la primera que salga, y se precarga escalonada para no atascar la TV · v55 · letra de la app más cómoda y fluida en TV: nombre de la canción arriba del todo separado de la letra, siguiente estrofa más abajo, cuenta atrás visual para preparar la entrada y menos trabajo gráfico (sin desenfoque grande sobre el vídeo ni sombras/transiciones en cada palabra); el vigilante de vídeo parado ya no salta al mismo punto (ese salto podía causar micropausas) y espera más antes de intervenir · v54 · parche «La luna me sabe a poco» de Marea: la música sigue sonando del vídeo karaoke de siempre, pero su imagen queda tapada por la carátula del disco (fondo decente, borroso y oscurecido) para que no se mezcle la letra mala del vídeo con la buena; encima, la aplicación pone la letra grande y clara modo karaoke, marcando la palabra que toca, sincronizada con los tiempos reales de la canción (el vídeo dura lo mismo que la original), con la frase siguiente debajo y aviso de intro/interludio; botón para ver el vídeo si se quiere · v53 · apartado nuevo «🎆 Nochevieja 2025» con las canciones de la lista de YouTube de Raúl que se pudieron sacar en karaoke (las que ya estaban salen también ahí, sin duplicar) · v52 · duración y lo que queda en todas las canciones: YouTube manda la duración en el primer aviso (initialDelivery) y antes solo se escuchaba el aviso de progreso, por eso en unas canciones no salía cuánto duran; ahora se escucha también ese primer aviso, se reintenta cada segundo hasta tenerla, se guarda la duración de cada canción en el aparato para la próxima vez y mientras tanto sale lo que lleva y «buscando cuánto dura», nunca en blanco · vídeo negro a mitad de canción: si el reproductor se queda parado/en negro sin terminar, la aplicación lo detecta y lo recupera sola (pedir estado, reproducir, saltar al mismo punto y, si sigue, recargar el vídeo por donde iba) sin perder puntos ni turno · una actualización nunca corta una canción que se está cantando: si llega mientras se canta, espera y se aplica al volver al inicio · v51 · modo «🎤 Micro entero» rehecho a gusto de Raúl: micrófono de escenario bonito y profesional (rejilla metálica fina con brillo, anillo cromado con filete de color, mango mate afilado con interruptor y LED), el propio micrófono es el botón (tocarlo activa/para el micro, con LED verde/rojo y aviso claro, sin botón aparte de apagar) y al girar gira TODA la pantalla entera (puntos, botones y micro juntos), no solo el micrófono · v50 · modo «🎤 Micro entero» profesional: micrófono de escenario de verdad en 3D (rejilla metálica con volumen y brillo, anillo dorado, mango con textura, interruptor, LED y sombra), pantalla fija en vertical a pantalla completa para que el giroscopio no la mueva al girar el móvil, y con letra grande los puntos/frase/tono van en su tarjeta sin que el micro los tape y los botones son normales sin partir palabras · v49 · modo «🎤 Micro entero» en el móvil-micro: botón para convertir la pantalla del móvil en un micrófono grande a pantalla completa, con activar/desactivar el micro, los puntos/estrellas de frase/tono de fondo detrás del micro, el indicador de voz abajo donde está el micrófono físico del móvil, botón de orientación para girar el micro en pantalla sin que se mueva solo al girar el móvil (vertical fija en este modo) y salida a la pantalla normal sin perder conexión ni puntos · v48 · estrellas más reales estilo SingStar con el móvil de micro: barra de tono en directo con estela de tu voz, veredicto frase a frase al respirar (frase de 1 a 5 estrellas, con sus marcas en pantalla) y (y en el propio aparato): ya no salen de los puntos por segundo, que dependían de lo cerca que estuviera el micro y de la dificultad; ahora cuentan cuánto de la parte cantada de la canción se canta de verdad, la calidad de la entonación sostenida sin contar el volumen, y hasta dónde se llega en la canción, con topes claros (cantar a ratos o solo el estribillo no da 4-5, parar a mitad tampoco, cantar casi toda entonando sí) y explicación en cristiano al final de por qué esas estrellas · v47 · juez duro contra el jaleo de Nochevieja: detecta ruido, gente hablando lejos y risas por encima de la música, se pone más estricto para puntuar (solo voz cerca del micro, entonada y sostenida; hablar y reír saltando de tono no suma candidatura) y si hay mucho jaleo lo dice en cristiano («hay mucho jaleo: acerca el micro») en vez de puntuar a lo loco; la voz pegada al micro entra aunque el fondo venga inflado por el jaleo y el fondo ya no se infla a mitad de canción hasta tapar al cantante · manejo con mando en TV suave: el foco amarillo se sigue con desplazamiento animado y con margen cómodo (antes la pantalla saltaba de golpe cuando el foco llegaba al borde, y al abrir desplegables o marcar favoritas saltaba arriba y volvía); bajar y subir por listas largas va fila a fila sin tirones, el foco no cae en elementos invisibles y la flecha al final de la lista desplaza suave en vez de pegar un salto de media pantalla · v46 · pantalla de cantantes en el móvil manejable con letra grande: filas compactas de una línea con avatar y nombre, distintivo pequeño 📸 de que ya tiene foto, botón Foto normal y papelera pequeña, sin que cada cantante ocupe media pantalla ni se partan las palabras · v45 · fuera el juez nota a nota de «Un beso y una flor» de Nino Bravo: vuelve al juez de entonación normal como las demás canciones, sin marca ni nota objetivo, y suma como las otras · menú principal rehecho de escenario: cabecera con focos, acciones grandes (partida y dueto), colecciones en tarjetas grandes y paneles claros para ranking, dificultad, cola y ajustes, cómodo con mando en TV y dedo en móvil, sin perder ninguna función · poner la foto de cantante desde el móvil, ágil: un solo botón por cantante (cámara o galería), foto más pequeña, envío de una vez sin esperas entre trozos y aviso claro de «enviando…» y «guardada en la TV» sin redibujar la pantalla · los avatares 3D se quedan como estaban · v44 · arranque que nunca se queda en lila: la pantalla lleva texto de carga fijo y un vigilante que, si la aplicación no arranca en unos segundos, enseña botón para volver a cargar sin perder nada; al actualizar solo vale una copia completa de la aplicación (antes una copia cortada a mitad al descargarla podía dejar la pantalla lila vacía) · v43 · foto propia de cantante: en el móvil (opción micro, botón «👥 Cantantes») se elige cantante y se le hace foto con la cámara o de la galería; la foto se recorta en círculo, se comprime pequeña, viaja cifrada con el código de emparejamiento solo entre el móvil y la TV y la TV la guarda con el jugador para rankings, partidas, pantalla de cantar y podio; también se puede poner/quitar al añadir o editar cantante en el propio aparato, y quitarla vuelve al avatar 3D · nota a nota que ya no para de sumar a mitad: el fondo musical aprendido se comía al cantante en los respiros y en el estribillo fuerte y la voz dejaba de pasar la puerta (sumaba unos cientos y paraba); ahora en nota a nota el fondo sube muy despacio con techo sobre lo calibrado, no aprende la voz y la claridad pedida baja con la música fuerte · v42 · avatares de jugador nuevos, personajes pulidos estilo 3D (caras simpáticas con volumen, pelo, gafas de sol, micrófono, corona, auriculares), conservando jugadores, puntos e historial · nota a nota que suma cantando de verdad: la puerta de voz se afloja en canciones nota a nota (la nota que toca ya protege de la música sola) para que cantando cerca sin gritar entre la voz; la alineación con el vídeo puntúa desde que encuentra el desfase probable, sin esperar a cerrarla, y lo sigue si el vídeo va a otro tempo; las frases que se solapan ya no tapan la nota siguiente; si el móvil-micro pierde un aviso de turno, adopta el turno de la TV sin perder puntos ni quedarse con el reloj viejo · v41 · juez nota a nota que SÍ puntúa cantando: se alinea solo con el vídeo (el vídeo de KaraokeMedia lleva la canción desfasada unos segundos respecto a la melodía metida y antes casi nunca acertaba la nota que tocaba: barra moviéndose y cero puntos); al empezar a cantar busca el desfase, se queda con él y devuelve los puntos de lo ya cantado; si YouTube no dice por dónde va el vídeo, el juez usa un reloj de reserva desde que empieza a sonar; tolerancia de nota más humana y las estrellas cuentan el tiempo en que toca cantar, sin castigar intro ni interludios; el móvil-micro ya no pierde la TV a mitad de canción (móvil y TV reconectan siempre al mismo servidor, se resincronizan sin perder los puntos y un aviso sin voz ya no tira lo acumulado: la TV no se queda pillada) y un solo mensaje de nota coherente, sin decir alto y bajo a la vez; pantalla de cantar en TV cómoda y entera: vídeo y letra protagonistas, panel del juez de un vistazo sin cortarse por abajo ni letra pequeña apretujada, botones siempre visibles · v40 · PRUEBA juez nota a nota en «Un beso y una flor» de Nino Bravo (marca visible 🎯 Nota a nota en la lista): la barra enseña la nota que toca y si vas bien, alto o bajo; solo puntúa acertar esa nota en su momento (otra octava vale, tolerancia según dificultad) y cantar otra cosa encima casi no puntúa; las demás canciones siguen con el juez de entonación de siempre · v39 · pack de funciones y avatares 3D modernos de jugador (personajes con volumen, brillo y sombra hechos en la propia página, sin imágenes externas; los jugadores de antes conservan nombre, puntos e historial con su avatar 3D equivalente): barra de tono en directo al cantar (nota y si subes o bajas), bonus por frase cantada bien entera, racha que multiplica si cantas bien seguido y baja si se corta, dificultad del juez fácil/normal/duro guardada en el aparato y la misma en el micro de la TV, cola de canciones con quién canta cada una (ver, quitar y siguiente preparada al terminar) y favoritas con estrella más apartado de favoritas y de últimas cantadas · v38 · dos colecciones sin mezclarse: «🏠 Karaoke de la casa» con las canciones vuestras de siempre y «🎤 Elegidas por Kira» con 60 canciones nuevas elegidas por Kira, cada una con sus secciones Pop español / Rumba y fiesta / Clásicos / Duetos / Familia / En inglés; el buscador encuentra en las dos y dice de dónde es cada una; cantar suelto, partidas y dueto pueden elegir de cualquiera de las dos · v37 · en el detalle del cantante, las tarjetas «Ranking general» y «Ranking de partidas» se pueden pulsar (mando o dedo) para ver solo esas canciones con los puntos y estrellas de cada una; la tarjeta activa se marca en amarillo con ✓ y pulsándola otra vez, o con «Ver todas», vuelven todas juntas · v36 · detalle del cantante más compacto y bonito: cabecera corta con avatar, nombre y botones Editar/Eliminar, resumen de puntos general/partidas/mejor canción en tarjetas y lista de canciones con filas compactas, para ver más de un vistazo en la TV sin perder el mando · v35 · elegir cantante con el mando sin saltos: bajar desde el modo de juego entra en los cantantes y en añadir jugador, el foco amarillo se queda en el botón pulsado al marcar, y cada cantante se puede editar (nombre y avatar, conservando puntos e historial) o eliminar con doble validación y «No» marcado por defecto; si está en una partida en curso no se elimina hasta terminarla o cancelarla · v34 · en la TV las listas largas se recorren enteras con el mando: las filas de canciones del detalle del jugador y del historial de partidas se pueden marcar en amarillo con flechas arriba/abajo y la pantalla se desplaza siguiendo el foco, con botón de volver arriba y abajo; si no hay nada más en esa dirección, la flecha desplaza la página · v33 · al tocar un jugador en cualquier ranking salen TODAS sus canciones guardadas juntas, marcadas turno libre, en partida o dueto, sin que falten por venir del otro ranking; las de antes de guardarse canción a canción se avisan en cristiano y no se inventan · v32 · juez más duro y más real: solo puntúa cantando de verdad, con voz cerca, entonada, cambiando de tono y de sílabas en frases; una nota fija, un tarareo plano, ruido, golpes, hablar sin entonar o la música sola puntúan nada o casi nada y no regalan estrellas; cantar normal sigue puntuando y dando estrellas · v31 · al terminar la canción el turno se cierra solo y sale la pantalla de fin con puntos y estrellas, sin quedarse en pantalla negra: además del aviso de fin de YouTube, un vigilante mira el progreso y el estado del reproductor y cierra una sola vez al llegar al final, sin cerrar si está en pausa o cargando · v30 · barra de progreso de la canción al cantar: lo que lleva, la barra y lo que queda («quedan 1:23») con la duración real que da el vídeo; si el vídeo no da duración, lo dice sin inventar · juez para iOS/Safari: la tablet/iPhone haciendo de micro (o cantando en el propio aparato) normaliza la ganancia de la voz floja que entrega Safari, sin cancelación de eco que la tape y con umbrales de claridad/voz cercana propios, para que cantando cerca puntúe y dé estrellas como en Android; la música sola sigue a 0 puntos y 0 estrellas también en iOS · v29 · el buscador de canciones sale de encima del almacén y va en la columna de la derecha de la pantalla principal, con los botones principales, sin estorbar a los apartados; en el móvil va arriba del todo, antes de las canciones, y sigue buscando igual · v28 · almacén organizado por apartados de tipo de música: buscador arriba, tarjetas grandes Todas / Pop español / Rumba y fiesta / Clásicos / Duetos / Familia / En inglés con cuántas canciones tiene cada uno, al tocar un apartado salen solo sus canciones con foto y marca de karaoke que marca la palabra o letra fija, botón de volver a los apartados y una canción puede estar en dos; elegir canción en partidas y dueto también por apartados; las canciones nuevas pueden llevar «apartados» en canciones.json y si no lo llevan salen en Todas y se clasifican por lo que se pueda · v27 · los botones agrupados de la pantalla principal son desplegables: «Rankings e historial» y «Reiniciar ranking / añadir canción» despliegan sus opciones ahí mismo, debajo del botón, sin ir a otra pantalla, y se pueden plegar con mando o dedo · v26 · «Añadir jugador», «Usar el móvil» (micro de la TV / conectar el móvil) y «Cambiar de aparato (TV / móvil)» también como botones principales separados de la pantalla principal, junto a los agrupados; cambiar de aparato lleva a elegir dónde estás sin perder canciones, jugadores, puntos ni emparejamiento, y se puede volver sin cambiar nada · v25 · pantalla principal más limpia: a la derecha un botón «🏆 Rankings e historial» abre el ranking general completo, el de partidas y el historial; otro botón junta «Reiniciar ranking general» (sigue pidiendo doble validación) y «Añadir canción»; y «Reiniciar la aplicación y traer lo nuevo» queda aparte como estaba · v24 · móvil con letra grande del sistema: escala de letra fijada dentro de la app, el diseño de móvil tumbado solo entra en horizontal (en vertical las tarjetas de elegir van una debajo de otra aunque el alto útil sea pequeño) y ningún texto se sale de su tarjeta; cantando en el propio móvil el juez local ya oye la voz (la función propia performance() pisaba window.performance y el micrófono web moría al arrancar; renombrada), arranca el audio en el toque, reanuda si el navegador lo deja suspendido, usa umbrales para voz y música en el mismo aparato y, si el micrófono está bloqueado, lo dice en cristiano con botón para permitirlo y reintentar; la TV queda como estaba · v23 · diseño móvil web reacondicionado solo para el móvil (vertical y horizontal, barras del navegador y zona segura): tarjetas y botones compactos y enteros, vídeo a todo el ancho al cantar, panel del juez que llena sin huecos y nada cortado ni saliéndose; la TV, el juez, las canciones, los rankings, las partidas y el historial quedan como estaban · v22 · «Bonito, Bonito» con vídeo que sí se reproduce dentro (el anterior lo tenía bloqueado; se sustituye solo en el almacén, sin duplicar) y las canciones se piden por las tres vías de GitHub y se juntan, para que una copia vieja de caché no deje fuera las nuevas ni los cambios · v21 · sin cantar, cero: la calibración solo cuenta con la música sonando de verdad, la música de fondo no da puntos ni la primera estrella, y la primera estrella solo llega cantando con voz entonada cerca del micro · v20 · ranking de partidas separado del general: los puntos de partidas con más gente van solo al ranking de partidas y los de cantar suelto solo al general, sin mezclarse; historial de partidas guardado entre visitas con fecha, jugadores, canciones, puntos y ganador, y detalle al tocar cada partida · v19 · estrellas según lo que hagas: índice del juez 0-100 (afinación 50 + constancia 40 + aguante 10), de 1 a 5 estrellas con bandas estrechas, en directo en el panel y explicado al final en cristiano; parar pronto pone tope; dueto y detalle del ranking guardan las mismas estrellas · v18 · reiniciar el ranking general pide doble validación en cristiano (dos pantallas de confirmación, «No» marcado por defecto, mando y dedo) para que no se borre por un toque sin querer · Waka Waka cambiado a karaoke de verdad que marca la palabra (KaraokeMedia, en español, sustituye al vídeo con letra sin duplicar) · v17: panel del juez sin salirse: botones Terminar/YouTube/Cancelar en tres columnas que encogen dentro de la tarjeta, completos en TV y móvil · «Si me voy» de Paula Rojo cambiado al lyric vídeo que sí se incrusta (la copia bloqueada por UMG se sustituye sola en el almacén, sin duplicar) · actualización que sí salta: prueba GitHub Pages, raw y la API de GitHub con marca única, descarta copias viejas de caché y no se cae si fallan las canciones · pantalla de cantar reacondicionada y chula en TV: vídeo protagonista entero, panel del juez en tarjeta ordenada sin texto gigante, botones completos abajo y quién canta/puntos claros · ranking general borrado una sola vez al cargar esta versión para empezar lo nuevo limpio (sin borrar canciones ni jugadores) · botón de reiniciar el ranking visible arriba en la pantalla de ranking y alcanzable con el mando (foco amarillo, flechas y OK/Enter) · botón único «Reiniciar la aplicación y traer lo nuevo»: reinicia por dentro sin salir, trayendo canciones y funciones de GitHub y conservando todo · detalle por jugador en los rankings · sin subtítulos duplicados en «La vida moderna» · vídeo primero entero · juez: solo voz entonada · dueto: un solo móvil de juez y puntos repartidos -->
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 /* Letra grande del sistema: la escala se fija dentro de la app (como en
@@ -111,6 +111,14 @@ button:active{filter:brightness(1.25)}
  min-height:46px;border-radius:13px}
 .singerrow button.singertrash{font-size:16px;padding:10px 0;width:46px;
  min-height:46px;border-radius:13px}
+.phonewho{margin:10px 0;padding:10px;border:2px solid rgba(255,255,255,.22);
+ border-radius:16px;background:rgba(255,255,255,.08)}
+.phonewho h2{font-size:20px;margin:0 0 4px}
+.phonewho .sub{margin:0 0 8px}
+.whorow{display:flex;flex-wrap:wrap;gap:8px}
+.whorow button{width:auto;margin:0;padding:10px 14px;font-size:17px;
+ min-height:48px;border-radius:999px}
+.whorow button.whoon{outline:4px solid #ffd400;outline-offset:1px}
 .singerscreen h1{font-size:32px;line-height:1.15;margin:2px 0 4px}
 .singerscreen .sub{font-size:16px;line-height:1.35;margin:0 0 10px}
 .singerscreen h2{font-size:21px;margin:16px 0 6px}
@@ -763,7 +771,7 @@ window.__karaokeBootWatch=setTimeout(function(){
 </script>
 <script>
 "use strict";
-var APP_VERSION="v60";
+var APP_VERSION="v61";
 var APP_URL="https://raw.githubusercontent.com/raulmartinezdiaz81-oss/karaoke-tv/main/index.html";
 var APP_PAGE_URL="https://raulmartinezdiaz81-oss.github.io/karaoke-tv/index.html";
 var APP_API_URL="https://api.github.com/repos/raulmartinezdiaz81-oss/karaoke-tv/contents/index.html?ref=main";
@@ -4190,10 +4198,10 @@ function sing(){
   +'<p class="sub" id="levelText">Deja sonar la música 2 segundos sin cantar y luego canta cerca del micro.</p>'
   +'<p class="starslive" id="starsLive">☆☆☆☆☆ <span class="sl">estrellas según afines y aguantes</span></p>'
   +'<p class="big" id="verdict">¡Canta con ganas! 🎶</p>'
-  +(duet?'<div class="duetbox"><div class="dt">🎤🎤 DUETO · un solo móvil de juez</div>'
+  +(duet?'<div class="duetbox"><div class="dt" id="duetTitle">🎤🎤 DUETO</div>'
     +'<div class="dr"><span>'+avatarHtml(duet[0])+" "+esc(duet[0].name)+'</span><span id="duetScore0">⭐ 0</span></div>'
     +'<div class="dr"><span>'+avatarHtml(duet[1])+" "+esc(duet[1].name)+'</span><span id="duetScore1">⭐ 0</span></div>'
-    +'<div class="note">Los puntos del juez se reparten entre los dos, mitad para cada uno.</div></div>':"")
+    +'<div class="note" id="duetNote">Si cada uno tiene su móvil, cada uno puntúa con su juez y se lleva sus estrellas. Con un solo móvil, los puntos se reparten.</div></div>':"")
   +'<p class="note" id="micNote"></p><div id="micRetry"></div>'
   +'<div class="singbtns">'
   +btn("🏁 Terminar","b-pink","finish")
@@ -4245,12 +4253,14 @@ function sing(){
   remote.baseScore=0;remote.baseVoiced=0;remote.baseTotal=0;remote.baseNota=0;remote.baseQuality=0;
   remoteStartTurn();
   micNote(duet
-   ?"📱 Un solo móvil hace de micro/juez para los dos del dueto: cantad cerca de él y los puntos se reparten entre ambos."
+   ?(multiDuetPhones()
+     ?"📱📱 Cada cantante con su móvil: cada uno puntúa con su propio juez y se lleva sus puntos y sus estrellas, sin repartir."
+     :"📱 Un solo móvil hace de micro/juez para los dos del dueto: cantad cerca de él y los puntos se reparten entre ambos. Si cada uno conecta su móvil y elige su cantante, cada uno puntuará por su lado.")
    :"📱 Micrófono del móvil conectado: el juez escucha tu voz en el móvil y los puntos llegan aquí. La música de fondo no da estrellas.");
  }else{
   remote.active=false;
   micNote(duet
-   ?"🎤🎤 Dueto: un solo micro/juez para los dos, cerca de ambos. Los puntos se reparten entre los dos."
+   ?"🎤🎤 Dueto: con un móvil por cantante cada uno puntúa por su lado; con un solo micro/juez los puntos se reparten entre los dos."
    :deviceMode==="tv"
    ?"El juez escucha por el micrófono de la TV o del mando y solo puntúa tu voz entonada, no la música. Con el móvil como micrófono (botón en el inicio) escucha mejor, cerca de quien canta."
    :"El juez escucha por el micrófono de este dispositivo y solo puntúa tu voz entonada, no la música.");
@@ -4375,8 +4385,30 @@ function micUi(level,score,voiced,info){
  if(stl){var stTxt=streakText(info);
   if(stl.textContent!==stTxt)stl.textContent=stTxt;}
  var d0=document.getElementById("duetScore0"),d1=document.getElementById("duetScore1");
- if(d0&&d1){var half=Math.floor(score/2);
-  d0.textContent="⭐ "+(Math.floor(score)-half);d1.textContent="⭐ "+half;}
+ var multiLive=duetMultiData();
+ if(d0&&d1){
+  if(multiLive){
+   var stLive=starStats(false);
+   var perfLive=multiLive.map(function(e){
+    return judgePerformance(e.score,0,Math.round((Date.now()-mic.start)/1000),
+     e.voicedMs/1000,false,null,{duration:stLive.duration,
+      progress:stLive.progress,
+      quality:e.voicedMs>0&&e.qualityMs>0?e.qualityMs/e.voicedMs:null,
+      phrasesTotal:e.phrasesTotal,phrasesGood:e.phrasesGood});});
+   d0.textContent=starsRow(perfLive[0].stars)+" "+multiLive[0].score+" pts";
+   d1.textContent=starsRow(perfLive[1].stars)+" "+multiLive[1].score+" pts";
+   var dTitle=document.getElementById("duetTitle");
+   if(dTitle)dTitle.textContent="🎤🎤 DUETO · cada uno con su móvil";
+   var dNote=document.getElementById("duetNote");
+   if(dNote)dNote.textContent="Cada uno puntúa con su juez: sus puntos y sus estrellas-premio, sin repartir.";
+  }else{var half=Math.floor(score/2);
+   d0.textContent="⭐ "+(Math.floor(score)-half);d1.textContent="⭐ "+half;
+   var dTitle2=document.getElementById("duetTitle");
+   if(dTitle2)dTitle2.textContent="🎤🎤 DUETO · un solo móvil de juez";
+   var dNote2=document.getElementById("duetNote");
+   if(dNote2)dNote2.textContent="Los puntos del juez se reparten entre los dos, mitad para cada uno.";
+  }
+ }
  if(info&&info.phraseStars&&info.phraseSeq!==mic.lastPhraseSeq){
   mic.lastPhraseSeq=info.phraseSeq;
   mic.phrasesTotal=info.phrasesTotal||mic.phrasesTotal+1;
@@ -4406,7 +4438,11 @@ function micUi(level,score,voiced,info){
  var perfNow=judgePerformance(Math.floor(score),voicePctNow,secsNow,
   mic.voicedMs/1000,false,null,starStats(false));
  var sl=document.getElementById("starsLive");
- var slHtml=starsRow(perfNow.stars)
+ var slHtml=(multiLive&&typeof perfLive!=="undefined"&&perfLive)
+  ?multiLive.map(function(e,i){
+    return esc(e.player.name)+" "+starsRow(perfLive[i].stars);}).join(" · ")
+   +' <span class="sl">estrellas-premio de cada uno</span>'
+  :starsRow(perfNow.stars)
   +' <span class="sl">'+(perfNow.index!==null&&perfNow.index!==undefined
     ?"índice "+perfNow.index+"/100 · cantado "+(perfNow.coveragePct||0)+"% · ":"")
   +"suben cantando más canción entonando</span>";
@@ -4649,6 +4685,24 @@ function finishTurn(){
  stopMic();remoteStop();
  if(score<50&&!turnEndedNaturally){applause();return;}
  var st=starStats(turnEndedNaturally);
+ var multi=duetMultiData();
+ if(multi){
+  /* Dueto con un móvil por cantante: cada uno se calcula entero,
+     con sus puntos y sus estrellas-premio. Nada de repartir. */
+  applyScore(score,voicePct,secs,{voicedSecs:voicedSecs,
+   naturalEnd:turnEndedNaturally,duration:st.duration,
+   progress:st.progress,quality:st.quality,
+   phrasesTotal:mic.phrasesTotal,phrasesGood:mic.phrasesGood,
+   multi:multi.map(function(e){
+    var den=(currentSong&&hasNotaJudge(currentSong)&&e.notaMs>3000)
+     ?e.notaMs:e.totalMs;
+    return{player:e.player,score:e.score,
+     voicePct:den>0?Math.min(100,Math.round(100*e.voicedMs/den)):0,
+     voicedSecs:Math.round(e.voicedMs/100)/10,
+     quality:e.voicedMs>0&&e.qualityMs>0?e.qualityMs/e.voicedMs:null,
+     phrasesTotal:e.phrasesTotal,phrasesGood:e.phrasesGood};})});
+  return;
+ }
  applyScore(score,voicePct,secs,{voicedSecs:voicedSecs,
   naturalEnd:turnEndedNaturally,duration:st.duration,
   progress:st.progress,quality:st.quality,
@@ -4674,7 +4728,37 @@ function applyScore(score,voicePct,secs,opts){
   opts.naturalEnd,opts.applauseStars,opts);
  var duet=duetPlayers();
  lastSplit=null;
- if(duet){
+ if(duet&&opts.multi&&opts.multi.length===2){
+  lastSplit=opts.multi.map(function(e){
+   var pPerf=judgePerformance(e.score,e.voicePct,secs,e.voicedSecs,
+    opts.naturalEnd,null,{duration:opts.duration,progress:opts.progress,
+     quality:e.quality,phrasesTotal:e.phrasesTotal,
+     phrasesGood:e.phrasesGood});
+   return{player:e.player,score:e.score,stars:pPerf.stars,perf:pPerf,
+    voicePct:e.voicePct,voicedSecs:e.voicedSecs,quality:e.quality,
+    phrasesTotal:e.phrasesTotal,phrasesGood:e.phrasesGood};});
+  lastSplit.forEach(function(e){
+   var p=e.player;
+   if(inMatchTurn&&S.match){ensurePlayerMatchFields(p);
+    p.matchTotal+=e.score;p.matchBest=Math.max(p.matchBest,e.score);p.matchTurns++;}
+   else{p.total+=e.score;p.best=Math.max(p.best,e.score);p.turns++;}
+   recordHistory(p,e.score,e.score,{
+    duetWith:(duet[0]===p?duet[1]:duet[0]).name,
+    matchId:(inMatchTurn&&S.match&&S.match.id)||null,
+    voicePct:e.voicePct,secs:secs,voicedSecs:e.voicedSecs,
+    naturalEnd:!!opts.naturalEnd,stars:e.stars,perfIndex:e.perf.index,
+    duration:opts.duration||0,progress:opts.progress,quality:e.quality});
+   if(inMatchTurn&&S.match){
+    var posM=S.match.players.indexOf(S.players.indexOf(p));
+    if(posM>=0){S.match.scores[posM]+=e.score;
+     S.match.best[posM]=Math.max(S.match.best[posM],e.score);
+     S.match.turns[posM]++;}
+   }
+  });
+  /* El resumen general usa la mejor actuación de los dos. */
+  perf=lastSplit[0].perf.stars>=lastSplit[1].perf.stars
+   ?lastSplit[0].perf:lastSplit[1].perf;
+ }else if(duet){
   /* Dueto: un solo juez y sus puntos se reparten entre los dos. */
   var half=Math.floor(score/2),shares=[score-half,half];
   lastSplit=duet.map(function(p,i){return{player:p,score:shares[i]};});
@@ -4742,7 +4826,15 @@ function result(){
  var extra=lastVoicePct>0?("<br>Voz presente el "+lastVoicePct+"% del tiempo · "+lastSecs+" segundos"):"";
  var why=perfWhy(perf,lastVoicePct,lastSecs);
  if(why)extra+="<br>"+why;
- if(duetRes)extra+="<br>🎤🎤 En dueto las estrellas son del dúo: las mismas para los dos, y los puntos se reparten.";
+ if(duetRes&&duetRes[0].stars!==undefined)
+  extra+="<br>🎤🎤 Cada uno con su móvil: puntos y estrellas-premio propios, sin repartir."
+   +duetRes.map(function(e){
+     return "<br>"+avatarHtml(e.player)+" "+esc(e.player.name)+": "
+      +starsRow(e.stars)+" "+e.stars+" de 5 · "+e.score+" pts"
+      +(e.perf&&e.perf.index!==null&&e.perf.index!==undefined
+        ?" · índice del juez "+e.perf.index+"/100":"")
+      +(e.voicePct>0?" · voz el "+e.voicePct+"%":"");}).join("");
+ else if(duetRes)extra+="<br>🎤🎤 En dueto las estrellas son del dúo: las mismas para los dos, y los puntos se reparten.";
  if(lastWasMatch&&S.match){
   var pos=S.match.players.indexOf(S.players.indexOf(currentPlayer));
   ensurePlayerMatchFields(currentPlayer);
@@ -4798,9 +4890,13 @@ function result(){
    ?"🎤🎤 Dueto: "+avatarHtml(duetRes[0].player)+" "+esc(duetRes[0].player.name)
      +" + "+avatarHtml(duetRes[1].player)+" "+esc(duetRes[1].player.name)
    :avatarHtml(currentPlayer)+" "+esc(currentPlayer.name))+"</h1>"
-  +'<p class="score">'+stars+" "+perf.stars+" de 5 · "+score+" puntos"+(duetRes?" del juez":"")+"</p>"
-  +(duetRes?'<p class="big">Repartidos: '+esc(duetRes[0].player.name)+" ⭐ "+duetRes[0].score
-    +" · "+esc(duetRes[1].player.name)+" ⭐ "+duetRes[1].score+"</p>":"")
+  +(duetRes&&duetRes[0].stars!==undefined
+    ?'<p class="big">'+duetRes.map(function(e){
+       return avatarHtml(e.player)+" "+esc(e.player.name)+" "
+        +starsRow(e.stars)+" "+e.score+" pts";}).join("<br>")+"</p>"
+    :'<p class="score">'+stars+" "+perf.stars+" de 5 · "+score+" puntos"+(duetRes?" del juez":"")+"</p>"
+     +(duetRes?'<p class="big">Repartidos: '+esc(duetRes[0].player.name)+" ⭐ "+duetRes[0].score
+       +" · "+esc(duetRes[1].player.name)+" ⭐ "+duetRes[1].score+"</p>":""))
   +'<p class="sub">'+verdict+extra+"</p>"
   +nextBanner
   +(queueBtn?'<div class="row">'+queueBtn+"</div>":"")
@@ -4991,7 +5087,77 @@ Mqtt.prototype.close=function(){
 
 /* ---------- TV: escuchar el micrófono del móvil ---------- */
 var remote={client:null,lastSeen:0,micOn:false,session:"",active:false,
- turnId:0,baseScore:0,baseVoiced:0,baseTotal:0,baseNota:0,heartbeat:null};
+ turnId:0,baseScore:0,baseVoiced:0,baseTotal:0,baseNota:0,heartbeat:null,
+ phones:{}};
+function normSingerName(n){return String(n||"").trim().toLowerCase();}
+function remotePhone(msg){
+ var key=String(msg.phoneId||msg.session||"legacy");
+ var ph=remote.phones[key];
+ if(!ph)ph=remote.phones[key]={key:key,singer:"",micOn:false,lastSeen:0,
+  metrics:null,turn:0};
+ ph.lastSeen=Date.now();
+ if(msg.singer!==undefined)ph.singer=String(msg.singer||"").slice(0,40);
+ if(msg.micOn!==undefined)ph.micOn=!!msg.micOn;
+ return ph;
+}
+function freshPhones(){
+ var now=Date.now(),out=[];
+ for(var k in remote.phones){
+  var ph=remote.phones[k];
+  if(ph.micOn&&now-ph.lastSeen<7000)out.push(ph);
+ }
+ return out;
+}
+function phoneForSinger(player){
+ if(!player)return null;
+ var want=normSingerName(player.name),best=null;
+ freshPhones().forEach(function(ph){
+  if(normSingerName(ph.singer)!==want)return;
+  if(!best||((ph.metrics&&ph.metrics.score)||0)>
+     ((best.metrics&&best.metrics.score)||0))best=ph;
+ });
+ return best;
+}
+function legacyPhone(){
+ var out=null;
+ freshPhones().forEach(function(ph){
+  if(!normSingerName(ph.singer)&&!out)out=ph;});
+ return out;
+}
+function multiDuetPhones(){
+ var d=duetPlayers();
+ return !!(d&&phoneForSinger(d[0])&&phoneForSinger(d[1]));
+}
+/* Datos por cantante cuando cada uno del dueto tiene su móvil.
+   Se miran también móviles que se acaban de desconectar: sus
+   métricas del turno se quedan guardadas hasta terminar. */
+function duetMultiData(){
+ var d=duetPlayers();if(!d)return null;
+ var out=[];
+ for(var i=0;i<2;i++){
+  var want=normSingerName(d[i].name),best=null;
+  for(var k in remote.phones){
+   var ph=remote.phones[k];
+   if(normSingerName(ph.singer)!==want||!ph.metrics)continue;
+   if(ph.turn&&remote.turnId&&ph.turn!==remote.turnId)continue;
+   if(!best||ph.metrics.score>best.metrics.score)best=ph;
+  }
+  if(!best)return null;
+  var m=best.metrics;
+  out.push({player:d[i],score:Math.min(10000,Math.floor(m.score||0)),
+   voicedMs:m.voicedMs||0,qualityMs:m.qualityMs||0,
+   notaMs:m.notaMs||0,totalMs:m.totalMs||0,
+   phrasesTotal:m.phrasesTotal||0,phrasesGood:m.phrasesGood||0});
+ }
+ return out;
+}
+function connectedPhonesText(){
+ var list=freshPhones();
+ if(!list.length)return "";
+ return list.map(function(ph){
+  return "📱 "+(ph.singer?esc(ph.singer):"sin cantante elegido")
+   +(ph.micOn?" 🎤":"");}).join(" · ");
+}
 function micTopic(){return "karaoke-raul/"+S.micCode+"/mic";}
 function ctrlTopic(){return "karaoke-raul/"+S.micCode+"/ctrl";}
 /* Foto de cantante del móvil a la TV: viaja solo entre el móvil y la
@@ -5097,7 +5263,10 @@ function receivePhotoPart(msg){
  else finish(joined);
 }
 function remoteFresh(){return Date.now()-remote.lastSeen<5000;}
-function remoteMicOn(){return remote.micOn&&remoteFresh();}
+function remoteMicOn(){
+ if(freshPhones().length)return true;
+ return remote.micOn&&remoteFresh();
+}
 function startRemoteListener(){
  if(remote.client)return;
  remote.client=new Mqtt(function(topic,payload){
@@ -5110,15 +5279,19 @@ function startRemoteListener(){
    if(remote.client)remote.client.publish(ctrlTopic(),JSON.stringify({t:"tv"}));
    sendPlayersToPhone();
    var wasOn=remoteMicOn();
+   var phHello=remotePhone(msg);
+   var wasKnown=!!phHello.known;
+   var prevSinger=phHello.prevSinger;
+   phHello.known=true;phHello.prevSinger=phHello.singer;
    remote.micOn=!!msg.micOn;
-   if(msg.micOn&&msg.session&&msg.session!==remote.session){
-    remote.session=msg.session;
-    if(screen==="sing")remoteTakeOver();
-    else if(!wasOn)toast("📱 Móvil conectado como micrófono");
-   }else if(msg.micOn&&screen==="sing"&&remote.active){
-    /* El móvil vuelve tras perder la conexión: reenviar el turno con
-       el MISMO número para que siga contando donde iba y mande los
-       puntos acumulados, sin empezar de cero. */
+   if(msg.session)remote.session=msg.session;
+   if(msg.micOn&&(!wasKnown||prevSinger!==phHello.singer)){
+    if(screen==="sing"){
+     if(remote.active)remoteStartTurn(true);
+     else remoteTakeOver();
+    }else toast("📱 Móvil conectado como micrófono"
+     +(phHello.singer?" de "+phHello.singer:""));
+   }else if(msg.micOn&&screen==="sing"&&remote.active&&!wasKnown){
     remoteStartTurn(true);
    }
    if(screen==="micSetup")micSetupStatus();
@@ -5133,15 +5306,37 @@ function startRemoteListener(){
      remote.resyncAt=Date.now();remoteStartTurn(true);}
     return;}
    mic.level=msg.level||0;
-   /* Los puntos del móvil son acumulados y su juez ya da cero con la
-      música sola: se aceptan tal cual. Antes, un aviso sin voz
-      reajustaba la base y tiraba lo ganado mientras no llegaban
-      avisos (reconexión, bonus), y la TV se quedaba pillada. */
-   mic.score=Math.max(mic.score,remote.baseScore+(msg.score||0));
-   mic.voicedMs=remote.baseVoiced+(msg.voicedMs||0);
-   mic.qualityMs=(remote.baseQuality||0)+(msg.qualityMs||0);
-   mic.notaMs=remote.baseNota+(msg.notaMs||0);
-   mic.totalMs=remote.baseTotal+(msg.totalMs||0);
+   var phM=remotePhone(msg);phM.micOn=true;phM.turn=msg.turn||remote.turnId;
+   phM.metrics={score:msg.score||0,voicedMs:msg.voicedMs||0,
+    qualityMs:msg.qualityMs||0,notaMs:msg.notaMs||0,
+    totalMs:msg.totalMs||0,phrasesTotal:msg.phrasesTotal||0,
+    phrasesGood:msg.phrasesGood||0};
+   var multiNow=duetMultiData();
+   if(multiNow){
+    /* Cada cantante con su móvil: se suman para el marcador general
+       y cada uno conserva lo suyo para puntos y estrellas. */
+    mic.score=multiNow[0].score+multiNow[1].score;
+    mic.voicedMs=multiNow[0].voicedMs+multiNow[1].voicedMs;
+    mic.qualityMs=multiNow[0].qualityMs+multiNow[1].qualityMs;
+    mic.notaMs=Math.max(multiNow[0].notaMs,multiNow[1].notaMs);
+    mic.totalMs=Math.max(multiNow[0].totalMs,multiNow[1].totalMs);
+   }else{
+    /* Un solo juez: el móvil del cantante que toca, o el de siempre
+       sin cantante elegido. Los móviles de otros cantantes esperan
+       su turno y no cuentan en esta canción. */
+    var dNow=duetPlayers();
+    var primary=dNow?(phoneForSinger(dNow[0])||phoneForSinger(dNow[1])
+                     ||legacyPhone())
+                   :(phoneForSinger(currentPlayer)||legacyPhone());
+    if(primary&&primary.key!==phM.key)return;
+    /* Los puntos del móvil son acumulados y su juez ya da cero con la
+       música sola: se aceptan tal cual. */
+    mic.score=Math.max(mic.score,remote.baseScore+(msg.score||0));
+    mic.voicedMs=Math.max(mic.voicedMs,remote.baseVoiced+(msg.voicedMs||0));
+    mic.qualityMs=Math.max(mic.qualityMs,(remote.baseQuality||0)+(msg.qualityMs||0));
+    mic.notaMs=Math.max(mic.notaMs,remote.baseNota+(msg.notaMs||0));
+    mic.totalMs=Math.max(mic.totalMs,remote.baseTotal+(msg.totalMs||0));
+   }
    micUi(mic.level,mic.score,!!msg.voiced,
     {note:msg.note||"",msg:msg.msg||"",state:msg.state||"",bgLevel:msg.bgLevel,
      midi:(typeof msg.midi==="number"?msg.midi:-1),pitchDir:msg.pitchDir||0,
@@ -5177,13 +5372,20 @@ function remoteTakeOver(){
 }
 function remoteStartTurn(keepTurn){
  remote.active=true;
- if(!keepTurn||!remote.turnId)remote.turnId=Date.now();
+ if(!keepTurn||!remote.turnId){
+  remote.turnId=Date.now();
+  for(var k in remote.phones){
+   remote.phones[k].metrics=null;remote.phones[k].turn=remote.turnId;}
+ }
  if(bridge&&bridge.setMicGate)try{bridge.setMicGate(scoringAllowed());}catch(e){}
  if(remote.client)remote.client.publish(ctrlTopic(),JSON.stringify({
   t:"start",turn:remote.turnId,difficulty:judgeDifficulty(),
   songId:currentSong?currentSong.id:"",time:ytTime(),
   playing:scoringAllowed(),offset:notaOffset(),
   song:currentSong?currentSong.title:"",
+  singers:(duetPlayers()?duetPlayers():(currentPlayer?[currentPlayer]:[]))
+   .map(function(p){return p.name;}),
+  duet:!!duetPlayers(),
   player:duetPlayers()?("🎤🎤 Dueto "+duetNames()):(currentPlayer?currentPlayer.name:"")}),true);
 }
 function remoteStop(){
@@ -5202,7 +5404,7 @@ function micSetup(){
   +'<div class="qr"><img src="'+qr+'" alt="Código QR" onerror="this.parentNode.style.display=\'none\'"></div>'
   +'<p class="url">'+esc(url)+'</p>'
   +'<p id="micStatus"></p></div>'
-  +'<p class="note">🎤🎤 Para un dueto basta este móvil: un solo juez para los dos y puntos repartidos. El móvil escucha con su micrófono y manda aquí solo el nivel y los puntos, '
+  +'<p class="note">📱📱 Pueden conectarse varios móviles a la vez con este mismo código: en cada móvil se elige qué cantante es. En dueto, si cada uno tiene su móvil, cada uno puntúa con su juez y se lleva sus puntos y sus estrellas; con un solo móvil sigue como siempre, un juez y puntos repartidos. El móvil escucha con su micrófono y manda aquí solo el nivel y los puntos, '
   +'sincronizados con la canción. Tu voz no se graba ni viaja. Deja el móvil cerca de quien canta '
   +'y la pantalla encendida. El juez aprende la música de fondo en los 2 primeros '
   +'segundos: que nadie cante ese momento; luego, a cantar cerca del móvil.</p>'
@@ -5218,7 +5420,9 @@ function micSetup(){
 }
 function micSetupStatus(){
  var el=document.getElementById("micStatus");if(!el)return;
- if(remoteMicOn())el.innerHTML='<span class="ok">✅ Móvil conectado y escuchando. Ya podéis cantar.</span>';
+ var list=connectedPhonesText();
+ if(remoteMicOn())el.innerHTML='<span class="ok">✅ Móvil(es) conectado(s) y escuchando. Ya podéis cantar.</span>'
+  +(list?'<br><span class="sub">'+list+"</span>":"");
  else if(remoteFresh())el.innerHTML='<span class="warn">📱 Móvil conectado: falta que active el micrófono.</span>';
  else el.innerHTML='<span class="warn">⏳ Esperando al móvil…</span>';
 }
@@ -5227,6 +5431,7 @@ function micSetupStatus(){
 var phoneMic={client:null,code:"",stream:null,ctx:null,raf:0,running:false,difficulty:"normal",
  score:0,level:0,voicedMs:0,totalMs:0,notaMs:0,qualityMs:0,lastSent:0,lastHello:0,lastTv:0,
  singing:false,gate:true,turn:0,song:"",songId:"",player:"",session:"",wake:null,
+ id:"",singer:"",turnSingers:[],
  songTime:null,songTimeAt:0,offset:0,tvPlayers:null,photoWait:"",
  judge:createJudge(isIOSDevice()?"ios":"standard")};
 function phoneMicScreen(codeFromQr){
@@ -5234,10 +5439,12 @@ function phoneMicScreen(codeFromQr){
  var saved="";
  try{saved=localStorage.getItem("karaoke-phone-code")||"";}catch(e){}
  phoneMic.code=(codeFromQr||saved||"").toUpperCase();
+ phoneMicIdentity();
  render('<h1>🎙️ Micro de la TV</h1>'
-  +'<p class="sub">Este móvil es el único micro/juez: en dueto escucha a los dos y los puntos se reparten entre ambos. Escucha tu entonación y los puntos '
-  +'salen en la TV a la vez que la canción. La música de fondo no da estrellas. '
-  +'Tu voz no se graba ni viaja: solo el nivel de voz y los puntos.</p>'
+  +'<p class="sub">Pueden conectarse varios móviles a la vez: elige abajo qué cantante es este móvil. '
+  +'En dueto, si cada uno tiene su móvil, cada uno puntúa con su juez y se lleva sus puntos y sus estrellas; '
+  +'con un solo móvil sigue como siempre. Tu voz no se graba ni viaja: solo el nivel de voz y los puntos.</p>'
+  +'<div class="phonewho" id="phoneWho"></div>'
   +'<p class="sub">Código que sale en la TV:</p>'
   +'<input id="micCode" placeholder="ABC123" maxlength="8" value="'+esc(phoneMic.code)+'" '
   +'style="text-transform:uppercase;text-align:center;font-size:34px;letter-spacing:6px">'
@@ -5255,6 +5462,7 @@ function phoneMicScreen(codeFromQr){
   try{localStorage.setItem("karaoke-phone-code",c);}catch(e){}
   phoneMicConnect();
  });
+ renderPhoneWho();
  on("singers",function(){
   var c=document.getElementById("micCode").value.trim().toUpperCase();
   if(c.length<4){toast("Introduce primero el código que sale en la TV");return;}
@@ -5280,6 +5488,7 @@ function phoneMicConnect(){
    var same=JSON.stringify(incoming)===JSON.stringify(phoneMic.tvPlayers);
    phoneMic.tvPlayers=incoming;
    if(screen==="phoneSingers"&&!same)phoneSingers();
+   if(screen==="phoneMic"&&!same)renderPhoneWho();
   }else if(msg.t==="photoOk"){
    phoneMic.photoWait="";
    (phoneMic.tvPlayers||[]).forEach(function(pl,i){
@@ -5301,6 +5510,7 @@ function phoneMicConnect(){
      (msg.songId&&msg.songId===phoneMic.songId));
    phoneMic.singing=true;phoneMic.gate=msg.playing!==false;phoneMic.turn=msg.turn||0;
    phoneMic.song=msg.song||"";phoneMic.player=msg.player||"";
+   phoneMic.turnSingers=Array.isArray(msg.singers)?msg.singers:[];
    phoneMic.songId=msg.songId||"";
    phoneMic.songTime=(typeof msg.time==="number")?msg.time:null;
    phoneMic.songTimeAt=Date.now();
@@ -5477,10 +5687,79 @@ function sendPhotoToTv(name,dataUrl){
   .then(function(r){send(r.data,1,r.iv);})
   .catch(function(){send(dataUrl,0,"");});
 }
+function phoneMicIdentity(){
+ try{
+  if(!phoneMic.id)phoneMic.id=localStorage.getItem("karaoke-phone-id")||"";
+  if(!phoneMic.id){
+   phoneMic.id="m"+Date.now().toString(36)
+    +Math.random().toString(36).slice(2,8);
+   localStorage.setItem("karaoke-phone-id",phoneMic.id);}
+  if(!phoneMic.singer)
+   phoneMic.singer=localStorage.getItem("karaoke-phone-singer")||"";
+ }catch(e){
+  if(!phoneMic.id)phoneMic.id="m"+Math.random().toString(36).slice(2,10);
+ }
+ return phoneMic;
+}
+function renderPhoneWho(){
+ var box=document.getElementById("phoneWho");if(!box)return;
+ phoneMicIdentity();
+ var list=phoneMic.tvPlayers;
+ var chips="";
+ if(list===null)
+  chips='<p class="warn">⏳ Pidiendo a la TV la lista de cantantes… '
+   +'conecta con el código y saldrán aquí para elegir.</p>';
+ else if(!list.length)
+  chips='<p class="sub">En la TV aún no hay cantantes: añádelos en la TV '
+   +'o desde «Cantantes» y vuelve aquí a elegir.</p>';
+ else chips='<div class="whorow">'+list.map(function(p,i){
+   var on=normSingerName(phoneMic.singer)===normSingerName(p.name);
+   return btn((on?"✓ ":"")+avatarHtml({avatar:p.avatar})+" "+esc(p.name),
+    (on?"b-green whoon":"b-blue"),"phoneWhoPick")
+    .replace('data-act="phoneWhoPick"',
+     'data-act="phoneWhoPick" data-arg="'+i+'"');
+  }).join("")
+  +btn((!phoneMic.singer?"✓ ":"")+"Sin cantante (juez único)",
+   (!phoneMic.singer?"b-green whoon":""),"phoneWhoNone")
+  +"</div>";
+ box.innerHTML='<h2>📱 ¿Qué cantante es este móvil?</h2>'
+  +'<p class="sub">'+(phoneMic.singer
+    ?"Este móvil es de <b>"+esc(phoneMic.singer)+"</b>: solo puntúa cuando canta "
+     +esc(phoneMic.singer)+". Se queda guardado en este móvil."
+    :"Sin cantante elegido funciona como siempre: un solo juez para quien cante.")
+  +"</p>"+chips;
+ on("phoneWhoPick",function(arg){
+  var p=(phoneMic.tvPlayers||[])[+arg];if(!p)return;
+  phoneMic.singer=p.name;
+  try{localStorage.setItem("karaoke-phone-singer",p.name);}catch(e){}
+  renderPhoneWho();phoneMicHello();
+  toast("📱 Este móvil es de "+p.name);
+ });
+ on("phoneWhoNone",function(){
+  phoneMic.singer="";
+  try{localStorage.removeItem("karaoke-phone-singer");}catch(e){}
+  renderPhoneWho();phoneMicHello();
+  toast("📱 Sin cantante: juez único, como siempre");
+ });
+}
+function phoneTurnText(){
+ if(!phoneMic.singing)
+  return "Esperando a que empiece la canción en la TV…";
+ var mine=phoneMic.singer&&phoneMic.turnSingers.some(function(n){
+  return normSingerName(n)===normSingerName(phoneMic.singer);});
+ if(phoneMic.singer&&phoneMic.turnSingers.length&&!mine)
+  return "🎤 Canta "+phoneMic.turnSingers.join(" + ")
+   +" — tu móvil ("+phoneMic.singer+") espera tu turno"
+   +(phoneMic.song?": "+phoneMic.song:"");
+ return "🎤 "+(mine?"Tu turno, "+phoneMic.singer:(phoneMic.player||""))
+  +(phoneMic.song?": "+phoneMic.song:"");
+}
 function phoneMicHello(){
  if(!phoneMic.client||!phoneMic.code)return;
+ phoneMicIdentity();
  phoneMic.client.publish("karaoke-raul/"+phoneMic.code+"/mic",JSON.stringify({
-  t:"hello",micOn:phoneMic.running,session:phoneMic.session}));
+  t:"hello",micOn:phoneMic.running,session:phoneMic.session,
+  phoneId:phoneMic.id,singer:phoneMic.singer}));
 }
 function phoneMicStatus(){
  var el=document.getElementById("phoneStatus");if(!el)return;
@@ -5573,6 +5852,7 @@ function startPhoneMic(){
     if(phoneMic.client)phoneMic.client.publish(
      "karaoke-raul/"+phoneMic.code+"/mic",JSON.stringify({
       t:"m",turn:phoneMic.turn,session:phoneMic.session,
+      phoneId:phoneMic.id,singer:phoneMic.singer,
       level:Math.round(lastJudge.level),bgLevel:Math.round(lastJudge.bgLevel||0),
       score:Math.floor(phoneMic.score),
       voiced:lastJudge.voiced,note:lastJudge.note||"",
@@ -5637,9 +5917,7 @@ function phoneMicUi(level,voiced,info){
   +(voiced?"  🎤 ¡Entonando!"+(info&&info.note?" "+info.note:""):"");
  fullMicUi(level,voiced,info);
  var sg=document.getElementById("phoneSong");
- if(sg)sg.textContent=phoneMic.singing
-  ?("🎤 Canta "+(phoneMic.player||"")+(phoneMic.song?": "+phoneMic.song:""))
-  :"Esperando a que empiece la canción en la TV…";
+ if(sg)sg.textContent=phoneTurnText();
 }
 
 /* Modo micro entero: la pantalla del móvil es un micrófono grande.
@@ -5772,8 +6050,7 @@ function fullMicUi(level,voiced,info){
  var sc=document.getElementById("fmScore");
  if(sc)sc.textContent="⭐ "+Math.floor(phoneMic.score);
  var sg=document.getElementById("fmSong");
- if(sg)sg.textContent=phoneMic.singing
-  ?("🎤 "+(phoneMic.player||"")+(phoneMic.song?": "+phoneMic.song:""))
+ if(sg)sg.textContent=phoneMic.singing?phoneTurnText()
   :(phoneMic.running?"Esperando la canción en la TV…":"Micro parado: toca el micrófono para activarlo");
  var ph=document.getElementById("fmPhrase");
  if(ph&&info&&info.phraseStars)ph.textContent=info.phraseVerdict||"";
