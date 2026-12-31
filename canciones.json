@@ -2572,6 +2572,23 @@
     "pop",
     "duetos"
    ]
+  },
+  {
+   "id": "y_8_bVRG6Js",
+   "sinSubtitulos": true,
+   "titulo": "MXZI - Montagem Tomada (karaoke · letra de la app)",
+   "apartados": [
+    "rumba",
+    "familia"
+   ],
+   "duracion": 72,
+   "letraApp": {
+    "artista": "MXZI",
+    "titulo": "MONTAGEM TOMADA",
+    "desfase": 0,
+    "duracionLetra": 72,
+    "caratula": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c2/d8/5b/c2d85ba5-a611-c70c-34e0-fc323d949d52/15356.jpg/600x600bb.jpg"
+   }
   }
  ]
 }
