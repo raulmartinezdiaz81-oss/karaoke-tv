@@ -2657,6 +2657,40 @@
     "duracionLetra": 234,
     "caratula": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/57/34/39/57343987-0171-cdec-a159-106dbb578551/23UMGIM02073.rgb.jpg/600x600bb.jpg"
    }
+  },
+  {
+   "id": "3KZyy8Oc1QA",
+   "sinSubtitulos": true,
+   "titulo": "Camarón de la Isla - Como el agua (karaoke · letra de la app)",
+   "apartados": [
+    "rumba",
+    "clasicos"
+   ],
+   "duracion": 222,
+   "letraApp": {
+    "artista": "Camarón de la Isla",
+    "titulo": "Como el agua",
+    "desfase": 0,
+    "duracionLetra": 221,
+    "caratula": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/b0/29/5e/b0295e15-53db-0b8e-f435-fe7d60a5b5c6/00602498716168.rgb.jpg/600x600bb.jpg"
+   }
+  },
+  {
+   "id": "MrUWtOtfwDw",
+   "sinSubtitulos": true,
+   "titulo": "Camarón de la Isla - La leyenda del tiempo (karaoke · letra de la app)",
+   "apartados": [
+    "rumba",
+    "clasicos"
+   ],
+   "duracion": 221,
+   "letraApp": {
+    "artista": "Camarón de la Isla",
+    "titulo": "La leyenda del tiempo",
+    "desfase": 0,
+    "duracionLetra": 220,
+    "caratula": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/b6/10/ae/b610ae63-61dd-7a00-a10a-535d972be680/00602547375872.rgb.jpg/600x600bb.jpg"
+   }
   }
  ]
 }
