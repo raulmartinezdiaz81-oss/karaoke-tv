@@ -2593,7 +2593,7 @@
   {
    "id": "PJxvsH8UGZE",
    "sinSubtitulos": true,
-   "titulo": "Kaotiko - Otra noche (karaoke \u00b7 letra de la app)",
+   "titulo": "Kaotiko - Otra noche (karaoke · letra de la app)",
    "apartados": [
     "rumba"
    ],
@@ -2604,6 +2604,58 @@
     "desfase": 0,
     "duracionLetra": 191,
     "caratula": "https://is1-ssl.mzstatic.com/image/thumb/Music1/v4/60/38/7e/60387eb6-75bb-b45e-bcbc-1e442ad328ab/886788374140.jpg/600x600bb.jpg"
+   }
+  },
+  {
+   "id": "T_wa6cx994Y",
+   "sinSubtitulos": true,
+   "titulo": "Junco - Hola mi amor (karaoke)",
+   "apartados": [
+    "rumba",
+    "clasicos"
+   ]
+  },
+  {
+   "id": "am5uCDmPfZ0",
+   "sinSubtitulos": true,
+   "titulo": "Junco - El regalo (karaoke)",
+   "apartados": [
+    "rumba",
+    "clasicos"
+   ]
+  },
+  {
+   "id": "2_v9-VfYMKs",
+   "sinSubtitulos": true,
+   "titulo": "Junco - Celos (karaoke · letra de la app)",
+   "apartados": [
+    "rumba",
+    "clasicos"
+   ],
+   "duracion": 194,
+   "letraApp": {
+    "artista": "Junco",
+    "titulo": "Celos",
+    "desfase": 0,
+    "duracionLetra": 194,
+    "caratula": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/57/34/39/57343987-0171-cdec-a159-106dbb578551/23UMGIM02073.rgb.jpg/600x600bb.jpg"
+   }
+  },
+  {
+   "id": "ybwBFc1bMw4",
+   "sinSubtitulos": true,
+   "titulo": "Junco - Versos y flores (karaoke · letra de la app)",
+   "apartados": [
+    "rumba",
+    "clasicos"
+   ],
+   "duracion": 236,
+   "letraApp": {
+    "artista": "Junco",
+    "titulo": "Versos y flores",
+    "desfase": 0,
+    "duracionLetra": 234,
+    "caratula": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/57/34/39/57343987-0171-cdec-a159-106dbb578551/23UMGIM02073.rgb.jpg/600x600bb.jpg"
    }
   }
  ]
