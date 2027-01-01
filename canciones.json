@@ -2589,6 +2589,22 @@
     "duracionLetra": 72,
     "caratula": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c2/d8/5b/c2d85ba5-a611-c70c-34e0-fc323d949d52/15356.jpg/600x600bb.jpg"
    }
+  },
+  {
+   "id": "PJxvsH8UGZE",
+   "sinSubtitulos": true,
+   "titulo": "Kaotiko - Otra noche (karaoke \u00b7 letra de la app)",
+   "apartados": [
+    "rumba"
+   ],
+   "duracion": 191,
+   "letraApp": {
+    "artista": "Kaotiko",
+    "titulo": "Otra noche",
+    "desfase": 0,
+    "duracionLetra": 191,
+    "caratula": "https://is1-ssl.mzstatic.com/image/thumb/Music1/v4/60/38/7e/60387eb6-75bb-b45e-bcbc-1e442ad328ab/886788374140.jpg/600x600bb.jpg"
+   }
   }
  ]
 }
